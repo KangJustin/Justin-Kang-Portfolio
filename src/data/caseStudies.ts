@@ -13,6 +13,21 @@ export interface CsStage {
   body: string
 }
 
+// ---------- Next Stop ----------
+
+export const nextstop = {
+  date: 'nov_2026',
+  tags: ['Mobile game', 'Mandarin learning'],
+  desc: 'A mobile video game for learning Mandarin, built in a team of three at the YC Consumer Mobile Hackathon in San Francisco.',
+  image: { src: '/photos/yc-hackathon-2026.jpg', alt: 'Justin and two teammates holding up their Apple Watch prize boxes at the YC hackathon' },
+  specs: [
+    { label: 'Award', value: '3rd · YC Consumer Mobile Hackathon ’26' },
+    { label: 'Prize', value: 'An Apple Watch for each of us' },
+    { label: 'Team', value: 'Three' },
+  ] as CsSpec[],
+  links: [{ label: 'Vibe Apps', href: 'https://vibeapps.dev/s/next-stop' }],
+}
+
 // ---------- BuzzBuddy ----------
 
 export const buzzbuddy = {

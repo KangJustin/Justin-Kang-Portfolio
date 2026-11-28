@@ -9,6 +9,7 @@ export const DEFAULT_DESCRIPTION =
   'Justin Kang — UC Berkeley Data Science student testing and building real robots: robotics QA at Ambi Robotics, robot learning research at Berkeley AI Research, and an RC excavator under learned control.'
 
 const CASE_STUDY_TITLES: Record<string, string> = {
+  nextstop: 'Next Stop Case Study — Mandarin Learning Game, 3rd at YC Hackathon | Justin Kang',
   excascan: 'EXCA-Scan Case Study — RC Excavator Under Learned Control | Justin Kang',
   buzzbuddy: 'BuzzBuddy Case Study — Agentic iOS Prototype | Justin Kang',
   urbanpilot: 'UrbanPilot Case Study — Public-Data Planning Tool | Justin Kang',
@@ -33,7 +34,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   '/projects': {
     title: 'Projects | Justin Kang',
     description:
-      'Seven projects across robotics hardware, agentic AI, and CAD: EXCA-Scan, BuzzBuddy, BlastRadius, UrbanPilot, Flux, Exoplanet Transit, and Skyline Transport.',
+      'Eight projects across robotics hardware, agentic AI, mobile, and CAD: Next Stop, EXCA-Scan, BuzzBuddy, BlastRadius, UrbanPilot, Flux, Exoplanet Transit, and Skyline Transport.',
   },
   '/contact': {
     title: 'Contact | Justin Kang',
