@@ -17,15 +17,28 @@ export interface CsStage {
 
 export const nextstop = {
   date: 'nov_2026',
-  tags: ['Mobile game', 'Mandarin learning'],
-  desc: 'A mobile video game for learning Mandarin, built in a team of three at the YC Consumer Mobile Hackathon in San Francisco.',
-  image: { src: '/photos/yc-hackathon-2026.jpg', alt: 'Justin and two teammates holding up their Apple Watch prize boxes at the YC hackathon' },
+  tags: ['iOS game', 'Mandarin (HSK)', 'SpriteKit + SwiftUI', 'Convex'],
+  desc: 'A cozy iOS game for learning Mandarin by living it. A dragon picks you up outside your office and drops you in a small river town where nobody speaks English. A guide teaches you five words, then you use them on the townspeople: listen to Auntie Lin, read the sign on Old Chen’s door, order tea out loud. Every word comes from the HSK list, the official Mandarin proficiency exam, so you work through the curriculum while you play.',
+  image: { src: '/projects/nextstop-level.jpg', alt: 'Four game screens: a guide teaching 你好, holding a button to speak to Teacher Wang, picking a reply to Auntie Lin, and a Level 1 clear screen with three stars and ¥35 earned' },
   specs: [
     { label: 'Award', value: '3rd · YC Consumer Mobile Hackathon ’26' },
     { label: 'Prize', value: 'An Apple Watch for each of us' },
     { label: 'Team', value: 'Three' },
+    { label: 'Game', value: 'SpriteKit for the world, SwiftUI for dialogue and task panels' },
+    { label: 'Speech', value: 'Apple Speech framework, scored on device' },
+    { label: 'Backend', value: 'Convex: progress, word mastery, quest state' },
+    { label: 'NPC memory', value: 'Supermemory: townspeople remember what you got wrong' },
   ] as CsSpec[],
-  links: [{ label: 'Vibe Apps', href: 'https://vibeapps.dev/s/next-stop' }],
+  breakdown: [
+    { num: '01', title: 'Learn', body: 'A guide teaches five words, each with a picture, pinyin and a native voice.' },
+    { num: '02', title: 'Use them', body: 'Speak, listen and read with the townspeople. Hold to speak, and the game checks your Mandarin.' },
+    { num: '03', title: 'No buzzers', body: 'Get it wrong and the town reacts in character. You just try again.' },
+    { num: '04', title: 'Collect', body: 'Earn yuan, adopt a capybara, and fill a notebook with every word you’ve met. Review quests come from what you got wrong.' },
+  ],
+  links: [
+    { label: 'Pitch and demo video', href: 'https://www.youtube.com/watch?v=3-hNwCkZ_oY' },
+    { label: 'Vibe Apps', href: 'https://vibeapps.dev/s/next-stop' },
+  ],
 }
 
 // ---------- BuzzBuddy ----------
