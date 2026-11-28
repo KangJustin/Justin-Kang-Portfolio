@@ -38,6 +38,8 @@ interface CaseData {
   codeUrl?: string
   devpostUrl?: string
   writeupUrl?: string
+  // Any other links, e.g. a hackathon showcase page.
+  links?: { label: string; href: string }[]
 }
 
 const cases = caseData as unknown as Record<string, CaseData>
@@ -78,6 +80,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
     d.codeUrl && { label: 'Code', href: d.codeUrl },
     d.devpostUrl && { label: 'Devpost', href: d.devpostUrl },
     d.writeupUrl && { label: 'Write-up (PDF)', href: d.writeupUrl },
+    ...(d.links ?? []),
   ].filter(Boolean) as { label: string; href: string }[]
 
   return (

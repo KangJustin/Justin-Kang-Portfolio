@@ -21,6 +21,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    index: '[ 008 ] · nov_2026',
+    title: 'Next Stop',
+    tags: ['Mobile game', 'Mandarin learning'],
+    desc: 'A mobile video game for learning Mandarin. 3rd place at the YC Consumer Mobile Hackathon in San Francisco (Nov 2026), built in a team of three; each of us won an Apple Watch.',
+    proof: '3rd place, YC Consumer Mobile Hackathon, San Francisco, Nov 2026.',
+    links: [{ label: 'Vibe Apps ↗', href: 'https://vibeapps.dev/s/next-stop' }],
+    caseStudy: '/projects/nextstop',
+    cover: { src: '/photos/yc-hackathon-2026.jpg', alt: 'Justin and two teammates holding up their Apple Watch prize boxes at the YC hackathon' },
+  },
+  {
     index: '[ 001 ] · sep_2026',
     title: 'EXCA-Scan',
     tags: ['Hardware', 'ESP32', 'Imitation learning', 'Physical Intelligence'],
