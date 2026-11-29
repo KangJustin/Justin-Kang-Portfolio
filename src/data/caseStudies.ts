@@ -189,6 +189,7 @@ export const flux = {
   tags: ['Voice AI', 'Gemini', 'Workflow JSON', '12+ integrations'],
   desc: 'Voice-first automation platform on Meta Ray-Ban glasses — one spoken command triggers multi-step workflows across 12+ services, including Gmail, Slack, Notion, and Fetch.ai Agentverse. Built as BarelyAtWork at LA Hacks 2026, in a team of four over 36 hours.',
   codeUrl: 'https://github.com/trigtbh/lahacks-26',
+  devpostUrl: 'https://devpost.com/software/idlemaxing',
   quote: '"send yesterday\'s demo clips to the team and block 30 minutes tomorrow morning"',
   pipelineSteps: [
     { name: 'transcribe', mark: '✓', kind: 'done', note: '42 ms' },
