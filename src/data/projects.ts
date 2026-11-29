@@ -69,16 +69,6 @@ export const projects: Project[] = [
     cover: { src: '/covers/skyline.jpg', alt: 'CAD render of the overhead gantry: a stepper-driven carriage on a black T-slot rail holding a stack of perforated storage trays' },
   },
   {
-    index: '[ 004 ] · jul_2026',
-    title: 'BlastRadius',
-    tags: ['Agentic AI', 'Jac · fullstack', 'Graph traversal', 'Static analysis'],
-    desc: 'Agentic code-risk analyst: point it at a real repository, click a function you’re about to change, and a graph walker computes exactly what’s downstream — then an LLM agent explains the risk, grounded in the real source. Built for JacHacks SF 2026.',
-    proof:
-      'Every claim in the UI is labeled by source: affected functions and suggested tests are computed from real call-graph traversal, while the risk narrative and severity are AI-generated — the agent reads real source via a tool call before it answers.',
-    links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/blastradius' }],
-    caseStudy: '/projects/blastradius',
-  },
-  {
     index: '[ 005 ] · jun_2026',
     title: 'UrbanPilot',
     tags: ['Multi-agent AI', 'React · Node.js', 'Data pipelines', 'Public datasets'],

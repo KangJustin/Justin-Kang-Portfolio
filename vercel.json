@@ -4,6 +4,7 @@
   "redirects": [
     { "source": "/leadership", "destination": "/experience", "permanent": true },
     { "source": "/resume", "destination": "/resume.pdf", "permanent": false },
-    { "source": "/projects/exoplanet", "destination": "/projects", "permanent": false }
+    { "source": "/projects/exoplanet", "destination": "/projects", "permanent": false },
+    { "source": "/projects/blastradius", "destination": "/projects", "permanent": false }
   ]
 }
