@@ -40,7 +40,7 @@ export const projects: Project[] = [
     desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon: the bucket swapped for a camera, the stock transmitter driven by an ESP32, and a fine-tuned robot policy moving the arm around objects to scan them into to-scale CAD.',
     proof:
       'The toy transmitter had no digital interface, so I drove it in hardware — digital potentiometers on the joystick lines, MOSFET switches on the buttons — then fine-tuned a Physical Intelligence model on my own teleoperated demonstrations.',
-    links: [],
+    links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/rc-excavator-scanner' }],
     caseStudy: '/projects/excascan',
   },
   {
