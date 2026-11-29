@@ -105,14 +105,4 @@ export const projects: Project[] = [
     caseStudy: '/projects/flux',
     cover: { src: '/photos/flux-glasses.jpg', alt: 'Justin wearing Meta Ray-Ban glasses, tapping the frame to give a voice command', focus: '50% 35%' },
   },
-  {
-    index: '[ 007 ] · aug_2026',
-    title: 'Exoplanet Transit',
-    tags: ['Astrophysics', 'Python · lightkurve', 'Signal Processing', 'Kepler data'],
-    desc: 'Kepler photometry pipeline that detects, characterizes, and stress-tests a real exoplanet transit signal — built with a 7-person team for Astron 9 (Introduction to Python for Astrophysics).',
-    proof:
-      'A Box Least Squares periodogram recovers a 3.52-day period at power ≈570 against a ≈10–50 noise floor, matching the published orbital period of Kepler-8b — an independently confirmed exoplanet, recovered from raw NASA brightness data alone.',
-    links: [{ label: 'Writeup ↗', href: '/exoplanet-transit-writeup.pdf' }],
-    caseStudy: '/projects/exoplanet',
-  },
 ]

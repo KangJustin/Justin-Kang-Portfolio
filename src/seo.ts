@@ -16,7 +16,6 @@ const CASE_STUDY_TITLES: Record<string, string> = {
   flux: 'Flux Case Study — Voice-First Workflow Automation | Justin Kang',
   skyline: 'Skyline Transport Case Study — Cleanroom Material Handling | Justin Kang',
   blastradius: 'BlastRadius Case Study — Agentic Code-Risk Analysis | Justin Kang',
-  exoplanet: 'Exoplanet Transit Case Study — Kepler Photometry Pipeline | Justin Kang',
 }
 
 // The section pages linked from the home page.
@@ -34,7 +33,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   '/projects': {
     title: 'Projects | Justin Kang',
     description:
-      'Eight projects across robotics hardware, agentic AI, mobile, and CAD: Next Stop, EXCA-Scan, BuzzBuddy, BlastRadius, UrbanPilot, Flux, Exoplanet Transit, and Skyline Transport.',
+      'Seven projects across robotics hardware, agentic AI, mobile, and CAD: Next Stop, EXCA-Scan, BuzzBuddy, BlastRadius, UrbanPilot, Flux, and Skyline Transport.',
   },
   '/contact': {
     title: 'Contact | Justin Kang',

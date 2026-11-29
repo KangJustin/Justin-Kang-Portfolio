@@ -16,7 +16,6 @@ The site highlights:
 - **UrbanPilot** — multi-agent urban planning scenario dashboard using public datasets.
 - **Flux (BarelyAtWork)** — voice-to-workflow automation system for Meta Ray-Ban glasses.
 - **Skyline Transport** — CADathon-winning overhead gantry/cart system for cleanroom material handling.
-- **Exoplanet Transit** — Kepler photometry pipeline that detects and characterizes a real transit signal.
 - **Research & Essays** — separate writing archive for selected papers, essays, and analytical writing.
 
 ## Tech stack
