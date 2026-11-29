@@ -40,7 +40,7 @@ export const projects: Project[] = [
     desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon: the bucket swapped for a camera, the stock transmitter driven by an ESP32, and a fine-tuned robot policy moving the arm around objects to scan them into to-scale CAD.',
     proof:
       'The toy transmitter had no digital interface, so I drove it in hardware — digital potentiometers on the joystick lines, MOSFET switches on the buttons — then fine-tuned a Physical Intelligence model on my own teleoperated demonstrations.',
-    links: [],
+    links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/rc-excavator-scanner' }],
     caseStudy: '/projects/excascan',
   },
   {
@@ -67,16 +67,6 @@ export const projects: Project[] = [
     links: [{ label: 'Writeup ↗', href: '/skyline-transport-writeup.pdf' }],
     caseStudy: '/projects/skyline',
     cover: { src: '/covers/skyline.jpg', alt: 'CAD render of the overhead gantry: a stepper-driven carriage on a black T-slot rail holding a stack of perforated storage trays' },
-  },
-  {
-    index: '[ 004 ] · jul_2026',
-    title: 'BlastRadius',
-    tags: ['Agentic AI', 'Jac · fullstack', 'Graph traversal', 'Static analysis'],
-    desc: 'Agentic code-risk analyst: point it at a real repository, click a function you’re about to change, and a graph walker computes exactly what’s downstream — then an LLM agent explains the risk, grounded in the real source. Built for JacHacks SF 2026.',
-    proof:
-      'Every claim in the UI is labeled by source: affected functions and suggested tests are computed from real call-graph traversal, while the risk narrative and severity are AI-generated — the agent reads real source via a tool call before it answers.',
-    links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/blastradius' }],
-    caseStudy: '/projects/blastradius',
   },
   {
     index: '[ 005 ] · jun_2026',

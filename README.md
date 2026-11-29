@@ -12,7 +12,6 @@ This portfolio is built around a systems/terminal visual language: a near-black 
 The site highlights:
 
 - **BuzzBuddy** — agentic iOS impairment-detection app, 3rd place at an MLH × DigitalOcean hackathon.
-- **BlastRadius** — agentic code-risk analyst combining real call-graph traversal with an LLM explainer.
 - **UrbanPilot** — multi-agent urban planning scenario dashboard using public datasets.
 - **Flux (BarelyAtWork)** — voice-to-workflow automation system for Meta Ray-Ban glasses.
 - **Skyline Transport** — CADathon-winning overhead gantry/cart system for cleanroom material handling.
