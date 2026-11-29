@@ -29,6 +29,19 @@ export const nextstop = {
     { label: 'Backend', value: 'Convex: progress, word mastery, quest state' },
     { label: 'NPC memory', value: 'Supermemory: townspeople remember what you got wrong' },
   ] as CsSpec[],
+  role: 'Product and design direction, plus the art, economy, dragon ride and level flow in the game',
+  contributions: [
+    'Set the product idea: people learn languages in the gaps between work, so the game shouldn’t feel like work. Tied it to the HSK curriculum and US–China collaboration for the pitch.',
+    'Wrote the learning rules: a wrong answer gets a funny in-character reaction and no penalty, listening scenes don’t give away what’s said, and reading prompts don’t picture the answer.',
+    'Directed the art and the game: a card-by-card critique of all 15 flashcards (a heart reads as “love”, not “thank you”), a Chinese dragon instead of an airplane, the capybara as the free starter pet, and Level 1 starting where the dragon lands.',
+    'Restyled the game in pixel art: moved the world, characters and UI from code-drawn rectangles to a sprite atlas built by a Python script, and added a pet companion and saved progress.',
+    'Built the yuan economy and Auntie Lin’s shop: ¥10 per star and ¥5 on a first clear, spent on pets, hats, scarves, and Hint and Retry tokens, with every price spoken in Mandarin.',
+    'Built the dragon ride: a dragon picks you up on a US city street, flies a map of the Pacific cut from Natural Earth data, and lands at the town gate.',
+    'Built the level progress bar: a half-finished level resumes at its first unfinished card, replays are marked Review, and the notebook counts words out of the 300 in HSK 1.',
+    'Drew 32 pictures in code: all 15 word pictures redrawn on a 32×32 grid, plus scenes for 5 sentence cards and 12 activities.',
+    'Wrote a reaction for every wrong answer, added Back buttons everywhere, and fixed bugs: a double tap counting a correct answer twice, and broken grass on wide maps.',
+  ],
+  nextSteps: ['A daily errand that brings back words you’re due to review and pays yuan. Designed and documented, not built yet.'],
   breakdown: [
     { num: '01', title: 'Learn', body: 'A guide teaches five words, each with a picture, pinyin and a native voice.' },
     { num: '02', title: 'Use them', body: 'Speak, listen and read with the townspeople. Hold to speak, and the game checks your Mandarin.' },
@@ -265,6 +278,7 @@ export const skyline = {
   tags: ['CAD', 'Cleanroom Systems', 'Mechanical Design', 'Trade-off Analysis'],
   desc: 'Modular overhead gantry and motorized cart system for semiconductor cleanroom material handling, designed around ISO 14644 constraints, vibration control, and a $2,300 BOM.',
   writeupUrl: '/skyline-transport-writeup.pdf',
+  image: { src: '/projects/skyline-system.jpg', alt: 'CAD render of the full system: the gantry carries a tray stack along an overhead rail above the cart, which lifts a second tray stack to the handoff height' },
   specs: [
     { label: 'Award', value: '2nd · ASME CADathon ’25' },
     { label: 'Standard', value: 'ISO 14644 cleanroom' },
@@ -298,75 +312,6 @@ export const skyline = {
     { num: 'P4', name: 'CAD Iteration', note: 'Gantry, locking head, tray, and cart modeled + refined as one assembly.' },
     { num: 'P5', name: 'Stress Testing', note: 'Tray assembly holds 5–50 lbs with FoS ≈ 4 under static load.' },
     { num: 'P6', name: 'Future Work', note: 'Powered trolley drive, closed-loop positioning, multi-bay routing.' },
-  ],
-}
-
-// ---------- Exoplanet Transit ----------
-
-export const exoplanet = {
-  date: 'aug_2026',
-  tags: ['Astrophysics', 'Python · lightkurve', 'Signal Processing', 'Kepler Photometry'],
-  desc: 'Kepler photometry pipeline that detects, characterizes, and stress-tests a real exoplanet transit signal — built with a 7-person team for Astron 9 (Introduction to Python for Astrophysics).',
-  writeupUrl: '/exoplanet-transit-writeup.pdf',
-  specs: [
-    { label: 'Target', value: 'Kepler-8b · KIC 6922244' },
-    { label: 'Period', value: '3.52 d · BLS power ≈570' },
-    { label: 'Transit depth', value: '0.45% · Rp ≈ 0.115 R☉' },
-    { label: 'Habitability', value: '1661.7 K · not habitable' },
-  ] as CsSpec[],
-  breakdown: [
-    {
-      num: 'B.01',
-      title: 'Data Cleaning & Detrending',
-      body: 'Pulled Kepler photometry with lightkurve, stripped NaNs and 5σ outliers, normalized flux, then flattened the curve to remove stellar rotation and starspot drift while preserving the short transit dips.',
-      footnote: 'lightkurve · remove_outliers · flatten()',
-    },
-    {
-      num: 'B.02',
-      title: 'Transit Detection (BLS)',
-      body: 'A Box Least Squares periodogram returned a dominant peak at 3.52 days, power ≈570 against a ≈10–50 noise floor. Phase-folding at that period produced a clean, repeating box-shaped dip — not a one-off event.',
-      footnote: 'BLS periodogram · phase fold',
-    },
-    {
-      num: 'B.03',
-      title: 'Radius & Companion Check',
-      body: 'Transit depth gives planet radius via Rp = R*√δ: 0.115 solar radii against Kepler-8b’s published 0.146 (21% error, mostly limb darkening). A scipy N-body simulator then tested transit-timing variations for signs of a hidden second planet.',
-      footnote: 'scipy.curve_fit · solve_ivp N-body',
-    },
-    {
-      num: 'B.04',
-      title: 'Habitability',
-      body: 'Kepler’s third law places the planet 0.0483 AU out — 8× closer than Mercury — with an equilibrium temperature of 1661.7 K. The computed habitable zone spans 1.642–2.365 AU, well outside the planet’s orbit.',
-      footnote: "Kepler's 3rd law · equilibrium temp",
-    },
-  ] as { num: string; title: string; body: string; footnote: string }[],
-  phases: [
-    {
-      num: 'P1',
-      name: 'Method Selection',
-      note: 'Compared transit, radial velocity, direct imaging, and microlensing; chose transit for reliability and open data.',
-    },
-    { num: 'P2', name: 'Data Acquisition', note: 'Pulled Kepler photometry for KIC 6922244 (Kepler-8) with lightkurve.' },
-    {
-      num: 'P3',
-      name: 'Cleaning & Detrending',
-      note: 'Removed NaNs/outliers, normalized flux, flattened long-term stellar variability.',
-    },
-    {
-      num: 'P4',
-      name: 'Period Search',
-      note: 'Ran a BLS periodogram, found the dominant 3.52-day peak, phase-folded the light curve.',
-    },
-    {
-      num: 'P5',
-      name: 'Physical Characterization',
-      note: 'Derived planet radius, semi-major axis, equilibrium temperature, and habitable-zone boundaries.',
-    },
-    {
-      num: 'P6',
-      name: 'Companion Check',
-      note: 'Built a scipy N-body simulator to test whether timing variations hinted at a hidden second planet.',
-    },
   ],
 }
 

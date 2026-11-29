@@ -66,7 +66,7 @@ export const projects: Project[] = [
       'Trade-off analysis across layout alternatives; materials selected within a $2,300 BOM to meet cleanroom and conveyance requirements.',
     links: [{ label: 'Writeup ↗', href: '/skyline-transport-writeup.pdf' }],
     caseStudy: '/projects/skyline',
-    cover: { src: '/photos/asme-cadathon.jpg', alt: 'Justin and a teammate holding up ASME CADathon award gears' },
+    cover: { src: '/covers/skyline.jpg', alt: 'CAD render of the overhead gantry: a stepper-driven carriage on a black T-slot rail holding a stack of perforated storage trays' },
   },
   {
     index: '[ 004 ] · jul_2026',
@@ -104,15 +104,5 @@ export const projects: Project[] = [
     ],
     caseStudy: '/projects/flux',
     cover: { src: '/photos/flux-glasses.jpg', alt: 'Justin wearing Meta Ray-Ban glasses, tapping the frame to give a voice command', focus: '50% 35%' },
-  },
-  {
-    index: '[ 007 ] · aug_2026',
-    title: 'Exoplanet Transit',
-    tags: ['Astrophysics', 'Python · lightkurve', 'Signal Processing', 'Kepler data'],
-    desc: 'Kepler photometry pipeline that detects, characterizes, and stress-tests a real exoplanet transit signal — built with a 7-person team for Astron 9 (Introduction to Python for Astrophysics).',
-    proof:
-      'A Box Least Squares periodogram recovers a 3.52-day period at power ≈570 against a ≈10–50 noise floor, matching the published orbital period of Kepler-8b — an independently confirmed exoplanet, recovered from raw NASA brightness data alone.',
-    links: [{ label: 'Writeup ↗', href: '/exoplanet-transit-writeup.pdf' }],
-    caseStudy: '/projects/exoplanet',
   },
 ]

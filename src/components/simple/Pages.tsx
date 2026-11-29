@@ -3,7 +3,7 @@ import { now } from '../../data/now'
 import { experience } from '../../data/experience'
 import { projects } from '../../data/projects'
 import { skillGroups } from '../../data/skills'
-import { aboutBio, education, photos } from '../../data/about'
+import { education, photos } from '../../data/about'
 import { PhotoStrip } from './PhotoStrip'
 import { writingItems, writingPage } from '../../data/writing'
 import { fmtDate } from '../../data/nav'
@@ -23,7 +23,6 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
   return (
     <Layout title="About" current="/about" navigate={navigate}>
       <PhotoStrip photos={photos} />
-      <p className="sb-lede">{aboutBio}</p>
 
       <Section title="Now">
         <dl className="sb-dl">
