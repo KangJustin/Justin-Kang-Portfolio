@@ -66,7 +66,7 @@ export const projects: Project[] = [
       'Trade-off analysis across layout alternatives; materials selected within a $2,300 BOM to meet cleanroom and conveyance requirements.',
     links: [{ label: 'Writeup ↗', href: '/skyline-transport-writeup.pdf' }],
     caseStudy: '/projects/skyline',
-    cover: { src: '/photos/asme-cadathon.jpg', alt: 'Justin and a teammate holding up ASME CADathon award gears' },
+    cover: { src: '/covers/skyline.jpg', alt: 'CAD render of the overhead gantry: a stepper-driven carriage on a black T-slot rail holding a stack of perforated storage trays' },
   },
   {
     index: '[ 004 ] · jul_2026',

@@ -265,6 +265,7 @@ export const skyline = {
   tags: ['CAD', 'Cleanroom Systems', 'Mechanical Design', 'Trade-off Analysis'],
   desc: 'Modular overhead gantry and motorized cart system for semiconductor cleanroom material handling, designed around ISO 14644 constraints, vibration control, and a $2,300 BOM.',
   writeupUrl: '/skyline-transport-writeup.pdf',
+  image: { src: '/projects/skyline-system.jpg', alt: 'CAD render of the full system: the gantry carries a tray stack along an overhead rail above the cart, which lifts a second tray stack to the handoff height' },
   specs: [
     { label: 'Award', value: '2nd · ASME CADathon ’25' },
     { label: 'Standard', value: 'ISO 14644 cleanroom' },
