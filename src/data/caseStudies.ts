@@ -13,6 +13,59 @@ export interface CsStage {
   body: string
 }
 
+// ---------- Stair Master ----------
+// Every number here is from simulation (see the repo's SUBMISSION.md).
+
+export const stairmaster = {
+  date: 'dec_2026',
+  tags: ['Humanoid RL', 'Unitree G1', 'PPO', 'MuJoCo'],
+  event: 'RoboHouse Hack, Menlo Park, powered by Ultimate Bots',
+  desc: 'We scanned a real house staircase with a phone, turned it into a physics simulation, and trained a Unitree G1 humanoid to climb it. In simulation it climbs all 11 steps in 100 of 100 tries, and the first three, then stops and stands on the landing, in 100 of 100 too.',
+  role: 'The scanned-stair simulation, training the climbing policy, and the controller for the testing lab',
+  specs: [
+    { label: 'Award', value: '1st · Humanoids track, RoboHouse Hack ’26' },
+    { label: 'Prize', value: '10 hours on the real humanoid' },
+    { label: 'Team', value: 'Two, with Romano Almazan' },
+    { label: 'Robot', value: 'Unitree G1 in simulation: one network moves all 29 joints, 50 times a second' },
+    { label: 'Stairs', value: '11 steps, 14.7 to 24.9 cm tall, 1.09 m wall to wall, a landing after step 3' },
+    { label: 'Compute', value: 'One NVIDIA H100 on Nebius' },
+    { label: 'Stack', value: 'Python, PyTorch, PPO, MuJoCo Warp, Kinema (Unity), ONNX' },
+  ] as CsSpec[],
+  pipeline: [
+    { title: 'Scan', img: { src: '/projects/stairmaster/scan.webp', alt: 'The phone scan of the staircase: a wall, eleven steps and a wooden landing, rendered in Unity' }, body: 'A phone scan of the stairs in a house. We measured every step from the mesh: 11 steps from 14.7 to 24.9 cm, with a landing after the third.' },
+    { title: 'Rebuild', img: { src: '/projects/stairmaster/shapes.webp', alt: 'The same staircase rebuilt from plain grey boxes for the physics engine' }, body: 'Solid boxes fitted to the scan, so the physics sees clean edges. The scan ends just past step 11, so the platform at the top is ours.' },
+    { title: 'Practice', img: { src: '/projects/stairmaster/practice.webp', alt: 'Robots on rows of orange practice staircases of different heights' }, body: '16,384 robots at once: flat ground, then practice steps up to 20 cm, then the house stairs at 60%, 80% and 100% of their real height.' },
+    { title: 'Toughen', body: 'Shoves every few seconds, wrong sensor readings, late motors, and robots of different weight and friction. The stock ankles were stronger than the real ones (50 vs 35 N·m), so we fixed them to match Unitree’s published numbers.' },
+    { title: 'Move like a person', body: 'Arm and waist motion comes from recorded human walking (LAFAN1). A motion prior rewards a human-like gait while the network learns the balance and the stepping.' },
+    { title: 'Hand off', body: 'Retrained for the testing lab’s input format (NVIDIA GEAR-SONIC) and exported to ONNX. Without seeing the stairs, it climbed them in 98 of 100 tries in our MuJoCo test.' },
+  ],
+  results: [
+    { test: 'The 3 wooden steps, then stop on the landing', before: 90, after: 100 },
+    { test: 'Same, with shoves, sensor errors and different robots', before: 3, after: 85 },
+    { test: 'All 11 steps', before: 77, after: 100 },
+    { test: 'Lab controller, house stairs', note: '(blind, GEAR-SONIC format)', after: 98 },
+  ],
+  smoothness: [
+    { label: 'Typical body acceleration', unit: 'm/s²', before: 3.9, after: 1.9 },
+    { label: 'Body wobble', unit: 'rad/s', before: 1.4, after: 0.33 },
+  ],
+  contributions: [
+    'Turned the phone scan into a physics scene: measured each step from the mesh and fit solid boxes to it.',
+    'Wrote the climbing task and its practice plan, from flat ground to the full-height house stairs, and taught the robot to stop and stand on the landing.',
+    'Trained on a Nebius H100 with 16,384 robots at once, about 110,000 simulation steps a second.',
+    'Added the toughening: shoves, sensor errors, motor delay, different weight and friction, and motor limits corrected to Unitree’s published values.',
+    'Added a motion prior from recorded human walking, so the arms, waist and gait move more like a person’s.',
+    'Retrained the policy for the testing lab’s GEAR-SONIC input format in two stages, exported it to ONNX, and wrote the tests: flat ground, shoves, steps from 6 to 18.5 cm, and the house stairs.',
+  ],
+  limitations: [
+    'Simulation only. Not tested on a real robot yet.',
+    'The robot is told roughly where it is and how fast it is going. A real robot would have to estimate both.',
+    'It still swings its feet faster than a person would, about 4 m/s at peak.',
+    'The steps are solid boxes fitted to the scan, not the scan itself, and the platform at the top is our addition.',
+  ],
+  next: 'The prize is 10 hours on a real humanoid. Next is finding out how much of this holds up on hardware.',
+}
+
 // ---------- Next Stop ----------
 
 export const nextstop = {

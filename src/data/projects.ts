@@ -21,6 +21,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    index: '[ 009 ] · dec_2026',
+    title: 'Stair Master',
+    tags: ['Humanoid RL', 'Unitree G1', 'PPO', 'MuJoCo'],
+    desc: 'A simulated Unitree G1 humanoid that climbs a phone scan of real house stairs: all 11 steps in 100 of 100 simulated tries. 1st place, Humanoids track, RoboHouse Hack in Menlo Park (Dec 2026).',
+    proof: 'Trained with 16,384 robots at once on one H100, with shoves, sensor errors and motor delay; retrained for NVIDIA GEAR-SONIC’s input format and exported to ONNX.',
+    links: [],
+    caseStudy: '/projects/stairmaster',
+    cover: { src: '/covers/stairmaster.jpg', alt: 'Simulated Unitree G1 on the landing of a phone-scanned staircase, rendered in Unity' },
+  },
+  {
     index: '[ 008 ] · nov_2026',
     title: 'Next Stop',
     tags: ['iOS game', 'Mandarin (HSK)', 'SpriteKit + SwiftUI', 'Convex'],
