@@ -28,7 +28,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   '/experience': {
     title: 'Experience | Justin Kang',
     description:
-      'Robotics QA at Ambi Robotics, undergraduate research at Berkeley AI Research (RAIL), and football operations with the Los Angeles Rams.',
+      'Robotics QA at Ambi Robotics, course coordinator for the Newton Lecture Series at Berkeley SCET, undergraduate research at Berkeley AI Research (RAIL), and football operations with the Los Angeles Rams.',
   },
   '/projects': {
     title: 'Projects | Justin Kang',

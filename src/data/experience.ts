@@ -11,6 +11,14 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
+    dates: 'dec_2026 — present',
+    loc: 'berkeley, ca',
+    org: 'Sutardja Center for Entrepreneurship & Technology (SCET), UC Berkeley',
+    role: 'Course Coordinator · Newton Lecture Series',
+    summary:
+      'Co-run the Newton Berkeley Changemaker Series, a weekly speaker course for 200+ students that I took myself in Spring 2026. Bring in guest speakers from invitation to follow-up, run enrollment, bCourses and in-class operations, and support students much like a TA. Create social and promo content and gather photos and stories for SCET newsletters and reports.',
+  },
+  {
     dates: 'fall_2026 — present',
     loc: 'berkeley, ca',
     org: 'Ambi Robotics',
