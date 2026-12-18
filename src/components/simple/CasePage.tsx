@@ -2,6 +2,7 @@ import * as caseData from '../../data/caseStudies'
 import { projects } from '../../data/projects'
 import { caseSlugs, fmtDate } from '../../data/nav'
 import { Layout, Link, Section } from './Layout'
+import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
 
 // One template for every case study. Each case's data object has a
@@ -75,6 +76,8 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
   if (!d || !project) return null
   const next = caseSlugs[(i + 1) % caseSlugs.length]
   const nextTitle = projects.find((p) => p.caseStudy === `/projects/${next}`)?.title
+  if (slug === 'stairmaster')
+    return <StairMasterPage navigate={navigate} next={nextTitle ? { href: `/projects/${next}`, title: nextTitle } : undefined} />
   const role = d.proof?.role ?? d.role
   const links = [
     d.codeUrl && { label: 'Code', href: d.codeUrl },

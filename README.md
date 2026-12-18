@@ -11,6 +11,7 @@ This portfolio is built around a systems/terminal visual language: a near-black 
 
 The site highlights:
 
+- **Stair Master**: a simulated Unitree G1 humanoid that climbs a phone scan of real house stairs, 1st place in the Humanoids track at RoboHouse Hack. Its page has Unity and MuJoCo renders of a recorded run and an interactive drawing of every frame.
 - **BuzzBuddy** — agentic iOS impairment-detection app, 3rd place at an MLH × DigitalOcean hackathon.
 - **UrbanPilot** — multi-agent urban planning scenario dashboard using public datasets.
 - **Flux (BarelyAtWork)** — voice-to-workflow automation system for Meta Ray-Ban glasses.
