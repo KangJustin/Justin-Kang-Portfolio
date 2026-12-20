@@ -11,20 +11,20 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    dates: 'dec_2026 — present',
-    loc: 'berkeley, ca',
-    org: 'Sutardja Center for Entrepreneurship & Technology (SCET), UC Berkeley',
-    role: 'Course Coordinator · Newton Lecture Series',
-    summary:
-      'Co-run the Newton Berkeley Changemaker Series, a weekly speaker course for 200+ students that I took myself in Spring 2026. Bring in guest speakers from invitation to follow-up, run enrollment, bCourses and in-class operations, and support students much like a TA. Create social and promo content and gather photos and stories for SCET newsletters and reports.',
-  },
-  {
     dates: 'fall_2026 — present',
     loc: 'berkeley, ca',
     org: 'Ambi Robotics',
     role: 'Robotics QA Intern',
     summary:
       'Test and validate the AI-powered AmbiSort and AmbiStack pick-and-place systems alongside the CTO and software team. Diagnose failures from system logs and Grafana dashboards and triage 1–2 defect tickets a day in Jira and Asana; caught a recurring gantry collision fault and reported it with suggested fixes. Led 3 customer demos of the conveyor system and operator HMI.',
+  },
+  {
+    dates: 'dec_2026 — present',
+    loc: 'berkeley, ca',
+    org: 'Sutardja Center for Entrepreneurship & Technology (SCET), UC Berkeley',
+    role: 'Course Coordinator · Newton Lecture Series',
+    summary:
+      'Co-run the Newton Berkeley Changemaker Series, a weekly speaker course for 200+ students that I took myself in Spring 2026. Bring in guest speakers from invitation to follow-up, run enrollment, bCourses and in-class operations, and support students. Create social and promo content and gather photos and stories for SCET newsletters and reports.',
   },
   {
     dates: 'oct_2024 — may_2026',
