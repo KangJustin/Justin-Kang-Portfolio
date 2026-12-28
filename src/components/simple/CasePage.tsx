@@ -3,6 +3,7 @@ import { projects } from '../../data/projects'
 import { fmtDate } from '../../data/nav'
 import { Layout, Link, Section } from './Layout'
 import { BuildPhotos, FramesToCad, ScanRuns } from './ExcaScans'
+import { BuzzTests } from './BuzzTests'
 import { MoreProjects } from './Wall'
 import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
@@ -102,6 +103,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         </ul>
       )}
       {slug === 'excascan' && <ScanRuns />}
+      {slug === 'buzzbuddy' && <BuzzTests />}
       {d.quote && <blockquote className="sb-quote">{d.quote}</blockquote>}
 
       {(role || d.specs?.length) && (

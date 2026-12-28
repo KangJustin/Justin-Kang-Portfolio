@@ -47,10 +47,18 @@ def build(night):
         for k in range(h): R(x+k*2,78-k,w-k*4,1,'#a5d98f' if not night else '#7fb98a')
     # ground + road
     ground=len(out)
-    R(0,77,WU,31,'#7cc243');R(0,86,WU,16,'#e7c78f');R(0,86,WU,1,'#c9a46a');R(0,101,WU,1,'#c9a46a')
-    for i in range(0,WU,9): R(i+(i*7%5),80+(i%3),2,1,'#5fa331');R((i*5+3)%(WU-3),104+(i%3),2,1,'#5fa331')
-    for i in range(4,WU,13): R(i,89+(i%9),2,1,'#d2ae76')
+    R(0,77,WU,31,'#7cc243')
+    for i in range(0,WU,9): R(i+(i*7%5),79+(i%3),2,1,'#5fa331');R((i*5+3)%(WU-3),106+(i%2),2,1,'#5fa331')
     for i,x in enumerate((44,83,130,163,201)): R(x,81,1,1,('#ffffff','#ffd866','#ff9bb3')[i%3])
+    for y,h in((83,3),(101,4)):  # sidewalks
+        R(0,y,WU,h,'#ddd3c3');[R(x,y,1,h,'#c8bca9') for x in range(5,WU,12)]
+    R(0,86,WU,15,'#8b919b');R(0,86,WU,1,'#6d737d');R(0,100,WU,1,'#6d737d')
+    for x in range(2,WU,12):
+        if not 203<x+6<222: R(x,93,7,1,'#ffe27a' if not night else '#a8934a',True)
+    for x in(26,97,151,262): R(x,89+x%4*3,3,1,'#7c828c')
+    for k in range(6): R(209,87+k*2.25,8,1.25,'#f7f4ea')  # crosswalk
+    R(206,94,1,6,'#f7f4ea');R(219,87,1,6,'#f7f4ea')
+    R(122,96,4,2,'#6d737d');R(123,96,2,1,'#5b616b')
     ground=out[ground:]
     B=78
     def house(x,w,h,wall,dark,roof,roof2):
@@ -120,8 +128,9 @@ def build(night):
     for a in((160,B-9,6,9,'#f2a51d'),(166,B-7,2,1,'#dfe6ea'),(167,B-7,1,5,'#dfe6ea'),(166,B-3,2,1,'#dfe6ea'),(160,B-9,1,9,'#ffc64a'),(159,B-12,8,3,'#ffffff'),(160,B-13,5,1,'#ffffff'),(165,B-9,1,2,'#ffffff')): R(*a,True)
     a1=[];a2=[];R(162,B-3,1,1,'#ffe6a3',True,a1);R(164,B-6,1,1,'#ffe6a3',True,a1);R(162,B-5,1,1,'#ffe6a3',True,a2);R(164,B-2,1,1,'#ffe6a3',True,a2);out+=[G('da',a1),G('db',a2)]
     # driving school: a student-driver car in the garage, a traffic light, a cone
-    def car(x,y,q):
-        for a,b,w,h,c in((3,-5,9,3,'#ffffff'),(4,-4,3,2,'#7fc4e6'),(8,-4,3,2,'#7fc4e6'),(0,-2,16,3,'#ffffff'),(0,0,16,1,'#d5dbe0'),(5,-7,6,2,'#ffcf33'),(2,1,3,2,'#1c1f24'),(11,1,3,2,'#1c1f24'),(15,-2,1,1,'#ff5a45'),(0,-2,1,1,'#fff3b0')): R(x+a,y+b,w,h,c,True,q)
+    def car(x,y,q,c='#ffffff',c2='#d5dbe0'):
+        for a,b,w,h,k in((3,-5,10,3,c),(4,-4,3,2,'#7fc4e6'),(8,-4,4,2,'#7fc4e6'),(5,-4,1,1,'#3b2a20'),(5,-3,1,1,'#f0c39a'),(9,-4,1,1,'#c98d2b'),(9,-3,1,1,'#e2b08a'),(0,-2,16,3,c),(0,0,16,1,c2),(2,1,3,2,'#1c1f24'),(11,1,3,2,'#1c1f24'),(15,-2,1,1,'#ff5a45'),(0,-2,1,1,'#fff3b0'),(2.5,-8.5,11,3,'#ffcf33')): R(x+a,y+b,w,h,k,True,q)
+        q.append(text('STUDENT',(x+8)*U,(y-6)*U,12,'#2a1f1b'))
     R(174,B-24,30,24,'#f6efe2');R(202,B-24,2,24,'#d8cfbd');R(172,B-26,34,3,'#1f3f77')
     for k in range(6): R(174+k*5,B-23,5,4,'#e8503a' if k%2 else '#ffffff')
     R(175,B-15,20,15,'#1f3f77');R(176,B-14,18,14,'#59636b' if not night else '#8a7a52',night);R(176,B-14,18,1,'#fff3b0');R(176,B-1,18,1,'#3c444a')
@@ -168,19 +177,47 @@ def build(night):
     q=[];R(284,B-24,6,4,'#59636b',True,q);R(286,B-20,2,4,'#7e8890',True,q);[R(282,B-16+k*3,10,2,'#f4f7f8' if k%2 else '#9fb0ba',True,q) for k in range(3)];out.append(G('gantry',q))
     R(280,B-2,24,2,'#8fa3ad',True)
     tree(236);tree(269)
+    # students walking to their lesson (they go in at the driving school)
+    for k,(hair,top,bag) in enumerate((('#5b3a22','#e8661c','#2f7be0'),('#20262b','#7c4fc0','#2fa866'))):
+        q=[];s1=[];s2=[]
+        for x,y,w,h,c in((1,-10,4,2,hair),(1,-8,4,2,'#e8b98f'),(4,-8,1,1,'#241a16'),(1,-6,4,4,top),(-1,-6,2,3,bag)): R(x,85+y,w,h,c,True,q)
+        for l,a in((s1,0),(s2,1)): R(1,83,1,1+a,'#3a4c78',True,l);R(4,83,1,2-a,'#3a4c78',True,l)
+        out.append(G('student',q+[G('fa',s1),G('fb',s2)],f'--x:{(600,120)[k]}px;animation-delay:-{6+15*k}s'))
     traffic=len(out)
-    # car (oxford)
-    q=[];car(0,91,q)
-    if night: R(-7,90,7,1,'#fff3b0',True,q)
-    out.append(G('car',q))
-    # justin + capybara
+    # far lane, driving left: student drivers out on a lesson
+    for k,(c,c2) in enumerate((('#ffffff','#d5dbe0'),('#3d6fd6','#2a4fa3'))):
+        q=[];car(0,90,q,c,c2)
+        if night: R(-7,89,7,1,'#fff3b0',True,q)
+        out.append(G('left',q,f'--x:{(560,1010)[k]}px;animation-delay:-{8+15*k}s'))
+    # near lane, driving right: the Next Stop bus and the RC excavator
+    q=[];R(-30,87,30,12,'#d1493f',True,q);R(-30,86,29,1,'#a93229',True,q);R(-30,97,30,2,'#a93229',True,q)
+    for k in range(6): R(-29+k*4.75,88,4,3.5,'#bfe6f5' if not night else '#fff3b0',True,q)
+    R(-28,89.5,3,2,'#b57a45',True,q);R(-26,89,1,1,'#83542d',True,q)
+    for x,h in((-18.5,'#241a16'),(-13,'#8a4b2a')): R(x,89,2,1,h,True,q);R(x,90,2,1.5,'#f0c39a',True,q)
+    R(-24,92.5,19,4,'#fffbe9',True,q);q.append(text('NEXT STOP',-14.5*U,95.9*U,15,'#a93229'))
+    for x in(-26,-8): R(x,98,4,3,'#1c1f24',True,q);R(x+1,99,2,1,'#8b919b',True,q)
+    R(-1,96,1,1,'#fff3b0',True,q)
+    if night: R(0,96,8,1,'#fff3b0',True,q)
+    out.append(G('right',q,'--x:330px;animation-delay:-8s'))
+    q=[];R(-23,97,15,4,'#15191d',True,q);[R(-22+k*4,98,2,2,'#7e8890',True,q) for k in range(3)]
+    R(-21,90,10,7,ex,True,q);R(-20,91,4,4,'#bfe6f5',True,q);R(-22,92,1,4,'#d8930b',True,q);R(-20,89,1,1,'#ff5a45',True,q)
+    for x,y,w,h,c in((-11,88,3,3,ex),(-9,86,3,3,ex),(-7,88,3,3,ex),(-5,91,2,3,'#d8930b'),(-6,94,5,3,'#20262b'),(-1,95,1,1,'#7cf0c8')): R(x,y,w,h,c,True,q)
+    out.append(G('right',q,'--x:1200px;animation-delay:-23s'))
+    # near sidewalk: a parcel robot, then justin + capybara
+    q=[];R(1,95,7,6,'#d9a566',True,q);R(4,95,1,6,'#b57f45',True,q);R(5.5,98,2,1,'#fffbe9',True,q);R(0,101,9,3,'#eef3f6',True,q);R(1,102,1,1,'#2f7be0',True,q);R(1,104,2,1,'#1c1f24',True,q);R(6,104,2,1,'#1c1f24',True,q)
+    out.append(G('parcel',q))
     q=[];s1=[];s2=[];cb='#b57a45';cd='#83542d'
-    for x,y,w,h,c in((18,-13,6,3,'#241a16'),(17,-11,1,3,'#241a16'),(18,-10,6,3,'#f0c39a'),(20,-9,1,1,'#241a16'),(23,-9,1,1,'#241a16'),(17,-7,8,4,'#2b3138' if not night else '#4a5568'),(0,-7,10,4,cb),(8,-10,5,4,cb),(12,-8,2,2,cd),(9,-11,1,1,cd),(11,-9,1,1,'#241a16')): R(x,100+y,w,h,c,True,q)
+    for x,y,w,h,c in((18,-13,6,3,'#241a16'),(17,-11,1,3,'#241a16'),(18,-10,6,3,'#f0c39a'),(20,-9,1,1,'#241a16'),(23,-9,1,1,'#241a16'),(17,-7,8,4,'#2b3138' if not night else '#4a5568'),(0,-7,10,4,cb),(8,-10,5,4,cb),(12,-8,2,2,cd),(9,-11,1,1,cd),(11,-9,1,1,'#241a16')): R(x,104+y,w,h,c,True,q)
     for l,(a,b) in((s1,(0,1)),(s2,(1,0))):
-        for x,on in((18,a),(22,b)): R(x,97,2,2+on,'#4a6db0',True,l)
-        for x,on in((1,b),(7,a)): R(x,97,2,2+on,cd,True,l)
+        for x,on in((18,a),(22,b)): R(x,101,2,2+on,'#4a6db0',True,l)
+        for x,on in((1,b),(7,a)): R(x,101,2,2+on,cd,True,l)
     out.append(G('walk',q+[G('fa',s1),G('fb',s2)]))
     traffic=out[traffic:]
+    # the stair robot crosses when the light is red
+    q=[];l1=[];l2=[]
+    for a,b,w,h,c in((1,-13,4,4,'#eef3f6'),(1,-12,4,1,'#20262b'),(0,-9,6,5,'#cfd8de'),(-1,-8,1,4,'#9fb0ba'),(6,-8,1,4,'#9fb0ba'),(2,-7,2,1,'#2f7be0')): R(210+a,85+b,w,h,c,True,q)
+    R(211,81,2,4,'#eef3f6',True,l1);R(214,81,2,3,'#cfd8de',True,l1);R(211,81,2,3,'#cfd8de',True,l2);R(214,81,2,4,'#eef3f6',True,l2)
+    out.append(G('cross',q+[G('fa',l1),G('fb',l2)]))
     # signs + name
     def sign(cx,y,s,slug,box):
         k=25;w=sum(FONT[500].getGlyphSet()[FONT[500].getBestCmap()[ord(c)]].width for c in s)*k/FONT[500]['head'].unitsPerEm+22;x=round((cx*U-w/2)/4)*4;w=round(w/4)*4
@@ -192,22 +229,26 @@ def build(night):
     kf='0%{transform:translate(0,0);opacity:1}'+''.join(f'{10+i*11}%,{18+i*11}%{{transform:translate({i*16+16 if i<6 else 96}px,{-(i*12+12) if i<6 else -72}px);opacity:1}}' for i in range(6))+'92%{transform:translate(96px,-72px);opacity:1}94%{transform:translate(96px,-72px);opacity:0}96%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:1}'
     css=f'''.town .t-cloud{{transform:translateX(var(--x));animation:town-cl linear infinite}}@keyframes town-cl{{from{{transform:translateX(-90px)}}to{{transform:translateX({WU*U+10}px)}}}}
 .town .t-walk{{transform:translateX(400px);animation:town-wk 60s linear -22s infinite}}@keyframes town-wk{{from{{transform:translateX(-110px)}}to{{transform:translateX({WU*U+10}px)}}}}
-.town .t-car{{transform:translateX(660px);animation:town-cr 20s linear -3s infinite}}@keyframes town-cr{{from{{transform:translateX({WU*U+40}px)}}55%,to{{transform:translateX(-110px)}}}}
+.town .t-left{{transform:translateX(var(--x));animation:town-lf 30s linear infinite}}@keyframes town-lf{{0%,20%{{transform:translateX({WU*U+40}px)}}40%,50%{{transform:translateX(884px)}}98%,to{{transform:translateX(-110px)}}}}
+.town .t-right{{transform:translateX(var(--x));animation:town-rt 30s linear infinite}}@keyframes town-rt{{0%{{transform:translateX(-40px)}}40%,50%{{transform:translateX(818px)}}78%,to{{transform:translateX({WU*U+130}px)}}}}
+.town .t-parcel{{transform:translateX(900px);animation:town-pc 48s linear -14s infinite}}@keyframes town-pc{{from{{transform:translateX({WU*U+20}px)}}to{{transform:translateX(-60px)}}}}
+.town .t-student{{transform:translateX(var(--x));animation:town-st 30s linear infinite}}@keyframes town-st{{0%{{transform:translateX(-40px);opacity:1}}93%{{transform:translateX(792px);opacity:1}}93.1%,to{{transform:translateX(792px);opacity:0}}}}
+.town .t-cross{{animation:town-cx 30s linear -8s infinite}}@keyframes town-cx{{0%,40.5%{{transform:none}}49%,90.5%{{transform:translateY(76px)}}99%,to{{transform:none}}}}
 .town .t-climb{{transform:translate(48px,-36px);animation:town-cb 9s steps(1,end) infinite}}@keyframes town-cb{{{kf}}}
 .town .t-fa,.town .t-da{{animation:town-a .5s steps(1,end) infinite}}.town .t-fb,.town .t-db{{opacity:0;animation:town-b .5s steps(1,end) infinite}}.town .t-da,.town .t-db{{animation-duration:2.4s}}@keyframes town-a{{0%{{opacity:1}}50%,to{{opacity:0}}}}@keyframes town-b{{0%{{opacity:0}}50%,to{{opacity:1}}}}
 .town .t-gantry{{animation:town-gn 7s steps(6,end) infinite alternate}}@keyframes town-gn{{from{{transform:none}}to{{transform:translateX(44px)}}}}
 .town .t-sway{{animation:town-sw 3s steps(1,end) infinite}}@keyframes town-sw{{0%{{transform:none}}50%,to{{transform:translateY(4px)}}}}
 .town .t-blink{{animation:town-bl 11s steps(1,end) infinite}}@keyframes town-bl{{0%{{opacity:1}}70%{{opacity:.25}}85%,to{{opacity:1}}}}
 .town .t-s1,.town .t-s2,.town .t-s3,.town .t-l1,.town .t-l2{{opacity:0}}.town .t-s0{{animation:town-s0 10s steps(1,end) infinite}}.town .t-s1{{animation:town-s1 10s steps(1,end) infinite}}.town .t-s2{{animation:town-s2 10s steps(1,end) infinite}}.town .t-s3{{animation:town-s3 10s steps(1,end) infinite}}@keyframes town-s0{{0%{{opacity:1}}30%,to{{opacity:0}}}}@keyframes town-s1{{0%{{opacity:0}}30%{{opacity:1}}60%,to{{opacity:0}}}}@keyframes town-s2{{0%{{opacity:0}}60%{{opacity:1}}74%,to{{opacity:0}}}}@keyframes town-s3{{0%{{opacity:0}}74%,to{{opacity:1}}}}
-.town .t-l0{{animation:town-l0 12s steps(1,end) infinite}}.town .t-l1{{animation:town-l1 12s steps(1,end) infinite}}.town .t-l2{{animation:town-l2 12s steps(1,end) infinite}}@keyframes town-l0{{0%{{opacity:1}}45%,to{{opacity:0}}}}@keyframes town-l1{{0%{{opacity:0}}88%,to{{opacity:1}}}}@keyframes town-l2{{0%{{opacity:0}}45%{{opacity:1}}88%,to{{opacity:0}}}}
+.town .t-l0{{animation:town-l0 15s steps(1,end) -8s infinite}}.town .t-l1{{animation:town-l1 15s steps(1,end) -8s infinite}}.town .t-l2{{animation:town-l2 15s steps(1,end) -8s infinite}}@keyframes town-l0{{0%{{opacity:0}}78%,to{{opacity:1}}}}@keyframes town-l1{{0%{{opacity:0}}66%{{opacity:1}}78%,to{{opacity:0}}}}@keyframes town-l2{{0%{{opacity:1}}66%,to{{opacity:0}}}}
 .town .t-grow{{animation:town-gr 14s steps(1,end) calc(var(--d) - 4s) infinite backwards}}@keyframes town-gr{{0%{{opacity:0}}20%{{opacity:1}}78%,to{{opacity:0}}}}
 .town .t-app{{animation:town-ap 3s steps(1,end) infinite}}@keyframes town-ap{{0%{{opacity:1}}55%,to{{opacity:.35}}}}
 .town .t-tw{{animation:town-tw 5s steps(1,end) infinite}}@keyframes town-tw{{0%{{opacity:1}}60%{{opacity:.3}}75%,to{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.town *{{animation:none!important}}}}
 .town .hit{{fill:#fff;fill-opacity:0}}.town .place:hover .hit,.town .place:focus-visible .hit{{fill-opacity:.16}}.town .place:hover .sign,.town .place:focus-visible .sign{{transform:translateY(-8px)}}.town .place{{cursor:pointer;outline:none}}.town .place:focus-visible .hit{{stroke:#ffd866;stroke-width:4}}'''
     alt='Pixel-art town where each building is one of Justin’s projects'
-    move=[l for l in css.split('\n') if any(k in l for k in('t-walk','t-car','t-fa','reduced-motion'))]
-    road=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {83*U} {WU*U} {22*U}" preserveAspectRatio="xMidYMid slice" class="town road" aria-hidden="true"><style>{chr(10).join(move)}</style><g shape-rendering="crispEdges">{"".join(ground+traffic)}</g></svg>'
+    move=[l for l in css.split('\n') if any(k in l for k in('t-walk','t-left','t-right','t-parcel','t-fa','reduced-motion'))]
+    road=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {80*U} {WU*U} {28*U}" preserveAspectRatio="xMidYMid slice" class="town road" aria-hidden="true"><style>{chr(10).join(move)}</style><g shape-rendering="crispEdges">{"".join(ground+traffic)}</g></svg>'
     return road,f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WU*U} {HU*U}" width="{WU*U}" height="{HU*U}" class="town" role="group" aria-label="{alt}"><style>{css}</style><g shape-rendering="crispEdges">{"".join(out)}</g></svg>'
 OUT.mkdir(exist_ok=True)
 for n in(0,1):

@@ -241,7 +241,8 @@ img {
 }
 
 .road-strip {
-  height: 88px;
+  /* the road's own shape, so nothing driving on it is cut off */
+  height: max(88px, 9.05vw);
   overflow: hidden;
 }
 
@@ -1114,10 +1115,6 @@ main.sb-wrap > .sb-h2,
   max-width: var(--measure);
 }
 
-.sm-intro--gap {
-  margin-top: 2.5em;
-}
-
 .sm-inline-dot,
 .sm-inline-ring {
   display: inline-block;
@@ -1456,6 +1453,10 @@ main.sb-wrap > .sb-h2,
 .sb-section > .sm-bars,
 .sb-section > .ex-row {
   grid-column: 1 / -1;
+}
+
+.sm-results + .sm-bars {
+  margin-top: 2.5rem;
 }
 
 .sb-section > .sb-h2 {

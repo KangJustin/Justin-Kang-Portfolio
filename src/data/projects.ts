@@ -112,7 +112,7 @@ export const projects: Project[] = [
       link: { label: 'Code', href: 'https://github.com/KangJustin/buzzbuddy' },
       line: 'MLH × DigitalOcean', focus: '50% 45%',
     },
-    cover: { src: '/covers/buzzbuddy-demo.jpg', alt: 'Three phones running BuzzBuddy: the start button, the reaction-time test, and the result', video: '/covers/buzzbuddy.mp4' },
+    cover: { src: '/covers/buzzbuddy-demo.jpg', alt: 'Three phones running BuzzBuddy’s reaction, memory and balance tests', video: '/covers/buzzbuddy.mp4' },
   },
   {
     index: '[ 003 ] · apr_2025',

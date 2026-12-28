@@ -82,7 +82,6 @@ export function StairMasterPage({ navigate }: { navigate: Navigate }) {
           <span className="sm-inline-dot" aria-hidden="true" /> made it, <span className="sm-inline-ring" aria-hidden="true" /> didn’t.
         </p>
         <ResultGrids results={d.results} />
-        <p className="sm-intro sm-intro--gap">Smoother, too. Lower is better.</p>
         <Smoothness rows={d.smoothness} />
       </Section>
 
