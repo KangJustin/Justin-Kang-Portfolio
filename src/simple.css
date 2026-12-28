@@ -1384,6 +1384,20 @@ main.sb-wrap > .sb-h2,
   font-size: 1rem;
 }
 
+/* One wide picture with two 4:3 ones stacked beside it; the columns are set
+   so both sides come out the same height. */
+.ex-lead {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  gap: 0.75rem;
+}
+
+.ex-lead > :first-child {
+  grid-row: span 2;
+  height: 100%;
+  object-fit: cover;
+}
+
 .sb-steps + .ex-row {
   margin-top: 2rem;
 }
@@ -1410,8 +1424,14 @@ main.sb-wrap > .sb-h2,
   }
 
   .ex-row--4,
-  .ex-row--parts {
+  .ex-row--parts,
+  .ex-lead {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ex-lead > :first-child {
+    grid-area: 1 / 1 / auto / -1;
+    height: auto;
   }
 }
 

@@ -11,10 +11,27 @@ const OBJECTS = [
   { name: 'ball', what: 'A tennis ball' },
 ]
 
+// The top of the page: the machine, with what goes in and what comes out
+// beside it. Then the recordings. One pause button covers both.
 export function ScanRuns() {
   return (
-    <figure className="sm-wide">
-      <Clips>
+    <Clips>
+      <figure className="sm-wide">
+        <div className="ex-lead">
+          <img
+            className="ex-media"
+            src={`${DIR}/setup.jpg`}
+            width={1800}
+            height={1125}
+            alt="The RC excavator with a camera in place of its bucket, beside its breadboard controller, across from a white hard hat ringed by printed markers"
+            fetchPriority="high"
+          />
+          <img className="ex-media" src={`${DIR}/gong1.jpg`} width={640} height={480} alt="A small gong in a wooden stand on the floor, with the detected markers outlined in red" />
+          <Clip dir={DIR} name="gong-cad" width={480} height={360} label="CAD model of the same gong and stand, turning" />
+        </div>
+        <figcaption className="sm-cap">The excavator with its camera, one of the photos of a gong, and the CAD model made from them.</figcaption>
+      </figure>
+      <figure className="sm-wide">
         <Clip dir={DIR} name="wall" width={1440} height={840} label="Grid of 63 camera recordings, each circling an object on the floor surrounded by printed markers" />
         <ul className="ex-row ex-row--3">
           {OBJECTS.map((o) => (
@@ -24,11 +41,11 @@ export function ScanRuns() {
             </li>
           ))}
         </ul>
-      </Clips>
-      <figcaption className="sm-cap">
-        What the excavator’s camera saw: 63 hand-driven runs, 40,792 frames, sped up. Three of them larger below the grid.
-      </figcaption>
-    </figure>
+        <figcaption className="sm-cap">
+          What the excavator’s camera saw: 63 hand-driven runs, 40,792 frames, sped up. Three of them larger below the grid.
+        </figcaption>
+      </figure>
+    </Clips>
   )
 }
 
