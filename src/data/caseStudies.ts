@@ -140,6 +140,12 @@ export const urbanpilot = {
   title: 'UrbanPilot',
   tags: ['Multi-agent AI', 'React · Node.js', 'Data pipelines', 'Public datasets'],
   desc: 'Multi-agent AI system that runs parallel scenario analyses — climate, housing, accessibility, urban design — for any real address.',
+  image: { src: '/projects/urbanpilot/dashboard.jpg', alt: 'UrbanPilot dashboard for Downtown Berkeley: verified current conditions, scenario scores for 2040 and 2075, and an AI-generated 2040 street view' },
+  shots: [
+    { src: '/projects/urbanpilot/agents.jpg', alt: 'UrbanPilot start screen with a planning goal, a map of Downtown Berkeley, and a list of agents finishing one by one', what: 'Agents working through a planning goal' },
+    { src: '/projects/urbanpilot/risks.jpg', alt: 'UrbanPilot results: scenario scores above a list of risks rated high or moderate', what: 'Scenario scores and the risks found' },
+    { src: '/projects/urbanpilot/today.jpg', alt: 'UrbanPilot with the target year set to Current, showing a street in Downtown Berkeley', what: 'The same view set to today' },
+  ],
   codeUrl: 'https://github.com/KangJustin/urbanpilot',
   devpostUrl: 'https://devpost.com/software/urbanpilot',
   proof: {

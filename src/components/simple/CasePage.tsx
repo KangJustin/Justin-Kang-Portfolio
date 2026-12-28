@@ -22,6 +22,8 @@ interface CaseData {
   tags: string[]
   desc: string
   image?: { src: string; alt: string }
+  // Smaller 16:9 screenshots in a row under the main image.
+  shots?: { src: string; alt: string; what: string }[]
   role?: string
   proof?: { role?: string; safetyNote?: string }
   quote?: string
@@ -91,6 +93,16 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       <p className="sb-lede">{d.desc}</p>
       {d.image && (
         <img className="sb-figure" src={d.image.src} alt={d.image.alt} loading="lazy" />
+      )}
+      {d.shots && (
+        <ul className="sm-wide ex-row ex-row--3">
+          {d.shots.map((s) => (
+            <li key={s.src}>
+              <img className="ex-media" src={s.src} width={960} height={540} alt={s.alt} loading="lazy" />
+              <p>{s.what}</p>
+            </li>
+          ))}
+        </ul>
       )}
       {slug === 'excascan' && <ScanRuns />}
       {d.quote && <blockquote className="sb-quote">{d.quote}</blockquote>}

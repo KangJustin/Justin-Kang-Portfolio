@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { site } from '../../data/site'
 import { now } from '../../data/now'
 import { experience } from '../../data/experience'
@@ -80,6 +81,23 @@ export function ExperiencePage({ navigate }: { navigate: Navigate }) {
   )
 }
 
+// Silent looping cover. Plays only while on screen; people who ask for
+// reduced motion just see the picture.
+function CoverVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return <video ref={ref} src={src} poster={poster} role="img" aria-label={alt} muted loop playsInline preload="none" />
+}
+
 export function ProjectsPage({ navigate }: { navigate: Navigate }) {
   return (
     <Layout title="Projects" current="/projects" navigate={navigate}>
@@ -88,7 +106,9 @@ export function ProjectsPage({ navigate }: { navigate: Navigate }) {
           const card = (
             <>
               <div className="sb-card__img">
-                {p.cover ? (
+                {p.cover?.video ? (
+                  <CoverVideo src={p.cover.video} poster={p.cover.src} alt={p.cover.alt} />
+                ) : p.cover ? (
                   <img
                     src={p.cover.src}
                     alt={p.cover.alt}

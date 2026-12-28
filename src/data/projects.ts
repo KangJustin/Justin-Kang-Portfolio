@@ -16,7 +16,8 @@ export interface Project {
   caseStudy?: string
   // Picture on the Projects gallery card. Projects without one show a
   // plain tile with the project name. focus = CSS object-position.
-  cover?: { src: string; alt: string; focus?: string }
+  // video = silent loop that plays over the picture while it is on screen.
+  cover?: { src: string; alt: string; focus?: string; video?: string }
 }
 
 export const projects: Project[] = [
@@ -28,7 +29,7 @@ export const projects: Project[] = [
     proof: 'Trained with 16,384 robots at once on one H100, with shoves, sensor errors and motor delay; retrained for NVIDIA GEAR-SONIC’s input format and exported to ONNX.',
     links: [],
     caseStudy: '/projects/stairmaster',
-    cover: { src: '/covers/stairmaster.jpg', alt: 'Simulated Unitree G1 on the landing of a phone-scanned staircase, rendered in Unity' },
+    cover: { src: '/covers/stairmaster.jpg', alt: 'Simulated Unitree G1 on the landing of a phone-scanned staircase, rendered in Unity', video: '/covers/stairmaster.mp4' },
   },
   {
     index: '[ 008 ] · nov_2026',
@@ -41,7 +42,7 @@ export const projects: Project[] = [
       { label: 'Vibe Apps ↗', href: 'https://vibeapps.dev/s/next-stop' },
     ],
     caseStudy: '/projects/nextstop',
-    cover: { src: '/covers/nextstop.jpg', alt: 'Next Stop title screen: a capybara app icon, the name 下一站, and a pixel-art town with a player and a capybara on the path' },
+    cover: { src: '/covers/nextstop.jpg', alt: 'Next Stop title screen: a capybara app icon, the name 下一站, and a pixel-art town with a player and a capybara on the path', video: '/covers/nextstop.mp4' },
   },
   {
     index: '[ 001 ] · sep_2026',
@@ -52,7 +53,7 @@ export const projects: Project[] = [
       'The toy transmitter had no digital interface, so I wired an ESP32 straight to its circuit board, then fine-tuned a Physical Intelligence model on my own teleoperated demonstrations.',
     links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/rc-excavator-scanner' }],
     caseStudy: '/projects/excascan',
-    cover: { src: '/covers/excascan.jpg', alt: 'Yellow RC excavator with a camera in place of its bucket, next to its breadboard controller' },
+    cover: { src: '/covers/excascan.jpg', alt: 'Yellow RC excavator with a camera in place of its bucket, next to its breadboard controller', video: '/covers/excascan.mp4' },
   },
   {
     index: '[ 002 ] · jul_2026',
@@ -91,6 +92,7 @@ export const projects: Project[] = [
       { label: 'Devpost ↗', href: 'https://devpost.com/software/urbanpilot' },
     ],
     caseStudy: '/projects/urbanpilot',
+    cover: { src: '/covers/urbanpilot.jpg', alt: 'UrbanPilot with the target year set to 2040, showing an AI-generated view of a Berkeley street' },
   },
   {
     index: '[ 006 ] · apr_2026',
