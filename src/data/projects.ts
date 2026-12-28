@@ -106,3 +106,13 @@ export const projects: Project[] = [
     cover: { src: '/photos/flux-glasses.jpg', alt: 'Justin wearing Meta Ray-Ban glasses, tapping the frame to give a voice command', focus: '50% 35%' },
   },
 ]
+
+// The one project shown on the home page.
+export const featured = {
+  title: 'Stair Master',
+  line: 'A simulated humanoid that climbs a phone scan of real house stairs, in 100 of 100 tries.',
+  award: '1st place, RoboHouse Hack',
+  date: 'dec_2026',
+  href: '/projects/stairmaster',
+  image: { src: '/covers/stairmaster.jpg', alt: 'Simulated Unitree G1 on the landing of a phone-scanned staircase, rendered in Unity' },
+}

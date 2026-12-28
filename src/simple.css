@@ -169,6 +169,34 @@ img {
   outline-offset: 6px;
 }
 
+/* Featured project: beside the menu when there's room, below it when not. */
+.sb-home__body {
+  display: grid;
+  gap: 56px;
+}
+
+.sb-feature {
+  max-width: 30rem;
+}
+
+.sb-feature__line {
+  margin: 0.25em 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 1000px) {
+  .sb-home__body {
+    grid-template-columns: max-content minmax(0, 30rem);
+    gap: clamp(56px, 8vw, 128px);
+    align-items: start;
+  }
+
+  .sb-feature {
+    margin-top: 0.9rem; /* line the picture up with the top of "About" */
+  }
+}
+
 /* ---------- text blocks ---------- */
 
 .sb-lede {
