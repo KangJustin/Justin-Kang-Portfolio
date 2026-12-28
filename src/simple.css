@@ -2058,12 +2058,18 @@ main.sb-wrap > .sb-h2,
 
 /* ---------- where I built them ---------- */
 
-main.sb-wrap > .places-title {
-  margin-top: 72px;
+.home-map {
+  margin: 48px 0 0;
 }
 
-.place-map__list {
-  display: none;
+.built > .sb-h2 {
+  margin: 0 0 18px;
+  font-size: 2.75rem;
+}
+
+main.sb-wrap > .built + .sb-h2,
+.built + .wall {
+  margin-top: 56px;
 }
 
 /* The two drawings are 164 and 110 pixels wide and equally tall. */
@@ -2082,7 +2088,7 @@ main.sb-wrap > .places-title {
   --map-halo: #fffbe9;
   --water-ink: #1f5f86;
   display: grid;
-  grid-template-columns: 164fr 110fr;
+  grid-template-columns: 164fr 110fr 140fr;
   gap: var(--gap);
 }
 
@@ -2158,7 +2164,7 @@ main.sb-wrap > .places-title {
 .m-gate { fill: #d1493f; }
 .m-road { fill: var(--road); }
 
-.place-map > ul,
+.place-list,
 .place-map__view > ul {
   margin: 0;
   padding: 0;
@@ -2170,7 +2176,7 @@ main.sb-wrap > .places-title {
   position: absolute;
   transform: translate(-50%, -50%);
   color: var(--map-ink);
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -2181,35 +2187,23 @@ main.sb-wrap > .places-title {
 .map-label--water {
   width: min-content;
   color: var(--water-ink);
-  font: 1.5rem/0.95 var(--sign);
+  font: 1.125rem/0.95 var(--sign);
   white-space: normal;
-  text-shadow: none;
-}
-
-.map-label--road {
-  padding: 1px 4px 2px;
-  background: #2b4f9e;
-  color: #fff;
-  font: 1rem/1 var(--sign);
   text-shadow: none;
 }
 
 .locator {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 6px 8px;
+  left: 8px;
+  bottom: 8px;
+  padding: 5px 6px;
   border: var(--px) solid var(--wood);
   background: var(--cream);
-  color: var(--sign-ink);
-  font: 1.125rem/1 var(--sign);
-  text-align: center;
 }
 
 .locator__state {
   position: relative;
-  width: 90px;
-  margin-bottom: 4px;
+  width: 48px;
 }
 
 .locator svg {
@@ -2219,8 +2213,8 @@ main.sb-wrap > .places-title {
 
 .locator i {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 11px;
+  height: 11px;
   border: 3px solid var(--ribbon);
   transform: translate(-50%, -50%);
 }
@@ -2245,19 +2239,17 @@ main.sb-wrap > .places-title {
 
 .pin__sign {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
   width: max-content;
-  padding: 6px 10px;
+  padding: 4px 6px 5px;
   border: var(--px) solid var(--wood);
   background: var(--cream);
   color: var(--sign-ink);
+  font: 1.25rem/1 var(--sign);
   text-decoration: none;
 }
 
-.pin--left .pin__sign { right: 14px; top: 0; transform: translateY(-50%); }
-.pin--right .pin__sign { left: 14px; top: 0; transform: translateY(-50%); }
+.pin--left .pin__sign { right: 11px; top: 0; transform: translateY(-50%); }
+.pin--right .pin__sign { left: 11px; top: 0; transform: translateY(-50%); }
 .pin--top .pin__sign { left: 0; bottom: 14px; transform: translateX(-50%); }
 .pin--bottom .pin__sign { left: 0; top: 14px; transform: translateX(-50%); }
 
@@ -2270,7 +2262,7 @@ main.sb-wrap > .places-title {
   left: -2px;
   top: 8px;
   width: 16px;
-  height: 78px;
+  height: 32px;
   border: solid var(--wood);
   border-width: 0 0 4px 4px;
 }
@@ -2283,42 +2275,83 @@ main.sb-wrap > .places-title {
   outline: 4px solid var(--focus);
 }
 
-.pin__sign svg {
-  flex: none;
-  width: 48px;
-}
-
-.pin__sign b {
-  display: block;
-  font: 1.5rem/1 var(--sign);
-}
-
-.pin__at {
-  display: block;
-  font-size: 0.9375rem;
+.place-list {
+  display: flex;
+  flex-direction: column;
+  border: var(--px) solid var(--wood);
+  clip-path: var(--notch);
+  background: var(--cream);
+  color: var(--sign-ink);
+  font-size: 1rem;
   line-height: 1.25;
+}
+
+.place-list li {
+  display: flex;
+  flex: 1;
+}
+
+.place-list li + li {
+  border-top: 2px solid #e6dcc3;
+}
+
+.place-list a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.place-list a:hover {
+  background: var(--sun);
+}
+
+.place-list a:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: -4px;
+}
+
+.place-list svg {
+  flex: none;
+  width: 36px;
+}
+
+.place-list b {
+  display: block;
+  font: 1.375rem/1 var(--sign);
 }
 
 @media (max-width: 1020px) {
   .places {
-    grid-template-columns: 1fr;
+    grid-template-columns: 164fr 110fr;
+  }
+
+  .place-list {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 760px) {
-  .pin__sign {
-    padding: 4px 5px 5px;
+  .built > .sb-h2 {
+    font-size: 2.25rem;
   }
 
-  .pin--left .pin__sign { right: 10px; }
-  .pin--right .pin__sign { left: 10px; }
-
-  .pin--below::after {
-    height: 32px;
+  .places {
+    grid-template-columns: 1fr;
   }
 
-  .locator,
-  .map-label--road {
+  .place-list {
+    grid-column: auto;
+  }
+
+  .place-list a {
+    padding: 8px 12px;
+  }
+
+  .locator {
     display: none;
   }
 
@@ -2328,41 +2361,5 @@ main.sb-wrap > .places-title {
 
   .map-label--water {
     font-size: 1rem;
-  }
-
-  .pin__sign svg,
-  .pin__at {
-    display: none;
-  }
-
-  .pin__sign b {
-    font-size: 1.25rem;
-  }
-
-  .place-map > .place-map__list {
-    display: grid;
-    gap: 10px;
-    padding: 14px 12px;
-    border-top: var(--px) solid var(--wood);
-    background: var(--cream);
-    color: var(--sign-ink);
-    font-size: 1rem;
-    line-height: 1.3;
-  }
-
-  .place-map__list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .place-map__list svg {
-    flex: none;
-    width: 36px;
-  }
-
-  .place-map__list b {
-    display: block;
-    font: 1.375rem/1 var(--sign);
   }
 }

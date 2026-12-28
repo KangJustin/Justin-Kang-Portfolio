@@ -15,7 +15,7 @@ export interface Place {
 // Names written on the map itself. They are decoration, so screen readers skip them.
 export interface MapLabel {
   text: string
-  kind: 'city' | 'water' | 'road'
+  kind: 'city' | 'water'
   lat: number
   lon: number
 }
@@ -51,8 +51,6 @@ export const maps: TownMap[] = [
       { text: 'Hayward', kind: 'city', lat: 37.655, lon: -122.07 },
       { text: 'Fremont', kind: 'city', lat: 37.54, lon: -121.975 },
       { text: 'San Jose', kind: 'city', lat: 37.33, lon: -121.8 },
-      { text: '101', kind: 'road', lat: 37.605, lon: -122.388 },
-      { text: '880', kind: 'road', lat: 37.6, lon: -122.055 },
     ],
   },
   {
@@ -67,9 +65,7 @@ export const maps: TownMap[] = [
       { text: 'Glendale', kind: 'city', lat: 34.1425, lon: -118.245 },
       { text: 'LAX', kind: 'city', lat: 33.942, lon: -118.405 },
       { text: 'Torrance', kind: 'city', lat: 33.836, lon: -118.335 },
-      { text: 'Long Beach', kind: 'city', lat: 33.785, lon: -118.195 },
-      { text: '405', kind: 'road', lat: 33.885, lon: -118.352 },
-      { text: '110', kind: 'road', lat: 33.9, lon: -118.28 },
+      { text: 'Long Beach', kind: 'city', lat: 33.785, lon: -118.215 },
     ],
   },
 ]
