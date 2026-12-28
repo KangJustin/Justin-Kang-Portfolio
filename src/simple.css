@@ -1734,7 +1734,7 @@ main.sb-wrap > .sb-h2,
 }
 
 /* Room for a long name next to its ribbon. */
-@media (max-width: 1090px) {
+@media (max-width: 1130px) {
   .shop__sign {
     font-size: 1.625rem;
   }
@@ -1769,6 +1769,10 @@ main.sb-wrap > .sb-h2,
 
   .shop--tall {
     height: 330px;
+  }
+
+  .sb-more .shop__sign {
+    font-size: 1.375rem;
   }
 
   .sb-more .shop__sign i span {
@@ -1858,7 +1862,8 @@ main.sb-wrap > .sb-h2,
     height: 300px;
   }
 
-  .shop__sign {
+  .shop__sign,
+  .sb-more .shop__sign {
     font-size: 1.625rem;
   }
 
