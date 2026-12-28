@@ -2,6 +2,7 @@ import * as caseData from '../../data/caseStudies'
 import { projects } from '../../data/projects'
 import { caseSlugs, fmtDate } from '../../data/nav'
 import { Layout, Link, Section } from './Layout'
+import { FramesToCad, ScanRuns } from './ExcaScans'
 import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
 
@@ -14,7 +15,6 @@ interface Step {
   name?: string
   body?: string
   note?: string
-  footnote?: string
 }
 
 interface CaseData {
@@ -34,8 +34,6 @@ interface CaseData {
   whyPull?: string
   whyBody?: string
   evidence?: string[]
-  limitations?: string[]
-  nextSteps?: string[]
   codeUrl?: string
   devpostUrl?: string
   writeupUrl?: string
@@ -52,7 +50,6 @@ function Steps({ steps }: { steps: Step[] }) {
         <li key={s.num ?? i}>
           <p className="sb-steps__title">{s.title ?? s.name}</p>
           {(s.body ?? s.note) && <p>{s.body ?? s.note}</p>}
-          {s.footnote && <p className="sb-muted">{s.footnote}</p>}
         </li>
       ))}
     </ol>
@@ -95,6 +92,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       {d.image && (
         <img className="sb-figure" src={d.image.src} alt={d.image.alt} loading="lazy" />
       )}
+      {slug === 'excascan' && <ScanRuns />}
       {d.quote && <blockquote className="sb-quote">{d.quote}</blockquote>}
 
       {(role || d.specs?.length) && (
@@ -130,6 +128,11 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
           <Steps steps={d.breakdown} />
         </Section>
       )}
+      {slug === 'excascan' && (
+        <Section title="From frames to CAD">
+          <FramesToCad />
+        </Section>
+      )}
       {d.phases && (
         <Section title="Process">
           <Steps steps={d.phases} />
@@ -149,16 +152,6 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       {d.evidence && (
         <Section title="Evidence">
           <List items={d.evidence} />
-        </Section>
-      )}
-      {d.limitations && (
-        <Section title="Limitations">
-          <List items={d.limitations} />
-        </Section>
-      )}
-      {d.nextSteps && (
-        <Section title="Next">
-          <List items={d.nextSteps} />
         </Section>
       )}
       {links.length > 0 && (

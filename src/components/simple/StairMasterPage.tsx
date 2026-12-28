@@ -93,18 +93,6 @@ export function StairMasterPage({ navigate, next }: { navigate: Navigate; next?:
         </ul>
       </Section>
 
-      <Section title="Limitations">
-        <ul className="sb-list-dash">
-          {d.limitations.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title="Next">
-        <p>{d.next}</p>
-      </Section>
-
       {next && (
         <p className="sb-next">
           <span className="sb-muted">Next project</span>

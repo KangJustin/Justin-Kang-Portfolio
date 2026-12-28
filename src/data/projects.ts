@@ -52,6 +52,7 @@ export const projects: Project[] = [
       'The toy transmitter had no digital interface, so I drove it in hardware — digital potentiometers on the joystick lines, MOSFET switches on the buttons — then fine-tuned a Physical Intelligence model on my own teleoperated demonstrations.',
     links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/rc-excavator-scanner' }],
     caseStudy: '/projects/excascan',
+    cover: { src: '/covers/excascan.jpg', alt: 'An RC controller on the floor in a ring of printed markers, seen from the excavator’s camera' },
   },
   {
     index: '[ 002 ] · jul_2026',
