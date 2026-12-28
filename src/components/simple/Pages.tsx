@@ -65,7 +65,11 @@ export function ExperiencePage({ navigate }: { navigate: Navigate }) {
             </p>
             <h2 className="sb-entry__head">{e.org}</h2>
             <p className="sb-entry__role">{e.role}</p>
-            <p>{e.summary}</p>
+            <ul className="sb-list-dash sb-entry__points">
+              {e.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
             {e.image && (
               <img className="sb-figure" src={e.image.src} alt={e.image.alt} loading="lazy" />
             )}
