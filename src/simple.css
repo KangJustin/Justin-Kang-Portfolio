@@ -613,6 +613,15 @@ main.sb-wrap > .sb-h2,
   margin: 0;
 }
 
+.sb-strip-wrap--wide {
+  margin-top: 2.5em;
+}
+
+.sb-strip-wrap--wide li {
+  --ratio: 1.6;
+  --base: min(21rem, 43vw); /* a card and the edge of the next one */
+}
+
 .sb-strip img {
   display: block;
   width: 100%;

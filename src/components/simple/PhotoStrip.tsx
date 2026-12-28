@@ -19,7 +19,8 @@ export interface Photo {
 // A sideways-scrolling row of photos. Swipe or trackpad-scroll it; the
 // arrow buttons are for mouse users, and the row itself takes keyboard
 // focus so arrow keys scroll it too.
-export function PhotoStrip({ photos }: { photos: Photo[] }) {
+// wide = big 16:10 cards, for screenshots.
+export function PhotoStrip({ photos, wide }: { photos: Photo[]; wide?: boolean }) {
   const strip = useRef<HTMLUListElement>(null)
 
   const step = (dir: 1 | -1) => {
@@ -30,7 +31,7 @@ export function PhotoStrip({ photos }: { photos: Photo[] }) {
   }
 
   return (
-    <div className="sb-strip-wrap">
+    <div className={`sb-strip-wrap${wide ? ' sb-strip-wrap--wide' : ''}`}>
       <ul ref={strip} className="sb-strip" tabIndex={0} aria-label="Photos">
         {photos.map((ph, i) => (
           <li key={ph.src} style={ph.ratio ? ({ '--ratio': ph.ratio } as CSSProperties) : undefined}>
