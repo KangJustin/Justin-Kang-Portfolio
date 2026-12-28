@@ -23,18 +23,16 @@ export const stairmaster = {
   desc: 'We scanned a real house staircase with a phone, turned it into a physics simulation, and trained a Unitree G1 humanoid to climb it. In simulation it climbs all 11 steps in 100 of 100 tries, and the first three, then stops and stands on the landing, in 100 of 100 too.',
   role: 'The scanned-stair simulation, training the climbing policy, and the controller for the testing lab',
   specs: [
-    { label: 'Award', value: '1st · Humanoids track, RoboHouse Hack ’26' },
     { label: 'Prize', value: '10 hours on the real humanoid' },
     { label: 'Team', value: 'Two, with Romano Almazan' },
     { label: 'Robot', value: 'Unitree G1 in simulation: one network moves all 29 joints, 50 times a second' },
     { label: 'Stairs', value: '11 steps, 14.7 to 24.9 cm tall, 1.09 m wall to wall, a landing after step 3' },
-    { label: 'Compute', value: 'One NVIDIA H100 on Nebius' },
     { label: 'Stack', value: 'Python, PyTorch, PPO, MuJoCo Warp, Kinema (Unity), ONNX' },
   ] as CsSpec[],
   pipeline: [
-    { title: 'Scan', img: { src: '/projects/stairmaster/scan.webp', alt: 'The phone scan of the staircase: a wall, eleven steps and a wooden landing, rendered in Unity' }, body: 'A phone scan of the stairs in a house. We measured every step from the mesh: 11 steps from 14.7 to 24.9 cm, with a landing after the third.' },
+    { title: 'Scan', img: { src: '/projects/stairmaster/scan.webp', alt: 'The phone scan of the staircase: a wall, eleven steps and a wooden landing, rendered in Unity' }, body: 'A phone scan of the stairs in a house. We measured every step from the mesh.' },
     { title: 'Rebuild', img: { src: '/projects/stairmaster/shapes.webp', alt: 'The same staircase rebuilt from plain grey boxes for the physics engine' }, body: 'Solid boxes fitted to the scan, so the physics sees clean edges. The scan ends just past step 11, so the platform at the top is ours.' },
-    { title: 'Practice', img: { src: '/projects/stairmaster/practice.webp', alt: 'Robots on rows of orange practice staircases of different heights' }, body: '16,384 robots at once: flat ground, then practice steps up to 20 cm, then the house stairs at 60%, 80% and 100% of their real height.' },
+    { title: 'Practice', img: { src: '/projects/stairmaster/practice.webp', alt: 'Robots on rows of orange practice staircases of different heights' }, body: 'Flat ground first, then practice steps up to 20 cm, then the house stairs at 60%, 80% and 100% of their real height.' },
     { title: 'Toughen', body: 'Shoves every few seconds, wrong sensor readings, late motors, and robots of different weight and friction. The stock ankles were stronger than the real ones (50 vs 35 N·m), so we fixed them to match Unitree’s published numbers.' },
     { title: 'Move like a person', body: 'Arm and waist motion comes from recorded human walking (LAFAN1). A motion prior rewards a human-like gait while the network learns the balance and the stepping.' },
     { title: 'Hand off', body: 'Retrained for the testing lab’s input format (NVIDIA GEAR-SONIC) and exported to ONNX. Without seeing the stairs, it climbed them in 98 of 100 tries in our MuJoCo test.' },
@@ -50,20 +48,11 @@ export const stairmaster = {
     { label: 'Body wobble', unit: 'rad/s', before: 1.4, after: 0.33 },
   ],
   contributions: [
-    'Turned the phone scan into a physics scene: measured each step from the mesh and fit solid boxes to it.',
-    'Wrote the climbing task and its practice plan, from flat ground to the full-height house stairs, and taught the robot to stop and stand on the landing.',
-    'Trained on a Nebius H100 with 16,384 robots at once, about 110,000 simulation steps a second.',
-    'Added the toughening: shoves, sensor errors, motor delay, different weight and friction, and motor limits corrected to Unitree’s published values.',
-    'Added a motion prior from recorded human walking, so the arms, waist and gait move more like a person’s.',
-    'Retrained the policy for the testing lab’s GEAR-SONIC input format in two stages, exported it to ONNX, and wrote the tests: flat ground, shoves, steps from 6 to 18.5 cm, and the house stairs.',
+    'Turned the phone scan into the physics scene.',
+    'Wrote the climbing task and its practice plan, and taught the robot to stop and stand on the landing.',
+    'Trained the policy on Nebius, and added the toughening and the motion prior.',
+    'Retrained it for the testing lab in two stages, exported it, and wrote the tests: flat ground, shoves, steps from 6 to 18.5 cm, and the house stairs.',
   ],
-  limitations: [
-    'Simulation only. Not tested on a real robot yet.',
-    'The robot is told roughly where it is and how fast it is going. A real robot would have to estimate both.',
-    'It still swings its feet faster than a person would, about 4 m/s at peak.',
-    'The steps are solid boxes fitted to the scan, not the scan itself, and the platform at the top is our addition.',
-  ],
-  next: 'The prize is 10 hours on a real humanoid. Next is finding out how much of this holds up on hardware.',
 }
 
 // ---------- Next Stop ----------
@@ -94,7 +83,6 @@ export const nextstop = {
     'Drew 32 pictures in code: all 15 word pictures redrawn on a 32×32 grid, plus scenes for 5 sentence cards and 12 activities.',
     'Wrote a reaction for every wrong answer, added Back buttons everywhere, and fixed bugs: a double tap counting a correct answer twice, and broken grass on wide maps.',
   ],
-  nextSteps: ['A daily errand that brings back words you’re due to review and pays yuan. Designed and documented, not built yet.'],
   breakdown: [
     { num: '01', title: 'Learn', body: 'A guide teaches five words, each with a picture, pinyin and a native voice.' },
     { num: '02', title: 'Use them', body: 'Speak, listen and read with the townspeople. Hold to speak, and the game checks your Mandarin.' },
@@ -130,27 +118,12 @@ export const buzzbuddy = {
     'UI passes on the check-in and verdict screens.',
   ],
   evidence: [
-    'No automated test suite exists for this prototype (verified: zero test files in the backend).',
     'Verified in code: each verdict is grounded in a specific per-test percent-deviation from the stored baseline value, not a single opaque score.',
-    'Verification during the hackathon was manual/demo-driven — no measured pass rates, scripted-scenario counts, or response-time benchmarks are available to report.',
-  ],
-  limitations: [
-    'Not medically validated and not more reliable than BAC testing — it measures deviation from a personal baseline only.',
-    'No automated tests or regression suite.',
-    'A Twilio SMS alert to a designated driver, and a secondary driver-Q&A agent, were built and worked during the hackathon but were removed before final submission — the current backend always ends a session with a plain-language summary rather than escalating to a contact.',
-    'Several iOS tabs (Home/Events/Settings) are placeholder stubs not wired to real state beyond the check-in flow itself.',
-  ],
-  nextSteps: [
-    'Add an automated/scripted-scenario test suite.',
-    'Decide whether to re-add and harden the designated-driver notification path, or remove its remaining UI references.',
-    'Wire the remaining placeholder tabs to real state.',
+    'Testing during the hackathon was manual: no automated tests, measured pass rates, or response-time benchmarks.',
   ],
   specs: [
     { label: 'Award', value: '3rd · MLH × DigitalOcean AI Hackathon ’26' },
-    { label: 'Baseline', value: 'Reaction / balance / memory, personal — not BAC' },
-    { label: 'Tools', value: 'retrieve_baseline / request_test / analyze_deviation / update_confidence' },
     { label: 'Model', value: 'Claude 4.6 Sonnet · tool-calling loop' },
-    { label: 'Output', value: 'Deviation confidence, never "safe to drive"' },
   ] as CsSpec[],
   stages: [
     { num: 'S.01', tag: 'baseline', title: 'Sober Baseline', body: 'User completes reaction, balance, and memory tests while sober to set a personal reference — not a population BAC average.' },
@@ -187,17 +160,6 @@ export const urbanpilot = {
     'A separate the-token-company compression layer reduced a structured JSON-schema prompt by 3.9% and a long prose-context prompt by 20.6%, layered on top of the encoding above.',
     'Verified graceful degradation: without a Census or 511 API key, the corresponding agent still runs without that verified grounding rather than failing; without an Anthropic key, that section shows as unavailable rather than a fabricated result. There is no bundled mock data anywhere in the app.',
   ],
-  limitations: [
-    'No automated test suite (the repo\'s own README notes `npm test` reports "No tests found").',
-    '511 GTFS transit grounding is Bay Area-specific; coverage elsewhere depends on the other four sources alone.',
-    "Midjourney can't fetch localhost/LAN reference photos in local dev — the \"use the real photo as reference\" feature only works once deployed with a public URL.",
-    'Google Maps imagery is only ever displayed, never used as Midjourney training/input data, except the explicit reference-image feature above.',
-  ],
-  nextSteps: [
-    'Add an automated test suite.',
-    'Extend verified transit grounding beyond the Bay Area.',
-    'Verify the Midjourney reference-photo flow end-to-end once deployed.',
-  ],
   scenarioRows: [
     { name: 'Climate', current: 62, y2040: 72, y2075: 84 },
     { name: 'Accessibility', current: 94, y2040: 96, y2075: 97 },
@@ -217,10 +179,7 @@ export const urbanpilot = {
     '+ Safer crossings',
   ],
   specs: [
-    { label: 'Agents', value: 'Climate / Housing / Accessibility / Urban Design' },
     { label: 'Sources', value: 'ACS / FEMA / Open-Meteo / 511 Transit / NLCD / Maps' },
-    { label: 'Method', value: 'Parallel scenario analysis' },
-    { label: 'Output', value: 'Risk + recommendation dashboard' },
   ] as CsSpec[],
   stages: [
     { num: 'S.01', tag: 'input', title: 'Address Input', body: 'User enters a real location or planning goal.' },
@@ -253,10 +212,7 @@ export const flux = {
     { name: 'ready', mark: '●', kind: 'ready', note: 'exec' },
   ] as { name: string; mark: string; kind: 'done' | 'core' | 'ready'; note: string }[],
   specs: [
-    { label: 'Input', value: 'Ray-Ban voice command' },
     { label: 'Model', value: 'Gemini constrained parser' },
-    { label: 'Loop', value: 'validate → repair' },
-    { label: 'Output', value: 'Executable workflow JSON' },
     { label: 'Integrations', value: 'Gmail / Slack / Notion / Calendar / Fetch.ai' },
   ] as CsSpec[],
   stages: [
@@ -290,28 +246,24 @@ export const skyline = {
       num: 'A.01',
       title: 'Overhead Gantry',
       body: 'Modular T-slot rail system for scalable cleanroom layouts — routes reconfigure without floor changes, keeping traffic off ISO-controlled floorspace.',
-      footnote: 't-slot extrusion · modular routing',
     },
     {
       num: 'A.02',
       title: 'Locking Tray Assembly',
-      body: 'Rotary mechanical locking head attaches and releases the storage unit — a passive interface with no powered actuation at the payload, verified to FoS ≈ 4.',
-      footnote: 'rotary lock · pull-out tray',
+      body: 'Rotary mechanical locking head attaches and releases the storage unit — a passive interface with no powered actuation at the payload.',
     },
     {
       num: 'A.03',
       title: 'Motorized Cart Elevator',
-      body: 'Standalone cart raises the storage unit to the handoff height — offloading lift duty from the gantry to cut structural load and improve operator safety.',
-      footnote: 'scissor lift · standalone drive',
+      body: 'Standalone scissor-lift cart raises the storage unit to the handoff height — offloading lift duty from the gantry to cut structural load and improve operator safety.',
     },
-  ] as { num: string; title: string; body: string; footnote: string }[],
+  ] as { num: string; title: string; body: string }[],
   phases: [
     { num: 'P1', name: 'Research', note: 'ISO 14644 airflow, particulate + ESD constraints for fab material handling.' },
     { num: 'P2', name: 'Brainstorm', note: 'Floor AGVs vs. overhead routing vs. hybrid transfer concepts.' },
     { num: 'P3', name: 'Decision Matrix', note: 'Weighted trade-offs: cost, cleanliness, vibration, modularity.' },
     { num: 'P4', name: 'CAD Iteration', note: 'Gantry, locking head, tray, and cart modeled + refined as one assembly.' },
     { num: 'P5', name: 'Stress Testing', note: 'Tray assembly holds 5–50 lbs with FoS ≈ 4 under static load.' },
-    { num: 'P6', name: 'Future Work', note: 'Powered trolley drive, closed-loop positioning, multi-bay routing.' },
   ],
 }
 
@@ -333,32 +285,17 @@ export const excascan = {
     {
       num: 'B.01',
       title: 'Transmitter Hijack',
-      body: 'The stock transmitter is a bare toy board — joystick potentiometers and pushbuttons into an encoder chip, with no digital or serial interface. Instead of modifying the RF link or receiver, an ESP32 drives digital potentiometers on the joystick lines and MOSFETs on the button contacts.',
-      footnote: 'esp32 · digital pots · mosfet switches',
+      body: 'The stock transmitter is a bare toy board — joystick potentiometers and pushbuttons into an encoder chip, with no digital or serial interface. Instead of modifying the RF link or receiver, an ESP32 drives digital potentiometers on the joystick lines and MOSFETs on the button contacts, all on a breadboard.',
     },
     {
       num: 'B.02',
       title: 'Learned Motion',
       body: 'Teleoperated demonstrations recorded through the same control path were used to fine-tune a Physical Intelligence model via its API, so the policy moves the camera arm around the target object.',
-      footnote: 'teleop demos · pi api fine-tune',
     },
     {
       num: 'B.03',
       title: 'Scale-True Scanning',
-      body: 'A U20CAM-720P camera replaces the bucket, and ArUco markers placed around the object give the reconstruction pipeline real-world scale, so the output is a CAD model at true dimensions.',
-      footnote: 'u20cam-720p · aruco markers',
+      body: 'A U20CAM-720P camera replaces the bucket, and ArUco markers placed around the object give the reconstruction pipeline real-world scale, so the output is a to-scale CAD model. We didn’t get to 3D-print one before the deadline, so its accuracy is untested.',
     },
-  ],
-  phases: [
-    { num: 'P1', name: 'Constraint', note: 'Stock toy transmitter with no digital or serial interface.' },
-    { num: 'P2', name: 'Control Path', note: 'ESP32 driving digital pots and MOSFETs on the transmitter, built on a breadboard.' },
-    { num: 'P3', name: 'Camera Mount', note: 'Bucket removed; camera mounted so the arm gives it up/down travel.' },
-    { num: 'P4', name: 'Demonstrations', note: 'Teleoperated scanning runs recorded through the same control path.' },
-    { num: 'P5', name: 'Fine-Tune', note: 'Physical Intelligence model fine-tuned on the demos via API.' },
-    { num: 'P6', name: 'Reconstruction', note: "Swapped our COLMAP pipeline for a teammate's tool; ArUco markers set the scale." },
-  ],
-  limitations: [
-    'None of the scanned CAD models were 3D-printed before the deadline, so scan-to-part accuracy is untested.',
-    'Control electronics are still on a breadboard.',
   ],
 }

@@ -504,8 +504,7 @@ export function Crowd() {
         </div>
       </div>
       <figcaption className="sm-cap">
-        Drawn in Unity: 384 recorded climbs by the finished policy, on practice stairs of different heights. Training ran 16,384 at once,
-        with shoves, sensor errors, motor delay, and robots of different weight and friction.
+        Drawn in Unity: 384 recorded climbs by the finished policy, on practice stairs of different heights.
       </figcaption>
     </figure>
   )
