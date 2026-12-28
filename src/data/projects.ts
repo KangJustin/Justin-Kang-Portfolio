@@ -55,6 +55,17 @@ export const projects: Project[] = [
     cover: { src: '/covers/excascan.jpg', alt: 'Yellow RC excavator with a camera in place of its bucket, next to its breadboard controller' },
   },
   {
+    index: '[ 010 ] · dec_2026',
+    title: 'Oxford Driving School',
+    tags: ['Full-stack', 'Astro · TypeScript', 'Cloudflare Workers', 'SQLite (D1)'],
+    desc: 'The website and booking system for my family’s driving school in Los Angeles, live with real students. They pick an open lesson time and book it online; the office runs everything from a private admin.',
+    proof:
+      'Two students can’t book the same time, openings follow the instructors’ Google Calendars, and changes are previewed with separate test data before they go live.',
+    links: [{ label: 'Live site ↗', href: 'https://www.gotoxford.com' }],
+    caseStudy: '/projects/oxford',
+    cover: { src: '/covers/oxford.jpg', alt: 'Oxford Driving School home page, with the next open lesson times under a photo of a student driver', focus: '50% 0%' },
+  },
+  {
     index: '[ 002 ] · jul_2026',
     title: 'BuzzBuddy',
     tags: ['Agentic AI', 'iOS · SwiftUI', 'FastAPI', 'Personal baseline'],

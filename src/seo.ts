@@ -12,6 +12,7 @@ const CASE_STUDY_TITLES: Record<string, string> = {
   stairmaster: 'Stair Master Case Study — Humanoid Stair Climbing, 1st at RoboHouse Hack | Justin Kang',
   nextstop: 'Next Stop Case Study — Mandarin Learning Game, 3rd at YC Hackathon | Justin Kang',
   excascan: 'EXCA-Scan Case Study — RC Excavator Under Learned Control | Justin Kang',
+  oxford: 'Oxford Driving School Case Study — Live Booking System | Justin Kang',
   buzzbuddy: 'BuzzBuddy Case Study — Agentic iOS Prototype | Justin Kang',
   urbanpilot: 'UrbanPilot Case Study — Public-Data Planning Tool | Justin Kang',
   flux: 'Flux Case Study — Voice-First Workflow Automation | Justin Kang',
@@ -33,7 +34,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   '/projects': {
     title: 'Projects | Justin Kang',
     description:
-      'Seven projects across robot learning, robotics hardware, agentic AI, mobile, and CAD: Stair Master, Next Stop, EXCA-Scan, BuzzBuddy, UrbanPilot, Flux, and Skyline Transport.',
+      'Eight projects across robot learning, robotics hardware, agentic AI, web, mobile, and CAD: Stair Master, Next Stop, EXCA-Scan, Oxford Driving School, BuzzBuddy, UrbanPilot, Flux, and Skyline Transport.',
   },
   '/contact': {
     title: 'Contact | Justin Kang',
