@@ -118,7 +118,17 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
           {d.specs?.map((s) => (
             <div key={s.label}>
               <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
+              <dd>
+                {s.value.split(/(https:\/\/\S+)/).map((part) =>
+                  part.startsWith('https://') ? (
+                    <Link key={part} href={part} navigate={navigate} className="sb-link-u">
+                      {part}
+                    </Link>
+                  ) : (
+                    part
+                  ),
+                )}
+              </dd>
             </div>
           ))}
         </dl>

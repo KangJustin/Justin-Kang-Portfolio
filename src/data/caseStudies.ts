@@ -105,7 +105,7 @@ export const oxford = {
   image: { src: '/projects/oxford-booking.jpg', alt: 'Two screens: open lesson times for each day, colored by instructor, and the registration form on a phone' },
   role: 'Designed and built it with AI coding tools, and maintain it for the family',
   specs: [
-    { label: 'Status', value: 'Live at gotoxford.com, taking real bookings' },
+    { label: 'Status', value: 'Live at https://www.gotoxford.com/ and taking real bookings' },
     { label: 'Site', value: 'Astro and TypeScript on Cloudflare Workers, plain CSS' },
     { label: 'Data', value: 'D1 (SQLite) for openings and bookings, private storage for uploads' },
     { label: 'Connected to', value: 'Google Calendar, Sheets, Drive and Gmail through Apps Script, and Quo for texting' },
@@ -115,12 +115,6 @@ export const oxford = {
     { num: '02', title: 'Send one form', body: 'Contact details, pickup address and a photo of the permit. The files are checked by what’s inside them, not by their name.' },
     { num: '03', title: 'Confirm', body: 'A straightforward lesson is confirmed by text, email and a calendar event on its own. Anything uncertain waits for a person, with a note saying why.' },
     { num: '04', title: 'Remind', body: 'The day before, students get a text based on a fresh read of the instructors’ calendars, so a lesson that was moved or canceled isn’t announced by mistake.' },
-  ],
-  decisions: [
-    { title: 'Follow the calendars people already use', body: 'Instructors sometimes add a student straight to their own Google Calendar. Every few minutes the site compares those calendars with the open times and takes down any that clash.' },
-    { title: 'Try automation before trusting it', body: 'Calendar matching first ran as a trial that only listed what it would change. It went live after the list was checked.' },
-    { title: 'Make mistakes easy to undo', body: 'Changes to bookings and openings go in an activity log, with Undo offered only while it’s still safe.' },
-    { title: 'Let the family change the site themselves', body: 'My family asks an AI agent for a change in plain words, in Korean or English, and gets a preview link with its own test data. It goes live only after they approve it. Written rules keep the agent away from the booking system.' },
   ],
   links: [{ label: 'Live site', href: 'https://www.gotoxford.com' }],
 }
