@@ -76,7 +76,7 @@ const SCANS = [
 ]
 
 const PARTS = [
-  { src: 'excavator-cad', what: 'The RC excavator' },
+  { src: 'excavator-cad', what: 'Another excavator' },
   { src: 'drill-cad', what: 'Power drill' },
   { src: 'pliers-cad', what: 'Pliers' },
   { src: 'bottle-cad', what: 'Navy bottle' },
@@ -115,7 +115,7 @@ export function FramesToCad() {
             ))}
           </ul>
           <figcaption className="sm-cap">
-            Five more models my teammate made with the same tool. Some, including the excavator itself, were photographed by hand.
+            Five more models my teammate made with the same tool. Some were photographed by hand.
           </figcaption>
         </figure>
       </Clips>
