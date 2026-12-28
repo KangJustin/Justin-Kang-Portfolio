@@ -19,9 +19,11 @@ export interface Project {
   // video = silent loop that plays over the picture while it is on screen.
   cover?: { src: string; alt: string; focus?: string; video?: string }
   // Shopfront tile. width is out of 24: keep each row adding up to 24, or
-  // leave it out and the row stretches to fit. wide = full width on phones.
-  // place = the red ribbon, only if it won one. line = under the picture.
-  tile?: { width?: number; tall?: boolean; wide?: boolean; place?: '1st' | '2nd' | '3rd'; line: string; focus?: string }
+  // leave it out and the row stretches to fit.
+  // place = the red ribbon, only if it won one. text = the description under
+  // the shop, link = what follows it. line = the short version under "More
+  // projects". Name the hackathon only if it won a place there.
+  tile?: { width?: number; tall?: boolean; place?: '1st' | '2nd' | '3rd'; text: string; link?: { label: string; href: string }; line: string; focus?: string }
 }
 
 export const projects: Project[] = [
@@ -33,7 +35,11 @@ export const projects: Project[] = [
     proof: 'Trained with 16,384 robots at once on one H100, with shoves, sensor errors and motor delay; retrained for NVIDIA GEAR-SONIC’s input format and exported to ONNX.',
     links: [],
     caseStudy: '/projects/stairmaster',
-    tile: { width: 15, tall: true, wide: true, place: '1st', line: 'Humanoids track, RoboHouse Hack', focus: '50% 75%' },
+    tile: {
+      width: 15, tall: true, place: '1st',
+      text: 'A simulated Unitree G1 humanoid climbs a phone scan of real house stairs, all 11 steps in 100 of 100 simulated tries. 1st place, Humanoids track, RoboHouse Hack 2026.',
+      line: 'Humanoids track, RoboHouse Hack', focus: '50% 75%',
+    },
     cover: { src: '/covers/stairmaster.jpg', alt: 'Simulated Unitree G1 on the landing of a phone-scanned staircase, rendered in Unity', video: '/covers/stairmaster.mp4' },
   },
   {
@@ -47,7 +53,11 @@ export const projects: Project[] = [
       { label: 'Vibe Apps ↗', href: 'https://vibeapps.dev/s/next-stop' },
     ],
     caseStudy: '/projects/nextstop',
-    tile: { width: 9, tall: true, wide: true, place: '3rd', line: 'YC Consumer Mobile Hackathon', focus: '50% 0%' },
+    tile: {
+      width: 9, tall: true, place: '3rd',
+      text: 'A cozy iOS game for learning Mandarin by living in a small river town. 3rd place, YC Consumer Mobile Hackathon 2026.',
+      line: 'YC Consumer Mobile Hackathon', focus: '50% 0%',
+    },
     cover: { src: '/covers/nextstop.jpg', alt: 'Next Stop title screen: a capybara app icon, the name 下一站, and a pixel-art town with a player and a capybara on the path', video: '/covers/nextstop.mp4' },
   },
   {
@@ -59,7 +69,12 @@ export const projects: Project[] = [
       'The toy transmitter had no digital interface, so I wired an ESP32 straight to its circuit board, then fine-tuned a Physical Intelligence model on my own teleoperated demonstrations.',
     links: [{ label: 'Code ↗', href: 'https://github.com/KangJustin/rc-excavator-scanner' }],
     caseStudy: '/projects/excascan',
-    tile: { width: 7, line: 'RC excavator', focus: '50% 50%' },
+    tile: {
+      width: 7,
+      text: 'An RC excavator with a camera for a bucket. It photographs an object from every side and turns it into CAD.',
+      link: { label: 'Code', href: 'https://github.com/KangJustin/rc-excavator-scanner' },
+      line: 'RC excavator', focus: '50% 50%',
+    },
     cover: { src: '/covers/excascan.jpg', alt: 'Yellow RC excavator with a camera in place of its bucket, next to its breadboard controller', video: '/covers/excascan.mp4' },
   },
   {
@@ -71,7 +86,12 @@ export const projects: Project[] = [
       'Two students can’t book the same time, openings follow the instructors’ Google Calendars, and changes are previewed with separate test data before they go live.',
     links: [{ label: 'Live site ↗', href: 'https://www.gotoxford.com' }],
     caseStudy: '/projects/oxford',
-    tile: { width: 9, line: 'Live booking site', focus: '94% 0%' },
+    tile: {
+      width: 9,
+      text: 'The website and booking system for my family’s driving school, live with real students.',
+      link: { label: 'Live site', href: 'https://www.gotoxford.com' },
+      line: 'Live booking site', focus: '94% 0%',
+    },
     cover: { src: '/covers/oxford.jpg', alt: 'Oxford Driving School home page, with the next open lesson times under a photo of a student driver', focus: '50% 0%' },
   },
   {
@@ -86,7 +106,12 @@ export const projects: Project[] = [
       { label: 'Devpost ↗', href: 'https://devpost.com/software/buzzbuddy-ivr0ty' },
     ],
     caseStudy: '/projects/buzzbuddy',
-    tile: { width: 8, place: '3rd', line: 'MLH × DigitalOcean', focus: '50% 40%' },
+    tile: {
+      width: 8, place: '3rd',
+      text: 'An iOS check-in that compares your reaction time, balance and memory with your own sober baseline. 3rd place, AI for Social Good, MLH × DigitalOcean 2026.',
+      link: { label: 'Code', href: 'https://github.com/KangJustin/buzzbuddy' },
+      line: 'MLH × DigitalOcean', focus: '50% 40%',
+    },
     cover: { src: '/covers/buzzbuddy.jpg', alt: 'Three BuzzBuddy app screens: start test, reaction-time game, and impairment verdict' },
   },
   {
@@ -98,7 +123,12 @@ export const projects: Project[] = [
       'Trade-off analysis across layout alternatives; materials selected within a $2,300 BOM to meet cleanroom and conveyance requirements.',
     links: [{ label: 'Writeup ↗', href: '/skyline-transport-writeup.pdf' }],
     caseStudy: '/projects/skyline',
-    tile: { width: 8, place: '2nd', line: 'ASME CADathon' },
+    tile: {
+      width: 8, place: '2nd',
+      text: 'An overhead gantry and cart that move material around a semiconductor cleanroom. 2nd place, ASME CADathon 2025.',
+      link: { label: 'Write-up', href: '/skyline-transport-writeup.pdf' },
+      line: 'ASME CADathon',
+    },
     cover: { src: '/covers/skyline.jpg', alt: 'CAD render of the overhead gantry: a stepper-driven carriage on a black T-slot rail holding a stack of perforated storage trays' },
   },
   {
@@ -113,8 +143,13 @@ export const projects: Project[] = [
       { label: 'Devpost ↗', href: 'https://devpost.com/software/urbanpilot' },
     ],
     caseStudy: '/projects/urbanpilot',
-    tile: { width: 9, line: 'UC Berkeley AI Hackathon', focus: '30% 100%' },
-    cover: { src: '/covers/urbanpilot.jpg', alt: 'UrbanPilot with the target year set to 2040, showing an AI-generated view of a Berkeley street' },
+    tile: {
+      width: 9,
+      text: 'AI agents that show what a real address could be like in 2040 and 2075.',
+      link: { label: 'Code', href: 'https://github.com/KangJustin/urbanpilot' },
+      line: 'AI agents for city planning', focus: '20% 50%',
+    },
+    cover: { src: '/covers/urbanpilot.jpg', alt: 'A Berkeley street today, wiping to UrbanPilot’s AI-generated view of a street in 2040', video: '/covers/urbanpilot.mp4' },
   },
   {
     index: '[ 006 ] · apr_2026',
@@ -128,7 +163,12 @@ export const projects: Project[] = [
       { label: 'Devpost ↗', href: 'https://devpost.com/software/idlemaxing' },
     ],
     caseStudy: '/projects/flux',
-    tile: { width: 7, line: 'Voice agent, LA Hacks', focus: '50% 30%' },
+    tile: {
+      width: 7,
+      text: 'A voice agent for Ray-Ban glasses. One spoken command runs a whole workflow across apps like Gmail, Slack and Notion.',
+      link: { label: 'Code', href: 'https://github.com/trigtbh/lahacks-26' },
+      line: 'Voice agent for Ray-Ban glasses', focus: '50% 30%',
+    },
     cover: { src: '/photos/flux-glasses.jpg', alt: 'Justin wearing Meta Ray-Ban glasses, tapping the frame to give a voice command', focus: '50% 35%' },
   },
 ]

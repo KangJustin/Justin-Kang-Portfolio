@@ -40,30 +40,43 @@ export function Cover({ project: p, focus }: { project: Project; focus?: string 
 const DEFAULT_WIDTH = 8
 
 // One project as a shopfront: its name on the sign, a ribbon if it won a
-// place, the picture in the window, and one line under it. The row it sits
-// in stretches to fill the wall, so a new project never leaves a hole.
-// `date` goes in front of that line on the Projects page.
-export function Tile({ project: p, navigate, date }: { project: Project; navigate: Navigate; date?: string }) {
-  const w = p.tile?.width ?? DEFAULT_WIDTH
+// place, and the picture in the window. The shop is the link. Its description
+// sits underneath; `short` puts one line inside the frame instead. The row
+// stretches to fill the wall, so a new project never leaves a hole.
+export function Tile({ project: p, navigate, date, short }: { project: Project; navigate: Navigate; date?: string; short?: boolean }) {
+  const t = p.tile
   return (
-    <Link
-      href={p.caseStudy ?? '/projects'}
-      navigate={navigate}
-      className={`shop${p.tile?.wide ? ' shop--wide' : ''}${p.tile?.tall ? ' shop--tall' : ''}`}
-      style={{ '--w': w } as CSSProperties}
-    >
-      <span className="shop__sign">
-        <b>{p.title}</b>
-        {p.tile?.place && <i>{p.tile.place}</i>}
-      </span>
-      <span className="shop__window">
-        <Cover project={p} focus={p.tile?.focus} />
-      </span>
-      <span className="shop__line">
-        {date && `${date} · `}
-        {p.tile?.line ?? p.tags[0]}
-      </span>
-    </Link>
+    <div className="lot" style={{ '--w': t?.width ?? DEFAULT_WIDTH } as CSSProperties}>
+      <Link href={p.caseStudy ?? '/projects'} navigate={navigate} className={`shop${t?.tall ? ' shop--tall' : ''}`}>
+        <span className="shop__sign">
+          <b>{p.title}</b>
+          {t?.place && (
+            <i>
+              {t.place}
+              <span> place</span>
+            </i>
+          )}
+        </span>
+        <span className="shop__window">
+          <Cover project={p} focus={t?.focus} />
+        </span>
+        {short && <span className="shop__line">{t?.line ?? p.tags[0]}</span>}
+      </Link>
+      {!short && (
+        <p className="lot__text">
+          {date && <span className="lot__date">{date}</span>}
+          {t?.text ?? p.desc}
+          {t?.link && (
+            <>
+              {' '}
+              <Link href={t.link.href} navigate={navigate} className="sb-link-u">
+                {t.link.label}
+              </Link>
+            </>
+          )}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -76,7 +89,7 @@ export function MoreProjects({ after, navigate }: { after: string; navigate: Nav
       <h2 className="sb-h2">More projects</h2>
       <div className="wall">
         {next.map((p) => (
-          <Tile key={p.title} project={p} navigate={navigate} />
+          <Tile key={p.title} project={p} navigate={navigate} short />
         ))}
       </div>
     </section>

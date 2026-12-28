@@ -386,13 +386,35 @@ main.sb-wrap > .sb-h2,
 .wall {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--gap);
+  gap: 32px var(--gap);
 }
 
-/* --w is out of 24. Shops grow, so a short row still fills the wall. */
+/* A shop and the text under it. --w is out of 24. Lots grow, so a short row
+   still fills the wall. */
+.lot {
+  flex: var(--w) 1 calc((100% + var(--gap)) * var(--w) / 24 - var(--gap) - 0.5px);
+  min-width: 0;
+}
+
+.lot__text {
+  max-width: 36em;
+  margin: 12px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.lot__text a {
+  white-space: nowrap;
+}
+
+.lot__date {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
 .shop {
   display: flex;
-  flex: var(--w) 1 calc((100% + var(--gap)) * var(--w) / 24 - var(--gap) - 0.5px);
   flex-direction: column;
   gap: var(--px);
   min-width: 0;
@@ -1652,8 +1674,11 @@ main.sb-wrap > .sb-h2,
 }
 
 /* Projects page: two across, whole pictures. */
-.wall--even .shop {
+.wall--even .lot {
   --w: 12 !important;
+}
+
+.wall--even .shop {
   height: auto;
 }
 
@@ -1671,8 +1696,11 @@ main.sb-wrap > .sb-h2,
 }
 
 /* Three across whatever size they are on the home page. */
-.sb-more .shop {
+.sb-more .lot {
   --w: 8 !important;
+}
+
+.sb-more .shop {
   height: 300px;
 }
 
@@ -1705,6 +1733,13 @@ main.sb-wrap > .sb-h2,
   border-color: var(--focus);
 }
 
+/* Room for a long name next to its ribbon. */
+@media (max-width: 1090px) {
+  .shop__sign {
+    font-size: 1.625rem;
+  }
+}
+
 @media (max-width: 1020px) {
   .sb-top nav {
     order: 3;
@@ -1725,6 +1760,19 @@ main.sb-wrap > .sb-h2,
 
   .shop__sign {
     font-size: 1.5rem;
+  }
+
+  /* Home: two across, so the descriptions have room. */
+  .wall:not(.sb-more .wall) .lot {
+    --w: 12 !important;
+  }
+
+  .shop--tall {
+    height: 330px;
+  }
+
+  .sb-more .shop__sign i span {
+    display: none;
   }
 
   .sb-top ul {
@@ -1795,43 +1843,52 @@ main.sb-wrap > .sb-h2,
     font-size: 2.25rem;
   }
 
-  .shop,
-  .shop--tall {
-    flex: 1 1 calc(50% - var(--gap) / 2 - 0.5px);
-    height: 250px;
+  /* One shop across, with its description under it. */
+  .wall {
+    gap: 28px var(--gap);
   }
 
-  .shop--wide,
-  .sb-more .shop:first-child {
+  .wall:not(.sb-more .wall) .lot,
+  .sb-more .lot:first-child {
     flex-basis: 100%;
+  }
+
+  .shop,
+  .shop--tall {
     height: 300px;
   }
 
-  .sb-more .shop:not(:first-child) {
-    flex-basis: calc(50% - var(--gap) / 2 - 0.5px);
-    height: 250px;
-  }
-
-  .wall--even .shop {
-    flex-basis: 100%;
-    height: auto;
-  }
-
   .shop__sign {
-    font-size: clamp(1rem, 4.6vw, 1.25rem);
-  }
-
-  .wall--even .shop__sign,
-  .sb-more .shop:first-child .shop__sign {
-    font-size: 1.625rem;
-  }
-
-  .shop--wide .shop__sign {
     font-size: 1.625rem;
   }
 
   .shop__sign b,
   .shop__sign i {
+    padding: 7px 8px 8px;
+  }
+
+  .lot__text {
+    font-size: 1.0625rem;
+  }
+
+  /* More projects: one big, two small. */
+  .sb-more .wall {
+    gap: var(--gap);
+  }
+
+  .sb-more .lot:not(:first-child) {
+    flex-basis: calc(50% - var(--gap) / 2 - 0.5px);
+  }
+
+  .sb-more .lot:not(:first-child) .shop {
+    height: 250px;
+  }
+
+  .sb-more .lot:not(:first-child) .shop__sign {
+    font-size: clamp(1rem, 4.6vw, 1.25rem);
+  }
+
+  .sb-more .lot:not(:first-child) :is(b, i) {
     padding: 7px 6px 8px;
   }
 
