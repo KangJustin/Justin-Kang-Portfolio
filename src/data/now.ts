@@ -10,8 +10,8 @@ export const now = {
       body: 'Testing AI pick-and-place robots at Ambi Robotics, and building Next Stop, a Mandarin education video game.',
     },
     {
-      label: 'teaching myself',
-      body: 'Machine learning (IEOR 142A) and reproducible data science (STAT 159) this fall.',
+      label: 'just finished',
+      body: 'Machine learning (IEOR 142A) and reproducible data science (STAT 159), fall 2026.',
     },
     {
       label: 'open to',
