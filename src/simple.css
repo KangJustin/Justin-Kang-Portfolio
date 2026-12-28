@@ -1220,6 +1220,22 @@ a.sb-card:hover .sb-card__title {
   font-size: 1rem;
 }
 
+.sb-steps + .ex-row {
+  margin-top: 2rem;
+}
+
+.ex-scan {
+  margin: 0 0 2.5em;
+}
+
+.ex-scan figcaption p {
+  margin: 0;
+}
+
+.ex-scan figcaption .sm-cap {
+  margin-top: 0.2em;
+}
+
 .sb-section > .ex-fig {
   margin-top: 0;
 }
@@ -1229,7 +1245,8 @@ a.sb-card:hover .sb-card__title {
     grid-template-columns: 1fr;
   }
 
-  .ex-row--4 {
+  .ex-row--4,
+  .ex-row--parts {
     grid-template-columns: repeat(2, 1fr);
   }
 }

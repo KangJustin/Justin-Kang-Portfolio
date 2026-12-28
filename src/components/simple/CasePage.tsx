@@ -2,7 +2,7 @@ import * as caseData from '../../data/caseStudies'
 import { projects } from '../../data/projects'
 import { caseSlugs, fmtDate } from '../../data/nav'
 import { Layout, Link, Section } from './Layout'
-import { FramesToCad, ScanRuns } from './ExcaScans'
+import { BuildPhotos, FramesToCad, ScanRuns } from './ExcaScans'
 import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
 
@@ -126,6 +126,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       {d.breakdown && (
         <Section title="How it works">
           <Steps steps={d.breakdown} />
+          {slug === 'excascan' && <BuildPhotos />}
         </Section>
       )}
       {slug === 'excascan' && (
