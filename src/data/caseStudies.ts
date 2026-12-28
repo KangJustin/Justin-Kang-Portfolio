@@ -64,6 +64,7 @@ export const nextstop = {
   image: { src: '/projects/nextstop-level.jpg', alt: 'Four game screens: a guide teaching 你好, holding a button to speak to Teacher Wang, picking a reply to Auntie Lin, and a Level 1 clear screen with three stars and ¥35 earned' },
   specs: [
     { label: 'Award', value: '3rd · YC Consumer Mobile Hackathon ’26' },
+    { label: 'App Store', value: 'Next Stop: Learn Chinese' },
     { label: 'Prize', value: 'An Apple Watch for each of us' },
     { label: 'Team', value: 'Three' },
     { label: 'Game', value: 'SpriteKit for the world, SwiftUI for dialogue and task panels' },

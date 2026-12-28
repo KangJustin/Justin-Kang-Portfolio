@@ -55,7 +55,7 @@ export const projects: Project[] = [
     caseStudy: '/projects/nextstop',
     tile: {
       width: 9, tall: true, place: '3rd',
-      text: 'A cozy iOS game for learning Mandarin by living in a small river town. 3rd place, YC Consumer Mobile Hackathon 2026.',
+      text: 'A cozy iOS game for learning Mandarin by living in a small river town. 3rd place, YC Consumer Mobile Hackathon 2026. On the App Store as Next Stop: Learn Chinese.',
       line: 'YC Consumer Mobile Hackathon', focus: '50% 0%',
     },
     cover: { src: '/covers/nextstop.jpg', alt: 'Next Stop title screen: a capybara app icon, the name 下一站, and a pixel-art town with a player and a capybara on the path', video: '/covers/nextstop.mp4' },
@@ -110,9 +110,9 @@ export const projects: Project[] = [
       width: 8, place: '3rd',
       text: 'An iOS check-in that compares your reaction time, balance and memory with your own sober baseline. 3rd place, AI for Social Good, MLH × DigitalOcean 2026.',
       link: { label: 'Code', href: 'https://github.com/KangJustin/buzzbuddy' },
-      line: 'MLH × DigitalOcean', focus: '50% 40%',
+      line: 'MLH × DigitalOcean', focus: '50% 45%',
     },
-    cover: { src: '/covers/buzzbuddy.jpg', alt: 'Three BuzzBuddy app screens: start test, reaction-time game, and impairment verdict' },
+    cover: { src: '/covers/buzzbuddy-demo.jpg', alt: 'Three phones running BuzzBuddy: the start button, the reaction-time test, and the result', video: '/covers/buzzbuddy.mp4' },
   },
   {
     index: '[ 003 ] · apr_2025',
