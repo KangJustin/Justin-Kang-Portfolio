@@ -413,6 +413,10 @@ a.sb-card:hover .sb-card__title {
   font-style: italic;
 }
 
+.sb-entry .sb-entry__points li + li {
+  margin-top: 0.35em;
+}
+
 /* Label / value pairs: now, skills, case-study specs. */
 .sb-dl {
   margin: 0;
