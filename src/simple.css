@@ -552,6 +552,11 @@ main.sb-wrap > .sb-h2,
   margin: 2em 0;
 }
 
+.sb-figure--wide {
+  width: 100%;
+  max-height: none;
+}
+
 /* About page photo strip: headshot first, then scroll sideways.
    Cards are sized so the next one peeks in, which signals there's more. */
 .sb-strip-wrap {

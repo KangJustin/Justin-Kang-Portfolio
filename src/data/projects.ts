@@ -17,7 +17,8 @@ export interface Project {
   // Picture on the Projects gallery card. Projects without one show a
   // plain tile with the project name. focus = CSS object-position.
   // video = silent loop that plays over the picture while it is on screen.
-  cover?: { src: string; alt: string; focus?: string; video?: string }
+  // mat = show the whole picture on this color instead of filling the frame.
+  cover?: { src: string; alt: string; focus?: string; video?: string; mat?: string }
   // Shopfront tile. width is out of 24: keep each row adding up to 24, or
   // leave it out and the row stretches to fit.
   // place = the red ribbon, only if it won one. text = the description under
@@ -56,9 +57,9 @@ export const projects: Project[] = [
     tile: {
       width: 9, tall: true, place: '3rd',
       text: 'A cozy iOS game for learning Mandarin by living in a small river town. 3rd place, YC Consumer Mobile Hackathon 2026. On the App Store as Next Stop: Learn Chinese.',
-      line: 'YC Consumer Mobile Hackathon', focus: '50% 0%',
+      line: 'YC Consumer Mobile Hackathon',
     },
-    cover: { src: '/covers/nextstop.jpg', alt: 'Next Stop title screen: a capybara app icon, the name 下一站, and a pixel-art town with a player and a capybara on the path', video: '/covers/nextstop.mp4' },
+    cover: { src: '/covers/nextstop-demo.jpg', alt: 'Two phones running Next Stop: walking through the river town to meet the guide, and answering a local in Mandarin', video: '/covers/nextstop.mp4', mat: '#f3dfb4' },
   },
   {
     index: '[ 001 ] · sep_2026',
@@ -112,7 +113,7 @@ export const projects: Project[] = [
       link: { label: 'Code', href: 'https://github.com/KangJustin/buzzbuddy' },
       line: 'MLH × DigitalOcean', focus: '50% 45%',
     },
-    cover: { src: '/covers/buzzbuddy-demo.jpg', alt: 'Three phones running BuzzBuddy’s reaction, memory and balance tests', video: '/covers/buzzbuddy.mp4' },
+    cover: { src: '/covers/buzzbuddy-demo.jpg', alt: 'Three phones running BuzzBuddy’s reaction, memory and balance tests', video: '/covers/buzzbuddy.mp4', mat: '#4a6ed6' },
   },
   {
     index: '[ 003 ] · apr_2025',

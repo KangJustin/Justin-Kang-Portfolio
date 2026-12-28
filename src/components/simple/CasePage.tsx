@@ -23,7 +23,8 @@ interface CaseData {
   date: string
   tags: string[]
   desc: string
-  image?: { src: string; alt: string }
+  // wide = always fill the page, however short the screen is.
+  image?: { src: string; alt: string; wide?: boolean }
   // Smaller 16:9 screenshots in a row under the main image.
   shots?: { src: string; alt: string; what: string }[]
   role?: string
@@ -90,7 +91,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       </p>
       <p className="sb-lede">{d.desc}</p>
       {d.image && (
-        <img className="sb-figure" src={d.image.src} alt={d.image.alt} loading="lazy" />
+        <img className={`sb-figure${d.image.wide ? ' sb-figure--wide' : ''}`} src={d.image.src} alt={d.image.alt} loading="lazy" />
       )}
       {d.shots && (
         <ul className="sm-wide ex-row ex-row--3">

@@ -307,7 +307,7 @@ export const excascan = {
   date: 'sep_2026',
   tags: ['Hardware', 'ESP32', 'Imitation learning', 'Physical Intelligence'],
   desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon (Actor Labs × Physical Intelligence). The bucket comes off, a camera goes on, and a fine-tuned policy moves the arm around an object so it can be scanned into a to-scale CAD model.',
-  image: { src: '/projects/excascan/setup.jpg', alt: 'The RC excavator with a camera in place of its bucket, beside its breadboard controller, facing a white hard hat ringed by printed markers' },
+  image: { src: '/projects/excascan/setup.jpg', alt: 'The RC excavator with a camera in place of its bucket, beside its breadboard controller, across from a white hard hat ringed by printed markers', wide: true },
   codeUrl: 'https://github.com/KangJustin/rc-excavator-scanner',
   role: 'Owned control and autonomy: driving the excavator from a computer through its own transmitter, collecting teleoperated demonstrations, and fine-tuning the policy. Teammates removed the bucket and mounted the camera, and built the reconstruction tool.',
   specs: [

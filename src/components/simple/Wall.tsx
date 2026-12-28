@@ -29,7 +29,7 @@ function CoverVideo({ src, poster, alt, style }: { src: string; poster: string; 
 export function Cover({ project: p, focus }: { project: Project; focus?: string }) {
   if (!p.cover) return null
   const pos = focus ?? p.cover.focus
-  const style = pos ? { objectPosition: pos } : undefined
+  const style: CSSProperties = { objectPosition: pos, ...(p.cover.mat && { objectFit: 'contain', background: p.cover.mat }) }
   return p.cover.video ? (
     <CoverVideo src={p.cover.video} poster={p.cover.src} alt={p.cover.alt} style={style} />
   ) : (
