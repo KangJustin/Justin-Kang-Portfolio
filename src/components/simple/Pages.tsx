@@ -99,6 +99,7 @@ export function ContactPage({ navigate }: { navigate: Navigate }) {
   const links = [
     { label: 'LinkedIn', href: site.links.linkedin },
     { label: 'GitHub', href: site.links.github },
+    { label: 'X', href: site.links.x },
     { label: 'Résumé', href: site.links.resume },
   ]
   return (
@@ -111,11 +112,13 @@ export function ContactPage({ navigate }: { navigate: Navigate }) {
         <Link href={`mailto:${site.email}`} navigate={navigate} className="contact__email">
           {site.email}
         </Link>
-        {links.map((l) => (
-          <Link key={l.label} href={l.href} navigate={navigate} className="button">
-            {l.label}
-          </Link>
-        ))}
+        <div className="contact__links">
+          {links.map((l) => (
+            <Link key={l.label} href={l.href} navigate={navigate} className="button">
+              {l.label}
+            </Link>
+          ))}
+        </div>
       </div>
     </Layout>
   )

@@ -70,10 +70,26 @@ def build(night):
     l1=[];l2=[]
     R(bx+1,by-4,2,4,'#eef3f6',True,l1);R(bx+4,by-4,2,3,'#cfd8de',True,l1);R(bx+1,by-4,2,3,'#cfd8de',True,l2);R(bx+4,by-4,2,4,'#eef3f6',True,l2)
     out.append(G('climb',q+[G('fa',l1),G('fb',l2)]))
-    # tea shop
-    house(54,28,24,'#c98d5b','#a86f42','#3f9a78','#2c7459');door(58,'#7a2230');win(70,B-18,8,6)
-    for x in(51,82):
-        q=[];R(x,B-21,3,1,'#f7d774',True,q);R(x-.5,B-20,4,4,'#ff5a45',True,q);R(x,B-16,3,1,'#f7d774',True,q);out.append(G('sway',q))
+    # next stop: the tea house from the game's river town, with the dragon on its roof
+    def eave(x,y,w,c1,c2):
+        R(x+3,y,w-6,2,c1);R(x+1,y+2,w-2,2,c2);R(x,y+1,2,2,c2);R(x+w-2,y+1,2,2,c2);R(x-1,y,1,2,c2);R(x+w,y,1,2,c2)
+        for k in range(5,w-5,4): R(x+k,y,1,2,c2)
+    R(55,B-15,26,15,'#f3e3c3');R(79,B-15,2,15,'#d9c49c')
+    for x in(55,62,73,79): R(x,B-15,1.5,15,'#b8332c')
+    R(64,B-11,8,11,'#7a2230');R(65,B-10,3,10,'#c4453a');R(68.5,B-10,3,10,'#c4453a');R(67,B-5,1,1,'#f7d774');R(68.5,B-5,1,1,'#f7d774')
+    for x in(57,75): R(x-.5,B-12,5,6,'#4b3a35');R(x,B-11.5,4,5,'#fff3b0');R(x+1.5,B-11.5,1,5,'#4b3a35');R(x,B-9.5,4,1,'#4b3a35')
+    R(59,B-26,18,8,'#f3e3c3');R(75,B-26,2,8,'#d9c49c');R(59,B-26,1.5,8,'#b8332c');R(75.5,B-26,1.5,8,'#b8332c')
+    eave(52,B-19,32,'#3f9a78','#2c7459');eave(56,B-30,24,'#3f9a78','#2c7459');R(60,B-32,16,2,'#2c7459')
+    R(64,B-27,8,8,'#f7d774');R(64.5,B-26.5,7,7,'#b8332c',True)
+    for k,row in enumerate(('00100','11111','10101','11111','00100')): [R(65.5+m,B-25.5+k,1,1,'#ffe9a8',True) for m,c in enumerate(row) if c=='1']
+    for x in(53,80):
+        q=[];R(x+.5,B-15,2,1,'#f7d774',True,q);R(x-.5,B-14,4,4,'#ff5a45',True,q);R(x+.5,B-10,2,1,'#f7d774',True,q);out.append(G('sway',q))
+    for cls,ph in(('da',0),('db',1)):  # the dragon, in two poses
+        q=[]
+        for k in range(15): y=B-35+(0,-1,-2,-1)[(k//2+ph*2)%4];R(58+k,y,1,2,'#e0412f',True,q);R(58+k,y+2,1,1,'#ffcf5a',True,q);k%3==1 and R(58+k,y-1,1,1,'#ffcf5a',True,q)
+        R(56,B-36+ph,2,1,'#ffcf5a',True,q);R(57,B-35+ph,1,1,'#e0412f',True,q)
+        h=B-39+ph;R(72,h+1,5,4,'#e0412f',True,q);R(77,h+3,2,2,'#e0412f',True,q);R(75,h+2,1,1,'#ffffff',True,q);R(72,h,1,1,'#ffcf5a',True,q);R(74,h-1,1,2,'#ffcf5a',True,q);R(73,h+5,3,1,'#ffcf5a',True,q);R(79,h+2+ph,2,1,'#ffcf5a',True,q)
+        out.append(G(cls,q))
     # garage
     R(93,B-27,38,27,'#aab3ba');R(93,B-29,38,3,'#717b83');R(97,B-21,30,21,'#3c444a')
     for k in range(3): R(97,B-21+k*2,30,1,'#59636b')
@@ -84,33 +100,77 @@ def build(night):
     for x,y,w,h,c in((12,-14,3,3,ex),(14,-16,3,3,ex),(16,-14,3,3,ex),(18,-11,2,4,'#d8930b'),(17,-7,4,3,'#cfd6db')): R(o+x,B+y,w,h,c,True,a1)
     for x,y,w,h,c in((12,-14,3,3,ex),(14,-17,3,3,ex),(17,-18,3,3,ex),(20,-16,2,4,'#d8930b'),(20,-12,4,3,'#cfd6db')): R(o+x,B+y,w,h,c,True,a2)
     out+= [G('da',a1),G('db',a2)]
-    # buzzbuddy
-    house(141,24,22,'#ffffff','#d8dee3','#3d6fd6','#2a4fa3');door(145,'#2a4fa3');win(156,B-17,5,5)
-    # driving school
+    # buzzbuddy: a phone running the reaction test, next to a beer
+    def tiny(s,x,y,c,to):
+        F={'T':'111010010010010','A':'010101111101101','P':'110101110100100','4':'101101111001001','3':'111001111001111'}
+        for i,ch in enumerate(s):
+            for k,on in enumerate(F[ch]):
+                if on=='1': R(x+i*4+k%3,y+k//3,1,1,c,True,to)
+    R(142,B-38,16,38,'#77828b',True);R(141,B-37,18,37,'#77828b',True);R(142,B-37,16,36,'#0b0d10',True)
+    R(147,B-36,6,1,'#2c343b',True);R(142,B-6,16,5,'#1c2126',True)
+    for x in(143,146,153,156): R(x,B-4,1,1,'#8b959d',True)
+    R(149,B-5,2,3,'#ffcf33',True);R(148,B-4,4,1,'#ffcf33',True)
+    s0=[];s1=[];s2=[];s3=[]
+    for k,w in enumerate((6,8,10,12,12,12,12,10,8,6)): R(150-w/2,B-26+k,w,1,'#ffcf33',True,s0)
+    for k,w in enumerate((1,2,3,4,3,2,1)): R(148.5,B-24.5+k,w,1,'#6b4a00',True,s0)
+    for q,c in((s1,'#e8283c'),(s2,'#2fc24a'),(s3,'#1a84f5')): R(143,B-28,14,14,c,True,q);R(147,B-11,6,1,'#8b959d',True,q);R(146,B-32,8,1,'#ffffff',True,q)
+    for k in range(3): R(146+k*3,B-22,2,2,'#ffffff',True,s1)
+    tiny('TAP',144.5,B-23.5,'#ffffff',s2);tiny('433',144.5,B-23.5,'#ffffff',s3)
+    for k,q in enumerate((s0,s1,s2,s3)): out.append(G(f's{k}',q))
+    for a in((160,B-9,6,9,'#f2a51d'),(166,B-7,2,1,'#dfe6ea'),(167,B-7,1,5,'#dfe6ea'),(166,B-3,2,1,'#dfe6ea'),(160,B-9,1,9,'#ffc64a'),(159,B-12,8,3,'#ffffff'),(160,B-13,5,1,'#ffffff'),(165,B-9,1,2,'#ffffff')): R(*a,True)
+    a1=[];a2=[];R(162,B-3,1,1,'#ffe6a3',True,a1);R(164,B-6,1,1,'#ffe6a3',True,a1);R(162,B-5,1,1,'#ffe6a3',True,a2);R(164,B-2,1,1,'#ffe6a3',True,a2);out+=[G('da',a1),G('db',a2)]
+    # driving school: a student-driver car in the garage, a traffic light, a cone
+    def car(x,y,q):
+        for a,b,w,h,c in((3,-5,9,3,'#ffffff'),(4,-4,3,2,'#7fc4e6'),(8,-4,3,2,'#7fc4e6'),(0,-2,16,3,'#ffffff'),(0,0,16,1,'#d5dbe0'),(5,-7,6,2,'#ffcf33'),(2,1,3,2,'#1c1f24'),(11,1,3,2,'#1c1f24'),(15,-2,1,1,'#ff5a45'),(0,-2,1,1,'#fff3b0')): R(x+a,y+b,w,h,c,True,q)
     R(174,B-24,30,24,'#f6efe2');R(202,B-24,2,24,'#d8cfbd');R(172,B-26,34,3,'#1f3f77')
     for k in range(6): R(174+k*5,B-23,5,4,'#e8503a' if k%2 else '#ffffff')
-    door(178,'#1f3f77');win(189,B-15,10,7)
-    # tower
-    R(212,28,24,B-28,'#51679b');R(233,28,3,B-28,'#3a4c78');R(212,26,24,2,'#2c3a5e');n=0
-    for yy in range(32,B-14,7):
+    R(175,B-15,20,15,'#1f3f77');R(176,B-14,18,14,'#59636b' if not night else '#8a7a52',night);R(176,B-14,18,1,'#fff3b0');R(176,B-1,18,1,'#3c444a')
+    car(177,B-3,out)
+    win(197,B-14,4,5);R(197,B-1,5,1,'#e8661c',True);R(198,B-3,3,2,'#ff7f2a',True);R(199,B-5,1,2,'#ff7f2a',True);R(198,B-3,3,1,'#ffffff',True)
+    R(207,B-12,1,12,'#59636b');R(205,B-23,5,12,'#20262b',True);R(205,B-23,5,1,'#59636b',True)
+    for k,(c,d) in enumerate((('#ff4b3a','#5b2a28'),('#ffcf33','#5c4d22'),('#3ddc5b','#1f4f2c'))):
+        R(206,B-21+k*3,3,2,d,True);q=[];R(206,B-21+k*3,3,2,c,True,q);out.append(G(f'l{k}',q))
+    # urbanpilot: a plain tower that turns green, floor by floor, into its 2040 self
+    T=34;R(212,T,24,B-T,'#51679b');R(233,T,3,B-T,'#3a4c78');R(212,T-2,24,2,'#2c3a5e');n=0
+    for yy in range(T+4,B-13,7):
         for xx in range(215,231,6):
             q=[];n+=1;lit=(n*7)%5!=0;R(xx,yy,3,4,'#fff3b0' if lit else '#8fd3f4',False,q);out.append(G('blink',q,f'animation-delay:-{n*1.7%11:.1f}s') if lit and n%3==0 else ''.join(q))
     R(219,B-10,8,10,'#2c3a5e')
-    for x in(45,86,133,166): tree(x)
-    # flux: glasses shop
-    house(245,24,22,'#f3d9e4','#d9b6c6','#6a4fb0','#523b8e');door(249,'#523b8e');win(259,B-17,6,5)
-    for x in(249,259): R(x,B-37,8,1,'#20262b');R(x,B-32,8,1,'#20262b');R(x,B-36,1,4,'#20262b');R(x+7,B-36,1,4,'#20262b');R(x+1,B-36,6,4,'#bfe6f5',True)
-    R(257,B-36,2,1,'#20262b')
+    g1,g2,g3=('#3f9a3c','#66bd4e','#2f7a35') if not night else ('#2f7d4a','#4fa35c','#235f3c')
+    for i,yy in enumerate((65,58,51,44)):
+        q=[];R(211,yy-1,26,1,g1,True,q);R(210,yy,28,1,g3,True,q)
+        for k in range(9): R(211+k*3,yy-2+(k+i)%2,2,1,g2,True,q)
+        for k in(1,4,7): R(211+k*3+i%2,yy+1,1,1+(k+i)%2,g1,True,q)
+        out.append(G('grow',q,f'--d:{i*.5}s'))
+    q=[];R(211,T-3,26,1,g3,True,q)
+    for x in(212,230): R(x+2,T-4,1,1,'#7a4b2a',True,q);R(x,T-7,5,3,g1,True,q);R(x+1,T-8,3,1,g1,True,q);R(x+1,T-7,1,1,g2,True,q)
+    for k in range(2): R(219+k*5,T-5,4,2,'#2b6cc4',True,q);R(219+k*5,T-5,4,1,'#7fb7ee',True,q);R(220+k*5,T-3,1,1,'#c3d0d7',True,q)
+    out.append(G('grow',q,'--d:2s'))
+    for x in(44,86,132,167): tree(x)
+    # flux: a house wearing the glasses, listening at the door, with the apps it runs
+    house(245,24,24,'#f3d9e4','#d9b6c6','#6a4fb0','#523b8e')
+    R(243,B-22,28,2,'#20262b',True)
+    for x in(244,258): R(x,B-22,12,8,'#20262b',True);R(x+1,B-14,10,1,'#20262b',True);R(x+2,B-20,8,5,'#bfe6f5',True);R(x+3,B-19,2,1,'#ffffff',True);R(x+3,B-18,1,1,'#ffffff',True)
+    R(256,B-20,2,1,'#20262b',True)
+    R(252,B-10,10,10,'#523b8e');R(253,B-9,8,9,'#1b1430',True)
+    w1=[];w2=[]
+    for q,hs in((w1,(2,5,3,1)),(w2,(4,2,6,3))):
+        for k,h in enumerate(hs): R(253.5+k*2,B-5+(-h)/2,1,h,'#7cf0c8',True,q)
+    out+=[G('fa',w1,'animation-duration:.9s'),G('fb',w2,'animation-duration:.9s')]
+    for k,x in enumerate((246,263)):
+        R(x,B-9,5,5,'#4b3a35');q=[]
+        if k==0: R(x,B-9,5,5,'#ffffff',True,q);R(x,B-9,1,1,'#e8503a',True,q);R(x+4,B-9,1,1,'#e8503a',True,q);R(x+1,B-8,1,1,'#e8503a',True,q);R(x+3,B-8,1,1,'#e8503a',True,q);R(x+2,B-7,1,1,'#e8503a',True,q)
+        else: R(x,B-9,5,5,'#ffffff',True,q);R(x,B-9,5,2,'#2f7be0',True,q);[R(x+a,B-6+b,1,1,'#2f7be0',True,q) for a,b in((1,0),(3,0),(1,1))]
+        out.append(G('app',q,f'animation-delay:{k*1.5-3}s'))
     # skyline: cleanroom with an overhead gantry
     R(277,B-30,30,30,'#e4edf1');R(305,B-30,2,30,'#c3d0d7');R(275,B-32,34,3,'#8fa3ad');R(280,B-25,24,25,'#c9dbe3' if not night else '#cfe6ef',night)
     R(280,B-22,24,2,'#22272b',True)
     q=[];R(284,B-24,6,4,'#59636b',True,q);R(286,B-20,2,4,'#7e8890',True,q);[R(282,B-16+k*3,10,2,'#f4f7f8' if k%2 else '#9fb0ba',True,q) for k in range(3)];out.append(G('gantry',q))
     R(280,B-2,24,2,'#8fa3ad',True)
-    tree(236);tree(268)
+    tree(236);tree(269)
     traffic=len(out)
     # car (oxford)
-    q=[]
-    for x,y,w,h,c in((3,-5,9,3,'#ffffff'),(4,-4,3,2,'#7fc4e6'),(8,-4,3,2,'#7fc4e6'),(0,-2,16,3,'#ffffff'),(0,0,16,1,'#d5dbe0'),(5,-7,6,2,'#ffcf33'),(2,1,3,2,'#1c1f24'),(11,1,3,2,'#1c1f24'),(15,-2,1,1,'#ff5a45'),(0,-2,1,1,'#fff3b0')): R(x,91+y,w,h,c,True,q)
+    q=[];car(0,91,q)
     if night: R(-7,90,7,1,'#fff3b0',True,q)
     out.append(G('car',q))
     # justin + capybara
@@ -127,7 +187,7 @@ def build(night):
         bx,by,bw=box
         out.append(f'<a href="/projects/{slug}" class="place" aria-label="{s}"><rect class="hit" x="{bx*U}" y="{by*U}" width="{bw*U}" height="{(B-by)*U}"/><g class="sign"><rect x="{x-4}" y="{y-4}" width="{w+8}" height="32" fill="#4b3a35"/><rect x="{x}" y="{y}" width="{w}" height="24" fill="#fffbe9"/>'+text(s,x+w/2,y+20,k,'#2a1f1b')+'</g></a>')
     # (sign centre x, sign top y, label, case-study slug, clickable box: x, y, width)
-    for a in((25,96,'Stair Master','stairmaster',(5,30,40)),(68,140,'Next Stop','nextstop',(52,42,32)),(112,160,'EXCA-Scan','excascan',(93,49,38)),(153,150,'BuzzBuddy','buzzbuddy',(139,44,28)),(189,170,'Oxford Driving','oxford',(172,52,34)),(224,72,'UrbanPilot','urbanpilot',(212,26,24)),(257,130,'Flux','flux',(243,41,28)),(290,152,'Skyline','skyline',(275,46,34))): sign(*a)
+    for a in((25,96,'Stair Master','stairmaster',(5,30,40)),(68,112,'Next Stop','nextstop',(51,37,34)),(112,160,'EXCA-Scan','excascan',(93,49,38)),(153,124,'BuzzBuddy','buzzbuddy',(139,40,30)),(189,170,'Oxford Driving','oxford',(172,52,39)),(224,72,'UrbanPilot','urbanpilot',(210,26,28)),(257,132,'Flux','flux',(243,42,28)),(290,152,'Skyline','skyline',(275,46,34))): sign(*a)
     out.append('<g class="name">'+text('Justin Kang',WU*2,64,60,'#24324f' if not night else '#fff6d6',700)+'</g>')
     kf='0%{transform:translate(0,0);opacity:1}'+''.join(f'{10+i*11}%,{18+i*11}%{{transform:translate({i*16+16 if i<6 else 96}px,{-(i*12+12) if i<6 else -72}px);opacity:1}}' for i in range(6))+'92%{transform:translate(96px,-72px);opacity:1}94%{transform:translate(96px,-72px);opacity:0}96%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:1}'
     css=f'''.town .t-cloud{{transform:translateX(var(--x));animation:town-cl linear infinite}}@keyframes town-cl{{from{{transform:translateX(-90px)}}to{{transform:translateX({WU*U+10}px)}}}}
@@ -138,6 +198,10 @@ def build(night):
 .town .t-gantry{{animation:town-gn 7s steps(6,end) infinite alternate}}@keyframes town-gn{{from{{transform:none}}to{{transform:translateX(44px)}}}}
 .town .t-sway{{animation:town-sw 3s steps(1,end) infinite}}@keyframes town-sw{{0%{{transform:none}}50%,to{{transform:translateY(4px)}}}}
 .town .t-blink{{animation:town-bl 11s steps(1,end) infinite}}@keyframes town-bl{{0%{{opacity:1}}70%{{opacity:.25}}85%,to{{opacity:1}}}}
+.town .t-s1,.town .t-s2,.town .t-s3,.town .t-l1,.town .t-l2{{opacity:0}}.town .t-s0{{animation:town-s0 10s steps(1,end) infinite}}.town .t-s1{{animation:town-s1 10s steps(1,end) infinite}}.town .t-s2{{animation:town-s2 10s steps(1,end) infinite}}.town .t-s3{{animation:town-s3 10s steps(1,end) infinite}}@keyframes town-s0{{0%{{opacity:1}}30%,to{{opacity:0}}}}@keyframes town-s1{{0%{{opacity:0}}30%{{opacity:1}}60%,to{{opacity:0}}}}@keyframes town-s2{{0%{{opacity:0}}60%{{opacity:1}}74%,to{{opacity:0}}}}@keyframes town-s3{{0%{{opacity:0}}74%,to{{opacity:1}}}}
+.town .t-l0{{animation:town-l0 12s steps(1,end) infinite}}.town .t-l1{{animation:town-l1 12s steps(1,end) infinite}}.town .t-l2{{animation:town-l2 12s steps(1,end) infinite}}@keyframes town-l0{{0%{{opacity:1}}45%,to{{opacity:0}}}}@keyframes town-l1{{0%{{opacity:0}}88%,to{{opacity:1}}}}@keyframes town-l2{{0%{{opacity:0}}45%{{opacity:1}}88%,to{{opacity:0}}}}
+.town .t-grow{{animation:town-gr 14s steps(1,end) calc(var(--d) - 4s) infinite backwards}}@keyframes town-gr{{0%{{opacity:0}}20%{{opacity:1}}78%,to{{opacity:0}}}}
+.town .t-app{{animation:town-ap 3s steps(1,end) infinite}}@keyframes town-ap{{0%{{opacity:1}}55%,to{{opacity:.35}}}}
 .town .t-tw{{animation:town-tw 5s steps(1,end) infinite}}@keyframes town-tw{{0%{{opacity:1}}60%{{opacity:.3}}75%,to{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.town *{{animation:none!important}}}}
 .town .hit{{fill:#fff;fill-opacity:0}}.town .place:hover .hit,.town .place:focus-visible .hit{{fill-opacity:.16}}.town .place:hover .sign,.town .place:focus-visible .sign{{transform:translateY(-8px)}}.town .place{{cursor:pointer;outline:none}}.town .place:focus-visible .hit{{stroke:#ffd866;stroke-width:4}}'''

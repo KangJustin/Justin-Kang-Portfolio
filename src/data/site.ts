@@ -6,6 +6,7 @@ export const site = {
   links: {
     github: 'https://github.com/KangJustin',
     linkedin: 'https://www.linkedin.com/in/justinkang06',
+    x: 'https://x.com/JustinKangg',
     resume: '/resume.pdf',
   },
 }

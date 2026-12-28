@@ -1711,14 +1711,21 @@ main.sb-wrap > .sb-h2,
   margin-top: 32px;
 }
 
-.contact__email {
+.contact__links {
+  display: flex;
   flex: 1 0 100%;
-  padding: clamp(24px, 5vw, 56px) clamp(16px, 2.4vw, 28px);
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.contact__email {
+  flex: 0 0 66.67%;
+  padding: clamp(16px, 3.3vw, 38px) clamp(14px, 1.6vw, 20px);
   clip-path: var(--notch);
   border: var(--px) solid var(--wood);
   background: var(--sun);
   color: var(--sign-ink);
-  font: clamp(1.875rem, 8vw, 5.5rem) / 1 var(--sign);
+  font: clamp(1.5rem, 5.4vw, 3.6875rem) / 1 var(--sign);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -1900,6 +1907,10 @@ main.sb-wrap > .sb-h2,
   .shop__line {
     padding: 6px 8px 8px;
     font-size: 0.875rem;
+  }
+
+  .contact__email {
+    flex-basis: 100%;
   }
 
   .sb-section,
