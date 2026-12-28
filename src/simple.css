@@ -557,6 +557,26 @@ main.sb-wrap > .sb-h2,
   max-height: none;
 }
 
+.sb-figure--crop {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Column widths follow the two pictures' shapes, so their heights match. */
+.case-pair {
+  display: grid;
+  grid-template-columns: 984fr 1432fr;
+  gap: 0.75rem;
+  margin: 2em 0;
+}
+
+.case-pair img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* About page photo strip: headshot first, then scroll sideways.
    Cards are sized so the next one peeks in, which signals there's more. */
 .sb-strip-wrap {
@@ -1552,6 +1572,7 @@ main.sb-wrap > .sb-h2,
 
 /* Photos, videos and drawings: framed, never pixelated. */
 .sb-figure,
+.case-pair img,
 .sb-strip img,
 .ex-media,
 .sm-lead img,

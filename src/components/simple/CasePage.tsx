@@ -24,7 +24,10 @@ interface CaseData {
   tags: string[]
   desc: string
   // wide = always fill the page, however short the screen is.
-  image?: { src: string; alt: string; wide?: boolean }
+  // crop = trim a wide one to 16:10 so it isn't taller than the screen.
+  image?: { src: string; alt: string; wide?: boolean; crop?: boolean }
+  // A 4:3 picture next to a tall main image, at the same height.
+  beside?: { src: string; alt: string }
   // Smaller 16:9 screenshots in a row under the main image.
   shots?: { src: string; alt: string; what: string }[]
   role?: string
@@ -90,8 +93,14 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         {fmtDate(d.date)} · {d.tags.join(', ')}
       </p>
       <p className="sb-lede">{d.desc}</p>
-      {d.image && (
-        <img className={`sb-figure${d.image.wide ? ' sb-figure--wide' : ''}`} src={d.image.src} alt={d.image.alt} loading="lazy" />
+      {d.image && d.beside && (
+        <div className="case-pair">
+          <img src={d.image.src} alt={d.image.alt} />
+          <img src={d.beside.src} alt={d.beside.alt} />
+        </div>
+      )}
+      {d.image && !d.beside && (
+        <img className={`sb-figure${d.image.wide ? ' sb-figure--wide' : ''}${d.image.crop ? ' sb-figure--crop' : ''}`} src={d.image.src} alt={d.image.alt} loading="lazy" />
       )}
       {d.shots && (
         <ul className="sm-wide ex-row ex-row--3">
