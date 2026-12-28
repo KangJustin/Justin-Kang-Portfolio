@@ -34,7 +34,7 @@ interface CaseData {
   role?: string
   proof?: { role?: string; safetyNote?: string }
   quote?: string
-  specs?: { label: string; value: string }[]
+  specs?: { label: string; value: string; link?: { label: string; href: string } }[]
   contributions?: string[]
   stages?: Step[]
   breakdown?: Step[]
@@ -138,6 +138,14 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
                   ) : (
                     part
                   ),
+                )}
+                {s.link && (
+                  <>
+                    {' '}
+                    <Link href={s.link.href} navigate={navigate} className="sb-link-u">
+                      {s.link.label}
+                    </Link>
+                  </>
                 )}
               </dd>
             </div>

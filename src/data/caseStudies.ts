@@ -4,6 +4,7 @@
 export interface CsSpec {
   label: string
   value: string
+  link?: { label: string; href: string } // shown after the value
 }
 
 export interface CsStage {
@@ -309,8 +310,14 @@ export const excascan = {
   tags: ['Hardware', 'ESP32', 'Imitation learning', 'Physical Intelligence'],
   desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon (Actor Labs × Physical Intelligence). The bucket comes off, a camera goes on, and a fine-tuned policy moves the arm around an object so it can be scanned into a to-scale CAD model.',
   codeUrl: 'https://github.com/KangJustin/rc-excavator-scanner',
+  links: [{ label: 'Physical Intelligence on the hackathon', href: 'https://www.pi.website/blog/api-beta' }],
   role: 'Owned control and autonomy: driving the excavator from a computer through its own transmitter, collecting teleoperated demonstrations, and fine-tuning the policy. Teammates removed the bucket and mounted the camera, and built the reconstruction tool.',
   specs: [
+    {
+      label: 'Event',
+      value: 'A weekend hackathon hosted by Actor, where 45 developers tried Physical Intelligence’s beta API.',
+      link: { label: 'Their blog post', href: 'https://www.pi.website/blog/api-beta' },
+    },
     { label: 'Platform', value: 'RC excavator · stock 2.4 GHz TX' },
     { label: 'Control', value: 'ESP32 wired to the transmitter board' },
     { label: 'Policy', value: 'Physical Intelligence · teleop fine-tune' },
