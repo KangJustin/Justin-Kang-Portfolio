@@ -187,7 +187,6 @@ def build(night):
     # far lane, driving left: student drivers out on a lesson
     for k,(c,c2) in enumerate((('#ffffff','#d5dbe0'),('#3d6fd6','#2a4fa3'))):
         q=[];car(0,90,q,c,c2)
-        if night: R(-7,89,7,1,'#fff3b0',True,q)
         out.append(G('left',q,f'--x:{(560,1010)[k]}px;animation-delay:-{8+15*k}s'))
     # near lane, driving right: the Next Stop bus and the RC excavator
     q=[];R(-30,87,30,12,'#d1493f',True,q);R(-30,86,29,1,'#a93229',True,q);R(-30,97,30,2,'#a93229',True,q)
@@ -197,7 +196,6 @@ def build(night):
     R(-24,92.5,19,4,'#fffbe9',True,q);q.append(text('NEXT STOP',-14.5*U,95.9*U,15,'#a93229'))
     for x in(-26,-8): R(x,98,4,3,'#1c1f24',True,q);R(x+1,99,2,1,'#8b919b',True,q)
     R(-1,96,1,1,'#fff3b0',True,q)
-    if night: R(0,96,8,1,'#fff3b0',True,q)
     out.append(G('right',q,'--x:330px;animation-delay:-8s'))
     q=[];R(-23,97,15,4,'#15191d',True,q);[R(-22+k*4,98,2,2,'#7e8890',True,q) for k in range(3)]
     R(-21,90,10,7,ex,True,q);R(-20,91,4,4,'#bfe6f5',True,q);R(-22,92,1,4,'#d8930b',True,q);R(-20,89,1,1,'#ff5a45',True,q)
