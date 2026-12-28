@@ -2072,39 +2072,51 @@ main.sb-wrap > .places-title {
   --shallow: #b9e6f7;
   --foam: #d9f2fb;
   --land: #8ccb57;
-  --tuft: #6fb23b;
+  --city: #e6dcc3;
+  --block: #cdbf9f;
   --tree: #3f9a3c;
   --trunk: #7a4b2a;
-  --sand: #f3dfa6;
-  --road: #7d858d;
+  --sand: #f7ebc4;
+  --road: #e59a3c;
+  --map-ink: #2a1f1b;
+  --map-halo: #fffbe9;
+  --water-ink: #1f5f86;
   display: grid;
   grid-template-columns: 164fr 110fr;
   gap: var(--gap);
 }
 
 :root[data-time='night'] .places {
-  --water: #1b2757;
-  --shallow: #243367;
-  --foam: #34457c;
-  --land: #2f5546;
-  --tuft: #27483c;
-  --tree: #1f5c3f;
+  --water: #1c2f6b;
+  --shallow: #2a4488;
+  --foam: #36529a;
+  --land: #35694b;
+  --city: #6a6f96;
+  --block: #ffd866;
+  --tree: #24523a;
   --trunk: #3a2c33;
-  --sand: #6d6a6b;
-  --road: #8b93b5;
+  --sand: #a39a8c;
+  --road: #f0a850;
+  --map-ink: #fffbe9;
+  --map-halo: #1a2148;
+  --water-ink: #b8d4ff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-time='day']) .places {
-    --water: #1b2757;
-    --shallow: #243367;
-    --foam: #34457c;
-    --land: #2f5546;
-    --tuft: #27483c;
-    --tree: #1f5c3f;
+    --water: #1c2f6b;
+    --shallow: #2a4488;
+    --foam: #36529a;
+    --land: #35694b;
+    --city: #6a6f96;
+    --block: #ffd866;
+    --tree: #24523a;
     --trunk: #3a2c33;
-    --sand: #6d6a6b;
-    --road: #8b93b5;
+    --sand: #a39a8c;
+    --road: #f0a850;
+    --map-ink: #fffbe9;
+    --map-halo: #1a2148;
+    --water-ink: #b8d4ff;
   }
 }
 
@@ -2138,7 +2150,9 @@ main.sb-wrap > .places-title {
 .m-wave { fill: var(--foam); }
 .m-land { fill: var(--land); }
 .m-sand { fill: var(--sand); }
-.m-tuft { fill: var(--tuft); }
+.m-city { fill: var(--city); }
+.m-block { fill: var(--block); }
+.m-state { fill: var(--land); }
 .m-tree { fill: var(--tree); }
 .m-trunk { fill: var(--trunk); }
 .m-gate { fill: #d1493f; }
@@ -2149,6 +2163,66 @@ main.sb-wrap > .places-title {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Place names, centred on their spot. */
+.map-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--map-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 2px 0 var(--map-halo), -2px 0 var(--map-halo), 0 2px var(--map-halo), 0 -2px var(--map-halo), 1px 1px var(--map-halo), -1px -1px var(--map-halo), 1px -1px var(--map-halo), -1px 1px var(--map-halo);
+}
+
+.map-label--water {
+  width: min-content;
+  color: var(--water-ink);
+  font: 1.5rem/0.95 var(--sign);
+  white-space: normal;
+  text-shadow: none;
+}
+
+.map-label--road {
+  padding: 1px 4px 2px;
+  background: #2b4f9e;
+  color: #fff;
+  font: 1rem/1 var(--sign);
+  text-shadow: none;
+}
+
+.locator {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 8px;
+  border: var(--px) solid var(--wood);
+  background: var(--cream);
+  color: var(--sign-ink);
+  font: 1.125rem/1 var(--sign);
+  text-align: center;
+}
+
+.locator__state {
+  position: relative;
+  width: 90px;
+  margin-bottom: 4px;
+}
+
+.locator svg {
+  display: block;
+  width: 100%;
+}
+
+.locator i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--ribbon);
+  transform: translate(-50%, -50%);
 }
 
 /* The li is a point on the map: a red pin, with the sign to one side. */
@@ -2187,6 +2261,20 @@ main.sb-wrap > .places-title {
 .pin--top .pin__sign { left: 0; bottom: 14px; transform: translateX(-50%); }
 .pin--bottom .pin__sign { left: 0; top: 14px; transform: translateX(-50%); }
 
+.pin--below .pin__sign { left: 14px; top: 8px; transform: translateY(50%); }
+
+/* The line from the pin down to a sign one step lower. */
+.pin--below::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 8px;
+  width: 16px;
+  height: 78px;
+  border: solid var(--wood);
+  border-width: 0 0 4px 4px;
+}
+
 .pin__sign:hover {
   background: var(--sun);
 }
@@ -2224,6 +2312,23 @@ main.sb-wrap > .places-title {
 
   .pin--left .pin__sign { right: 10px; }
   .pin--right .pin__sign { left: 10px; }
+
+  .pin--below::after {
+    height: 32px;
+  }
+
+  .locator,
+  .map-label--road {
+    display: none;
+  }
+
+  .map-label {
+    font-size: 0.75rem;
+  }
+
+  .map-label--water {
+    font-size: 1rem;
+  }
 
   .pin__sign svg,
   .pin__at {
