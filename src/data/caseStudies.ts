@@ -273,11 +273,12 @@ export const excascan = {
   date: 'sep_2026',
   tags: ['Hardware', 'ESP32', 'Imitation learning', 'Physical Intelligence'],
   desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon (Actor Labs × Physical Intelligence). The bucket comes off, a camera goes on, and a fine-tuned policy moves the arm around an object so it can be scanned into a to-scale CAD model.',
+  image: { src: '/projects/excascan/setup.jpg', alt: 'The RC excavator with a camera in place of its bucket, beside its breadboard controller, facing a white hard hat ringed by printed markers' },
   codeUrl: 'https://github.com/KangJustin/rc-excavator-scanner',
   role: 'Owned control and autonomy: driving the excavator from a computer through its own transmitter, collecting teleoperated demonstrations, and fine-tuning the policy. Teammates removed the bucket and mounted the camera, and built the reconstruction tool.',
   specs: [
     { label: 'Platform', value: 'RC excavator · stock 2.4 GHz TX' },
-    { label: 'Control', value: 'ESP32 → digital pots + MOSFETs' },
+    { label: 'Control', value: 'ESP32 wired to the transmitter board' },
     { label: 'Policy', value: 'Physical Intelligence · teleop fine-tune' },
     { label: 'Output', value: 'To-scale CAD via ArUco markers' },
   ] as CsSpec[],
@@ -285,7 +286,7 @@ export const excascan = {
     {
       num: 'B.01',
       title: 'Transmitter Hijack',
-      body: 'The stock transmitter is a bare toy board — joystick potentiometers and pushbuttons into an encoder chip, with no digital or serial interface. Instead of modifying the RF link or receiver, an ESP32 drives digital potentiometers on the joystick lines and MOSFETs on the button contacts, all on a breadboard.',
+      body: 'The stock transmitter is a bare toy board — joystick potentiometers and pushbuttons into an encoder chip, with no digital or serial interface. Instead of modifying the RF link or receiver, an ESP32 is wired directly to the board and switches four controls: drive forward, turn, raise the arm and tilt the camera.',
     },
     {
       num: 'B.02',
