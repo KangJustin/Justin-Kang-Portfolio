@@ -71,6 +71,8 @@ Most portfolio copy lives in `src/data/`, so updates usually do not require comp
 
 ## Adding a project
 
+Every project has a building in the town on the home page. Draw it in `scripts/town/make-town.py`, add its sign, and run the script (needs Python with fonttools). The build fails if the town and `projects.ts` don't match. The `tile` field sets the shopfront's width, ribbon and crop.
+
 Add a new object to `src/data/projects.ts`:
 
 ```ts

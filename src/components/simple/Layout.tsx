@@ -1,6 +1,7 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { navItems } from '../../data/nav'
 import { site } from '../../data/site'
+import { Road, TimeButton } from './Town'
 import { Buttons } from './Wall'
 
 export type Navigate = (to: string) => void
@@ -43,8 +44,8 @@ export function Link({
   )
 }
 
-// Every page except home: the name tile and section links on top, a big
-// title, the page, and the same buttons as the home page at the bottom.
+// Every page except home: signs for the sections over a strip of the town's
+// road, a big title, the page, and the home page's buttons at the bottom.
 export function Layout({
   title,
   current,
@@ -58,8 +59,8 @@ export function Layout({
 }) {
   return (
     <div className="sb-page">
-      <div className="sb-wrap">
-        <header className="sb-top">
+      <header className="sky">
+        <div className="sb-top">
           <Link href="/" navigate={navigate} className="sb-home">
             {site.name}
           </Link>
@@ -74,7 +75,11 @@ export function Layout({
               ))}
             </ul>
           </nav>
-        </header>
+          <TimeButton />
+        </div>
+        <Road />
+      </header>
+      <div className="sb-wrap">
         <main id="main-content">
           <h1 className="sb-title">{title}</h1>
           {children}

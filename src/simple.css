@@ -1,24 +1,90 @@
-/* The tile wall: rounded tiles on a dark page, one yellow. */
+/* Pixel town: day is the default, night overrides it. Wood, cream and ribbon
+   red are the same in both. Pixel fonts are for headings, signs and buttons;
+   everything people read is Atkinson Hyperlegible. */
 
 :root {
-  --bg: #0d1117;
-  --panel: #161b22;
-  --button: #262c36;
-  --ink: #f0f6fc;
-  --muted: #9aa4b2; /* ~7.4:1 on the page */
-  --rule: #2b323c;
-  --yellow: #f7c325;
-  --yellow-ink: #17150c;
-  --signal: var(--yellow);
-  --font: 'Familjen Grotesk', system-ui, sans-serif;
-  --bold: 700;
-  --tight: -0.03em;
-  --radius: 16px;
-  --gap: 10px;
+  color-scheme: light;
+  --bg: #fbf0cf;
+  --ink: #2a1f1b;
+  --muted: #6b574c;
+  --rule: #dccba0;
+  --paper: #fffbe9;
+  --frame: #4b3a35;
+  --sky: #8fd3f4;
+  --sky-low: #b9e6f7;
+  --sky-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='60' shape-rendering='crispEdges'%3E%3Cg transform='translate(200 14)' fill='%23fff'%3E%3Cpath d='M12 8h48v12H12zM0 20h80v16H0zM20 0h24v8H20z'/%3E%3C/g%3E%3Cg transform='translate(440 2)' fill='%23fff'%3E%3Cpath d='M12 8h48v12H12zM0 20h80v16H0zM20 0h24v8H20z'/%3E%3C/g%3E%3C/svg%3E");
+  --grass: #7cc243;
+  --grass-dark: #5fa331;
+  --signal: #c23a30;
+  --link: #c23a30;
+
+  --wood: #4b3a35;
+  --cream: #fffbe9;
+  --sign-ink: #2a1f1b;
+  --ribbon: #c23a30;
+  --sun: #ffd866;
+  --focus: #b5560f;
+
+  --title: 'Pixelify Sans', monospace;
+  --sign: 'Jersey 10', monospace;
+  --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --px: 4px;
+  --gap: 14px;
   --edge: 24px;
-  --wide: min(calc(100vw - 2 * var(--edge)), 1112px);
-  --measure: 44rem;
+  --measure: 42rem;
+  --notch: polygon(
+    var(--px) 0,
+    calc(100% - var(--px)) 0,
+    calc(100% - var(--px)) var(--px),
+    100% var(--px),
+    100% calc(100% - var(--px)),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%,
+    var(--px) 100%,
+    var(--px) calc(100% - var(--px)),
+    0 calc(100% - var(--px)),
+    0 var(--px),
+    var(--px) var(--px)
+  );
+}
+
+:root[data-time='night'] {
   color-scheme: dark;
+  --bg: #141a3c;
+  --ink: #fff6d6;
+  --muted: #b9c0e0;
+  --rule: #353e72;
+  --paper: #1f2752;
+  --frame: #7a6152;
+  --sky: #0f1638;
+  --sky-low: #1b2757;
+  --sky-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='60' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M72 40h4v4h-4zM116 8h4v4h-4zM212 48h4v4h-4zM260 16h4v4h-4zM300 40h4v4h-4zM396 32h4v4h-4zM444 52h4v4h-4zM488 20h4v4h-4z'/%3E%3Cpath fill='%23ffd866' d='M20 12h4v4h-4zM160 28h4v4h-4zM352 8h4v4h-4z'/%3E%3C/svg%3E");
+  --grass: #3b6047;
+  --grass-dark: #2f4e3a;
+  --signal: #ffd866;
+  --link: #ffd866;
+  --focus: #d9822b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-time='day']) {
+    color-scheme: dark;
+    --bg: #141a3c;
+    --ink: #fff6d6;
+    --muted: #b9c0e0;
+    --rule: #353e72;
+    --paper: #1f2752;
+    --frame: #7a6152;
+    --sky: #0f1638;
+    --sky-low: #1b2757;
+    --sky-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='60' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M72 40h4v4h-4zM116 8h4v4h-4zM212 48h4v4h-4zM260 16h4v4h-4zM300 40h4v4h-4zM396 32h4v4h-4zM444 52h4v4h-4zM488 20h4v4h-4z'/%3E%3Cpath fill='%23ffd866' d='M20 12h4v4h-4zM160 28h4v4h-4zM352 8h4v4h-4z'/%3E%3C/svg%3E");
+    --grass: #3b6047;
+    --grass-dark: #2f4e3a;
+    --signal: #ffd866;
+    --link: #ffd866;
+    --focus: #d9822b;
+  }
 }
 
 *,
@@ -35,11 +101,7 @@ body {
 
 body {
   color: var(--ink);
-  font-family: var(--font);
-  font-size: 1.125rem;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  font: 1.125rem/1.55 var(--body);
 }
 
 p {
@@ -53,8 +115,8 @@ a {
 a:focus-visible,
 button:focus-visible,
 [tabindex='0']:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
 }
 
 img {
@@ -62,82 +124,264 @@ img {
   height: auto;
 }
 
+/* ---------- day and night ---------- */
+
+.night {
+  display: none;
+}
+
+:root[data-time='night'] .night {
+  display: block;
+}
+
+:root[data-time='night'] .day {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-time='day']) .night {
+    display: block;
+  }
+
+  :root:not([data-time='day']) .day {
+    display: none;
+  }
+}
+
 /* ---------- page frame ---------- */
 
+/* Every page ends on a strip of grass. */
 .sb-page {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
 }
 
+.sb-page::after {
+  content: '';
+  height: 24px;
+  margin-top: auto;
+  background:
+    repeating-linear-gradient(90deg, var(--grass-dark) 0 8px, transparent 8px 44px) 12px 8px / 100% 4px no-repeat,
+    var(--grass);
+}
+
 .sb-wrap {
+  width: 100%;
   max-width: calc(1112px + 2 * var(--edge));
   margin: 0 auto;
-  padding: var(--edge);
+  padding: 32px var(--edge) 64px;
+}
+
+.stage {
+  position: relative;
+  background: var(--grass);
+}
+
+.stage .time {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* On small screens the town scrolls sideways in here; the page never does. */
+.town-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.town-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.town-scroll .town {
+  display: block;
+  width: 100%;
+  min-width: 1000px;
+  height: auto;
+}
+
+.sky {
+  background: linear-gradient(var(--sky) 56px, var(--sky-low) 56px);
 }
 
 .sb-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
+  gap: 8px 12px;
+  max-width: calc(1112px + 2 * var(--edge));
+  margin: 0 auto;
+  padding: 16px var(--edge);
 }
 
-.sb-home {
-  padding: 0.55em 0.9em;
-  border-radius: 12px;
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  font-size: 1.25rem;
-  font-weight: var(--bold);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+/* A bit of sky in the gap between your name and the menu, never behind text. */
+.sb-top::before {
+  content: '';
+  flex: 1;
+  order: 1;
+  height: 56px;
+  background: var(--sky-art) 50% 0 repeat-x;
+}
+
+.sb-top nav,
+.sb-top .time {
+  order: 2;
 }
 
 .sb-top ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 4px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.road-strip {
+  height: 88px;
+  overflow: hidden;
+}
+
+.road-strip > div,
+.road-strip svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- signs: buttons, menu, your name ---------- */
+
+.button,
+.sb-home,
+.sm-btn,
+.sm-seg button {
+  clip-path: var(--notch);
+  min-height: 48px;
+  padding: 9px 18px 11px;
+  border: var(--px) solid var(--wood);
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--sign-ink);
+  font: 1.75rem/1 var(--sign);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sb-home,
+.button--primary {
+  background: var(--sun);
+}
+
 .sb-top li a {
   display: block;
-  padding: 0.5em 0.75em;
-  border-radius: 12px;
-  color: var(--muted);
+  padding: 10px 12px 12px;
+  color: var(--ink);
+  font: 1.625rem/1 var(--sign);
   text-decoration: none;
 }
 
-.sb-top li a:hover,
 .sb-top li a[aria-current] {
-  color: var(--ink);
+  clip-path: var(--notch);
+  background: var(--cream);
+  color: var(--sign-ink);
 }
 
-.sb-top li a[aria-current] {
-  background: var(--button);
+@media (hover: hover) {
+  .shop:hover .shop__sign,
+  .shop:hover .shop__line,
+  .button:hover,
+  .sm-btn:hover,
+  .sm-seg button:hover {
+    background: var(--sun);
+  }
+
+  .sb-home:hover {
+    background: var(--cream);
+  }
+
+  .sb-top li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+}
+
+/* The cut corners would clip an outline, so these change color instead. */
+.button:focus-visible,
+.sb-home:focus-visible,
+.sm-btn:focus-visible,
+.sm-seg button:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  background: var(--sun);
+}
+
+.sb-home:focus-visible {
+  background: var(--cream);
+}
+
+/* ---------- home ---------- */
+
+.home-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hello {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: 40px;
+}
+
+.hello p {
+  flex: 1 1 420px;
+  max-width: 36em;
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.45;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sb-title,
+.sb-h2,
+.home-name {
+  font-family: var(--title);
+  font-weight: 500;
+  line-height: 1.05;
 }
 
 .sb-title {
-  margin: clamp(48px, 7vw, 88px) 0 0.4em;
-  font-size: clamp(3rem, 7.2vw, 5.375rem);
-  font-weight: var(--bold);
-  line-height: 0.95;
-  letter-spacing: var(--tight);
+  margin: 8px 0 0.35em;
+  font-size: clamp(2.75rem, 6.4vw, 4.5rem);
+}
+
+.sb-wrap > main > .sb-h2,
+main.sb-wrap > .sb-h2,
+.sb-more .sb-h2 {
+  margin: 0 0 18px;
+  font-size: 2.75rem;
 }
 
 .sb-foot {
-  margin-top: var(--gap);
-}
-
-main:not(:has(.sb-more)) + .sb-foot {
   margin-top: 72px;
 }
 
-/* ---------- tile wall ---------- */
+/* ---------- shopfronts ---------- */
 
 .wall {
   display: flex;
@@ -145,174 +389,79 @@ main:not(:has(.sb-more)) + .sb-foot {
   gap: var(--gap);
 }
 
-/* --w is out of 24. Tiles grow, so a short row still fills the wall. */
-.tile,
-.name-tile {
-  flex: var(--w) 1 calc((100% + var(--gap)) * var(--w) / 24 - var(--gap) - 0.5px);
-  min-width: 0;
-  border-radius: var(--radius);
-}
-
-.name-tile {
-  --w: 9;
+/* --w is out of 24. Shops grow, so a short row still fills the wall. */
+.shop {
   display: flex;
+  flex: var(--w) 1 calc((100% + var(--gap)) * var(--w) / 24 - var(--gap) - 0.5px);
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  padding: clamp(20px, 2.4vw, 30px);
-  background: var(--yellow);
-  color: var(--yellow-ink);
-}
-
-.name-tile h1 {
-  margin: 0;
-  font-size: clamp(52px, 7.2vw, 86px);
-  font-weight: var(--bold);
-  line-height: 0.92;
-  letter-spacing: var(--tight);
-}
-
-.name-tile h1 span {
-  display: block;
-}
-
-.name-tile p {
-  margin: 0;
-  font-size: clamp(17px, 1.8vw, 22px);
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.tile {
-  position: relative;
-  height: clamp(230px, 27vw, 310px);
-  overflow: hidden;
-  background: var(--panel);
-  color: #fff;
+  gap: var(--px);
+  min-width: 0;
+  height: 330px;
+  padding: var(--px);
+  clip-path: var(--notch);
+  background: var(--wood);
+  color: var(--sign-ink);
   text-decoration: none;
 }
 
-.tile--tall {
-  height: clamp(300px, 37vw, 430px);
+.shop--tall {
+  height: 450px;
 }
 
-.tile img,
-.tile video {
+.shop__sign {
+  display: flex;
+  justify-content: space-between;
+  background: var(--cream);
+  font: 1.875rem/1 var(--sign);
+  white-space: nowrap;
+}
+
+.shop__sign b {
+  min-width: 0;
+  padding: 7px 12px 9px;
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.shop__sign i {
+  flex: none;
+  padding: 7px 12px 9px;
+  background: var(--ribbon);
+  color: #fff;
+  font-style: normal;
+}
+
+.shop__window {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #20262b;
+}
+
+.shop__window img,
+.shop__window video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.tile__label {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 64px 18px 16px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.62) 45%, rgba(0, 0, 0, 0.88));
-  font-size: 0.9375rem;
-  font-weight: 500;
+.shop__line {
+  padding: 7px 12px 9px;
+  background: var(--cream);
+  font-size: 1rem;
   line-height: 1.3;
 }
 
-.tile__label b {
-  display: block;
-  font-size: 1.375rem;
-  font-weight: var(--bold);
-  line-height: 1.15;
+.shop:focus-visible {
+  outline: none;
+  background: var(--focus);
 }
 
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--gap);
-  width: 100%;
-}
-
-.button {
-  display: grid;
-  place-items: center;
-  height: 80px;
-  border-radius: var(--radius);
-  background: var(--button);
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: var(--bold);
-  text-decoration: none;
-  transition: filter 0.2s ease;
-}
-
-.button--primary {
-  background: var(--yellow);
-  color: var(--yellow-ink);
-}
-
-@media (hover: hover) {
-  .tile:hover img,
-  .tile:hover video {
-    transform: scale(1.03);
-  }
-
-  .button:hover {
-    filter: brightness(1.12);
-  }
-}
-
-@media (max-width: 760px) {
-  :root {
-    --edge: 12px;
-    --gap: 8px;
-  }
-
-  .name-tile,
-  .tile--wide {
-    --basis: 100%;
-  }
-
-  .name-tile,
-  .tile {
-    flex-basis: var(--basis, calc(50% - var(--gap) / 2 - 0.5px));
-  }
-
-  .name-tile {
-    min-height: 260px;
-  }
-
-  .tile {
-    height: 210px;
-  }
-
-  .tile--wide {
-    height: 250px;
-  }
-
-  .tile__label {
-    padding: 56px 14px 12px;
-    font-size: 0.875rem;
-  }
-
-  .tile__label b {
-    font-size: 1.1875rem;
-  }
-
-  .buttons {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .button {
-    height: 60px;
-    font-size: 1.0625rem;
-  }
-
-  .sb-top li a {
-    padding: 0.5em 0.36em;
-    font-size: 0.9375rem;
-  }
-
-  .sb-top ul {
-    gap: 0;
-    margin-left: -0.36em;
-  }
+.shop:focus-visible .shop__sign,
+.shop:focus-visible .shop__line {
+  background: var(--sun);
 }
 
 /* ---------- text blocks ---------- */
@@ -400,7 +549,7 @@ main:not(:has(.sb-more)) + .sb-foot {
 }
 
 .sb-strip:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 4px solid var(--focus);
   outline-offset: 4px;
 }
 
@@ -451,79 +600,7 @@ main:not(:has(.sb-more)) + .sb-foot {
 }
 
 .sb-strip-nav button:focus-visible {
-  outline: 3px solid var(--yellow);
-}
-
-/* Projects gallery: picture cards, two across (one on phones). */
-.sb-gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sb-card {
-  display: block;
-  text-decoration: none;
-}
-
-.sb-card__img {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--panel);
-  transition: background 200ms ease;
-}
-
-.sb-card__img img,
-.sb-card__img video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 200ms ease;
-}
-
-.sb-card__ph {
-  padding: 1rem;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--muted);
-}
-
-a.sb-card:hover .sb-card__img img,
-a.sb-card:hover .sb-card__img video {
-  opacity: 0.85;
-}
-
-a.sb-card:hover .sb-card__img {
-  background: var(--button);
-}
-
-.sb-card__title {
-  margin: 0.6em 0 0;
-  font-size: 1.25rem;
-  font-weight: var(--bold);
-  line-height: 1.3;
-}
-
-a.sb-card:hover .sb-card__title {
-  text-decoration: underline;
-  text-decoration-color: var(--muted);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-}
-
-.sb-card__meta {
-  margin: 0.15em 0 0;
-  font-size: 1rem;
-  line-height: 1.4;
-  color: var(--muted);
+  outline: 4px solid var(--focus);
 }
 
 /* ---------- sections ---------- */
@@ -535,7 +612,7 @@ a.sb-card:hover .sb-card__title {
 .sb-h2 {
   margin: 0 0 1em;
   font-size: 1.125rem;
-  font-weight: var(--bold);
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -553,7 +630,7 @@ a.sb-card:hover .sb-card__title {
 .sb-entry__head {
   margin: 0 0 0.2em;
   font-size: 1.5rem;
-  font-weight: var(--bold);
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -673,18 +750,8 @@ a.sb-card:hover .sb-card__title {
     grid-template-columns: 1fr;
   }
 
-  .sb-gallery {
-    grid-template-columns: 1fr;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tile img,
-  .tile video,
-  .button {
-    transition: none;
-  }
-}
 
 /* ---------- Stair Master case study ---------- */
 
@@ -722,7 +789,7 @@ a.sb-card:hover .sb-card__title {
 .sm-hero__stage {
   position: relative;
   aspect-ratio: 3 / 2;
-  background: var(--panel);
+  background: var(--paper);
   border: 1px solid var(--rule);
 }
 
@@ -746,45 +813,9 @@ a.sb-card:hover .sb-card__title {
   margin-top: 0.9rem;
 }
 
-.sm-btn,
-.sm-seg button {
-  padding: 0.3em 0.9em;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: none;
-  color: var(--ink);
-  font: 500 1rem var(--font);
-  cursor: pointer;
-}
-
-.sm-btn {
-  min-width: 5.5em;
-}
-
-.sm-btn:hover,
-.sm-seg button:hover {
-  border-color: var(--muted);
-}
-
-.sm-btn:focus-visible,
-.sm-seg button:focus-visible,
-.sm-range:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
-}
-
 .sm-seg {
   display: flex;
-  gap: 0.35rem;
-}
-
-.sm-seg button {
-  color: var(--muted);
-}
-
-.sm-seg button.is-on {
-  border-color: var(--ink);
-  color: var(--ink);
+  gap: 8px;
 }
 
 .sm-range {
@@ -965,7 +996,7 @@ a.sb-card:hover .sb-card__title {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--rule);
-  background: var(--panel);
+  background: var(--paper);
 }
 
 .sm-strip__img img {
@@ -1285,7 +1316,7 @@ a.sb-card:hover .sb-card__title {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--panel);
+  background: var(--paper);
 }
 
 .ex-row {
@@ -1340,29 +1371,48 @@ a.sb-card:hover .sb-card__title {
   }
 }
 
-/* ---------- revamp: how the inner pages use the wall's grid ----------
+/* ---------- inner pages ----------
    Section headings sit in the left third and the text beside them, so
-   everything lines up with the tiles. Wide figures take the full row. */
+   everything lines up with the shopfronts. Wide figures take the full row. */
+
+:root {
+  --wide: 100%;
+}
 
 .sb-lede {
   max-width: var(--measure);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 1.4;
+  font-size: clamp(1.1875rem, 1.9vw, 1.375rem);
+  line-height: 1.45;
 }
 
-.sb-h2,
-.sb-entry__head {
+.sb-meta {
+  margin-bottom: 0.5em;
+}
+
+.sb-h2 {
   margin: 0;
   color: var(--ink);
-  font-size: 1.625rem;
-  font-weight: var(--bold);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 2rem;
 }
 
-.sb-steps__title,
-.sb-card__title {
-  font-weight: var(--bold);
+.sb-entry__head {
+  font-family: var(--sign);
+  font-weight: 400;
+}
+
+.sb-entry__head {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.sb-steps__title {
+  font-weight: 700;
+}
+
+.sb-link-u {
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
 }
 
 .sb-section {
@@ -1397,9 +1447,22 @@ a.sb-card:hover .sb-card__title {
   margin-top: 1.25rem;
 }
 
+.sb-section > .sb-entry__head {
+  margin-bottom: 0.4em;
+}
+
+/* Paper in a wooden frame. */
+.sb-dl--specs,
+.sb-entry {
+  clip-path: var(--notch);
+  border: var(--px) solid var(--frame);
+  background: var(--paper);
+}
+
 .sb-dl > div {
   grid-template-columns: minmax(0, 8fr) minmax(0, 16fr);
   gap: 0 24px;
+  border-top-width: 2px;
 }
 
 .sb-section .sb-dl > div {
@@ -1414,19 +1477,19 @@ a.sb-card:hover .sb-card__title {
   border-bottom: 0;
 }
 
+.sb-section > .sb-dl > div:first-child {
+  padding-top: 0.1em;
+}
+
 .sb-dl--specs {
-  padding: 10px 24px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  padding: 8px 20px;
 }
 
 .sb-entry {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 16fr);
   gap: 16px 24px;
-  padding: 28px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  padding: 24px;
 }
 
 .sb-entries:not(.sb-entries--split) .sb-entry {
@@ -1434,7 +1497,7 @@ a.sb-card:hover .sb-card__title {
 }
 
 .sb-entries:not(.sb-entries--split) .sb-entry__head {
-  margin: 0.15em 0 0.4em;
+  margin: 0.15em 0 0.35em;
 }
 
 .sb-entries:not(.sb-entries--split) .sb-entry > p:last-child {
@@ -1447,7 +1510,8 @@ a.sb-card:hover .sb-card__title {
 }
 
 .sb-entry__role {
-  margin: 0.3em 0 0.2em;
+  margin: 0.4em 0 0.2em;
+  font-weight: 700;
 }
 
 .sb-entry .sb-meta {
@@ -1458,9 +1522,9 @@ a.sb-card:hover .sb-card__title {
   margin: 1.25em 0 0;
 }
 
+/* Photos, videos and drawings: framed, never pixelated. */
 .sb-figure,
 .sb-strip img,
-.sb-card__img,
 .ex-media,
 .sm-lead img,
 .sm-pipe__img,
@@ -1468,51 +1532,314 @@ a.sb-card:hover .sb-card__title {
 .sm-strip__img,
 .sm-crowd__img,
 .sm-hero__stage {
-  border: 0;
-  border-radius: var(--radius);
+  clip-path: var(--notch);
+  border: var(--px) solid var(--frame);
+  border-radius: 0;
   overflow: hidden;
 }
 
-.sb-gallery {
-  gap: 28px var(--gap);
+.sm-pipe li {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* These sit on renders, so they stay light on dark in both day and night. */
+.sm-compare__tag,
+.sm-crowd__label {
+  color: #fff6d6;
+}
+
+.sm-compare__tag {
+  border-radius: 0;
+  background: rgba(20, 26, 60, 0.8);
+}
+
+.sm-hero__stage {
+  --ink: #fff6d6;
+  --muted: #b9c0e0;
+  --signal: #ffd866;
+  background: #10152f;
+}
+
+.sm-award__mark {
+  border-radius: 0;
+  clip-path: var(--notch);
+  width: 2rem;
+  height: 2rem;
+  background: var(--ribbon);
+  color: #fff;
+  font: 1.375rem/1 var(--sign);
+}
+
+.sm-btn {
+  min-width: 6em;
+}
+
+.sm-btn,
+.sm-seg button {
+  min-height: 40px;
+  padding: 5px 14px 7px;
+  font-size: 1.5rem;
+}
+
+.sm-seg button.is-on {
+  border-color: var(--wood);
+  background: var(--sun);
+  color: var(--sign-ink);
+}
+
+.sm-range::-webkit-slider-runnable-track {
+  height: 8px;
+}
+
+.sm-range::-moz-range-track {
+  height: 8px;
+}
+
+.sm-range::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
+.sm-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
+.sm-compare__handle::after {
+  border-width: 4px;
+  border-radius: 0;
+}
+
+.sm-num,
+.sm-score,
+.sm-readout dd {
+  font-weight: 700;
+}
+
+.sm-na {
+  font-weight: 400;
+}
+
+.sm-bars em {
+  font-style: normal;
+}
+
+.sb-strip-nav {
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.sb-strip-nav button {
+  clip-path: var(--notch);
+  padding: 2px 14px 6px;
+  border: var(--px) solid var(--wood);
+  background: var(--cream);
+  color: var(--sign-ink);
+}
+
+.sb-strip-nav button:hover,
+.sb-strip-nav button:focus-visible {
+  outline: none;
+  background: var(--sun);
+  color: var(--sign-ink);
+}
+
+.sb-strip-nav button:focus-visible {
+  border-color: var(--focus);
+}
+
+/* Projects page: two across, whole pictures. */
+.wall--even .shop {
+  --w: 12 !important;
+  height: auto;
+}
+
+.wall--even .shop__window {
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+
+.wall--even .shop__window > * {
+  object-position: 50% 50% !important;
 }
 
 .sb-more {
   margin-top: 88px;
 }
 
-.sb-more .sb-h2 {
-  margin-bottom: 20px;
-}
-
 /* Three across whatever size they are on the home page. */
-.sb-more .tile {
+.sb-more .shop {
   --w: 8 !important;
-  height: clamp(200px, 23vw, 270px);
+  height: 300px;
 }
 
 .contact {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--gap);
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .contact__email {
-  grid-column: 1 / -1;
-  padding: clamp(28px, 6vw, 72px) clamp(20px, 2.4vw, 30px);
-  border-radius: var(--radius);
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  font-size: clamp(1.5rem, 5.4vw, 4rem);
-  font-weight: var(--bold);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  flex: 1 0 100%;
+  padding: clamp(24px, 5vw, 56px) clamp(16px, 2.4vw, 28px);
+  clip-path: var(--notch);
+  border: var(--px) solid var(--wood);
+  background: var(--sun);
+  color: var(--sign-ink);
+  font: clamp(1.875rem, 8vw, 5.5rem) / 1 var(--sign);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
+.contact__email:hover,
+.contact__email:focus-visible {
+  outline: none;
+  background: var(--cream);
+}
+
+.contact__email:focus-visible {
+  border-color: var(--focus);
+}
+
+@media (max-width: 1020px) {
+  .sb-top nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .town-scroll .town {
+    min-width: 0;
+  }
+
+  .sb-top .button,
+  .sb-home,
+  .stage .button {
+    min-height: 44px;
+    padding: 6px 12px 8px;
+    font-size: 1.5rem;
+  }
+
+  .shop__sign {
+    font-size: 1.5rem;
+  }
+
+  .sb-top ul {
+    margin-left: -12px;
+  }
+}
+
 @media (max-width: 760px) {
+  :root {
+    --edge: 14px;
+    --gap: 10px;
+  }
+
+  .sb-wrap {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .town-scroll .town {
+    min-width: 880px;
+  }
+
+  /* The heading below says it instead. */
+  .town-scroll .name {
+    display: none;
+  }
+
+  .stage .time {
+    top: 10px;
+    right: 10px;
+  }
+
+  .home-name {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 12px;
+    clip-path: none;
+    font-size: 2.875rem;
+  }
+
+  .hello p {
+    flex-basis: 100%;
+    font-size: 1.1875rem;
+  }
+
+  .road-strip {
+    height: 64px;
+  }
+
+  .sb-top {
+    padding-block: 12px 8px;
+  }
+
+  .sb-top ul {
+    gap: 0;
+    margin-left: -6px;
+  }
+
+  .sb-top li a {
+    padding: 9px 6px 11px;
+    font-size: clamp(1.125rem, 5vw, 1.3125rem);
+  }
+
+  .sb-wrap > main > .sb-h2,
+  main.sb-wrap > .sb-h2,
+  .sb-more .sb-h2 {
+    font-size: 2.25rem;
+  }
+
+  .shop,
+  .shop--tall {
+    flex: 1 1 calc(50% - var(--gap) / 2 - 0.5px);
+    height: 250px;
+  }
+
+  .shop--wide,
+  .sb-more .shop:first-child {
+    flex-basis: 100%;
+    height: 300px;
+  }
+
+  .sb-more .shop:not(:first-child) {
+    flex-basis: calc(50% - var(--gap) / 2 - 0.5px);
+    height: 250px;
+  }
+
+  .wall--even .shop {
+    flex-basis: 100%;
+    height: auto;
+  }
+
+  .shop__sign {
+    font-size: clamp(1rem, 4.6vw, 1.25rem);
+  }
+
+  .wall--even .shop__sign,
+  .sb-more .shop:first-child .shop__sign {
+    font-size: 1.625rem;
+  }
+
+  .shop--wide .shop__sign {
+    font-size: 1.625rem;
+  }
+
+  .shop__sign b,
+  .shop__sign i {
+    padding: 7px 6px 8px;
+  }
+
+  .shop__line {
+    padding: 6px 8px 8px;
+    font-size: 0.875rem;
+  }
+
   .sb-section,
   .sb-entry,
   .sb-dl > div,
@@ -1529,49 +1856,14 @@ a.sb-card:hover .sb-card__title {
   }
 
   .sb-h2 {
-    margin-bottom: 0.6em;
+    margin-bottom: 0.5em;
   }
 
   .sb-entry {
-    padding: 20px;
+    padding: 16px;
   }
 
   .sb-dl--specs {
-    padding: 8px 16px;
+    padding: 6px 14px;
   }
-
-  .sb-more .tile {
-    height: 210px;
-  }
-
-  .sb-more .tile:first-child {
-    --basis: 100%;
-    height: 250px;
-  }
-
-  .sb-more .tile:not(:first-child) {
-    --basis: initial;
-  }
-}
-
-.sb-section > .sb-entry__head {
-  margin-bottom: 0.5em;
-}
-
-.sb-section > .sb-dl > div:first-child {
-  padding-top: 0.1em;
-}
-
-.sm-num,
-.sm-score,
-.sm-readout dd {
-  font-weight: var(--bold);
-}
-
-.sm-na {
-  font-weight: 400;
-}
-
-.sm-bars em {
-  font-style: normal;
 }

@@ -39,22 +39,29 @@ export function Cover({ project: p, focus }: { project: Project; focus?: string 
 
 const DEFAULT_WIDTH = 8
 
-// One project as a full-bleed picture with its name over a dark fade.
-// The row it sits in stretches to fill the wall, so a new project never
-// leaves a hole.
-export function Tile({ project: p, navigate }: { project: Project; navigate: Navigate }) {
+// One project as a shopfront: its name on the sign, a ribbon if it won a
+// place, the picture in the window, and one line under it. The row it sits
+// in stretches to fill the wall, so a new project never leaves a hole.
+// `date` goes in front of that line on the Projects page.
+export function Tile({ project: p, navigate, date }: { project: Project; navigate: Navigate; date?: string }) {
   const w = p.tile?.width ?? DEFAULT_WIDTH
   return (
     <Link
       href={p.caseStudy ?? '/projects'}
       navigate={navigate}
-      className={`tile${p.tile?.wide ? ' tile--wide' : ''}${p.tile?.tall ? ' tile--tall' : ''}`}
+      className={`shop${p.tile?.wide ? ' shop--wide' : ''}${p.tile?.tall ? ' shop--tall' : ''}`}
       style={{ '--w': w } as CSSProperties}
     >
-      <Cover project={p} focus={p.tile?.focus} />
-      <span className="tile__label">
+      <span className="shop__sign">
         <b>{p.title}</b>
-        <span>{p.tile?.line ?? p.tags[0]}</span>
+        {p.tile?.place && <i>{p.tile.place}</i>}
+      </span>
+      <span className="shop__window">
+        <Cover project={p} focus={p.tile?.focus} />
+      </span>
+      <span className="shop__line">
+        {date && `${date} · `}
+        {p.tile?.line ?? p.tags[0]}
       </span>
     </Link>
   )

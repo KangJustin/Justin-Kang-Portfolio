@@ -7,7 +7,15 @@
       name="description"
       content="Justin Kang — UC Berkeley Data Science student testing and building real robots: robotics QA at Ambi Robotics, robot learning research at Berkeley AI Research, and an RC excavator under learned control."
     />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#8fd3f4" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1638" />
+    <script>
+      // A saved day/night choice, applied before anything is drawn.
+      try {
+        const time = localStorage.getItem('time')
+        if (time === 'day' || time === 'night') document.documentElement.dataset.time = time
+      } catch {}
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Justin Kang" />
@@ -32,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+10&family=Pixelify+Sans:wght@500&display=swap"
       rel="stylesheet"
     />
     <link rel="canonical" href="https://justin-kang.vercel.app/" />

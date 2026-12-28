@@ -1,26 +1,31 @@
 import { site } from '../../data/site'
 import { projects } from '../../data/projects'
 import { Buttons, Tile } from './Wall'
+import { TimeButton, Town } from './Town'
 import type { Navigate } from './Layout'
 
-// '/' — the tile wall: a yellow name tile, then every project as a
-// picture, then the buttons. Sizes and crops live in data/projects.ts.
+// '/' — the pixel town, my intro and the buttons, then every project as a
+// shopfront. Tile sizes, ribbons and crops live in data/projects.ts.
 export function Home({ navigate }: { navigate: Navigate }) {
   return (
     <div className="sb-page">
-      <main id="main-content" className="sb-wrap wall">
-        <header className="name-tile">
-          <h1>
-            {site.name.split(' ').map((n) => (
-              <span key={n}>{n} </span>
-            ))}
-          </h1>
+      <header className="stage">
+        <Town navigate={navigate} />
+        <TimeButton />
+      </header>
+      <main id="main-content" className="sb-wrap">
+        {/* The town already shows the name; this is for screen readers, and for phones. */}
+        <h1 className="home-name">{site.name}</h1>
+        <div className="hello">
           <p>{site.intro}</p>
-        </header>
-        {projects.map((p) => (
-          <Tile key={p.title} project={p} navigate={navigate} />
-        ))}
-        <Buttons navigate={navigate} />
+          <Buttons navigate={navigate} />
+        </div>
+        <h2 className="sb-h2">Around town</h2>
+        <div className="wall">
+          {projects.map((p) => (
+            <Tile key={p.title} project={p} navigate={navigate} />
+          ))}
+        </div>
       </main>
     </div>
   )

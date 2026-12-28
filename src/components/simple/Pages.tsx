@@ -7,7 +7,7 @@ import { education, photos } from '../../data/about'
 import { PhotoStrip } from './PhotoStrip'
 import { writingItems, writingPage } from '../../data/writing'
 import { fmtDate } from '../../data/nav'
-import { Cover } from './Wall'
+import { Tile } from './Wall'
 import { Layout, Link, Section } from './Layout'
 import type { Navigate } from './Layout'
 
@@ -86,38 +86,11 @@ export function ExperiencePage({ navigate }: { navigate: Navigate }) {
 export function ProjectsPage({ navigate }: { navigate: Navigate }) {
   return (
     <Layout title="Projects" current="/projects" navigate={navigate}>
-      <ul className="sb-gallery">
-        {projects.map((p) => {
-          const card = (
-            <>
-              <div className="sb-card__img">
-                {p.cover ? (
-                  <Cover project={p} />
-                ) : (
-                  <span className="sb-card__ph" aria-hidden="true">
-                    {p.title}
-                  </span>
-                )}
-              </div>
-              <h2 className="sb-card__title">{p.title}</h2>
-              <p className="sb-card__meta">
-                {projectDate(p.index)} · {p.tile?.line ?? p.tags.slice(0, 2).join(', ')}
-              </p>
-            </>
-          )
-          return (
-            <li key={p.title}>
-              {p.caseStudy ? (
-                <Link href={p.caseStudy} navigate={navigate} className="sb-card">
-                  {card}
-                </Link>
-              ) : (
-                <div className="sb-card">{card}</div>
-              )}
-            </li>
-          )
-        })}
-      </ul>
+      <div className="wall wall--even">
+        {projects.map((p) => (
+          <Tile key={p.title} project={p} navigate={navigate} date={projectDate(p.index)} />
+        ))}
+      </div>
     </Layout>
   )
 }
