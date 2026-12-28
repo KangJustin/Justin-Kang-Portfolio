@@ -336,18 +336,67 @@ img {
 }
 
 .hello {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 40px;
+  gap: 40px;
   margin-bottom: 40px;
 }
 
+/* 6px per pixel, so the edges stay sharp. */
+.wave {
+  --shirt: #2b3138;
+  --shirt-dark: #1c2127;
+  flex: none;
+  width: 234px;
+}
+
+.wave__out {
+  opacity: 0;
+}
+
+/* Three waves, then a rest. */
+.wave__in {
+  animation: wave-in 4s steps(1, end) infinite;
+}
+
+.wave__out {
+  animation: wave-out 4s steps(1, end) infinite;
+}
+
+@keyframes wave-in {
+  0%, 20%, 40%, 60%, to { opacity: 1; }
+  10%, 30%, 50% { opacity: 0; }
+}
+
+@keyframes wave-out {
+  0%, 20%, 40%, 60%, to { opacity: 0; }
+  10%, 30%, 50% { opacity: 1; }
+}
+
+:root[data-time='night'] .wave {
+  --shirt: #5b6a86;
+  --shirt-dark: #47546d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-time='day']) .wave {
+    --shirt: #5b6a86;
+    --shirt-dark: #47546d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave__in,
+  .wave__out {
+    animation: none;
+  }
+}
+
 .hello p {
-  flex: 1 1 420px;
   max-width: 36em;
-  margin: 0;
+  margin: 0 0 20px;
   font-size: 1.375rem;
   line-height: 1.45;
 }
@@ -1881,8 +1930,18 @@ main.sb-wrap > .sb-h2,
     font-size: 2.875rem;
   }
 
+  /* On phones it stands under the buttons, a little smaller. */
+  .hello {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .wave {
+    width: 195px;
+  }
+
   .hello p {
-    flex-basis: 100%;
     font-size: 1.1875rem;
   }
 
@@ -1994,5 +2053,211 @@ main.sb-wrap > .sb-h2,
 
   .sb-dl--specs {
     padding: 6px 14px;
+  }
+}
+
+/* ---------- where I built them ---------- */
+
+main.sb-wrap > .places-title {
+  margin-top: 72px;
+}
+
+.place-map__list {
+  display: none;
+}
+
+/* The two drawings are 164 and 110 pixels wide and equally tall. */
+.places {
+  --water: #8fd3f4;
+  --shallow: #b9e6f7;
+  --foam: #d9f2fb;
+  --land: #8ccb57;
+  --tuft: #6fb23b;
+  --tree: #3f9a3c;
+  --trunk: #7a4b2a;
+  --sand: #f3dfa6;
+  --road: #7d858d;
+  display: grid;
+  grid-template-columns: 164fr 110fr;
+  gap: var(--gap);
+}
+
+:root[data-time='night'] .places {
+  --water: #1b2757;
+  --shallow: #243367;
+  --foam: #34457c;
+  --land: #2f5546;
+  --tuft: #27483c;
+  --tree: #1f5c3f;
+  --trunk: #3a2c33;
+  --sand: #6d6a6b;
+  --road: #8b93b5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-time='day']) .places {
+    --water: #1b2757;
+    --shallow: #243367;
+    --foam: #34457c;
+    --land: #2f5546;
+    --tuft: #27483c;
+    --tree: #1f5c3f;
+    --trunk: #3a2c33;
+    --sand: #6d6a6b;
+    --road: #8b93b5;
+  }
+}
+
+.place-map {
+  min-width: 0;
+  border: var(--px) solid var(--wood);
+  clip-path: var(--notch);
+  background: var(--water);
+}
+
+.place-map__title {
+  margin: 0;
+  padding: 6px 12px 8px;
+  border-bottom: var(--px) solid var(--wood);
+  background: var(--cream);
+  color: var(--sign-ink);
+  font: 1.75rem/1.1 var(--sign);
+}
+
+.place-map__view {
+  position: relative;
+}
+
+.place-map__view > div > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.m-shallow { fill: var(--shallow); }
+.m-wave { fill: var(--foam); }
+.m-land { fill: var(--land); }
+.m-sand { fill: var(--sand); }
+.m-tuft { fill: var(--tuft); }
+.m-tree { fill: var(--tree); }
+.m-trunk { fill: var(--trunk); }
+.m-gate { fill: #d1493f; }
+.m-road { fill: var(--road); }
+
+.place-map > ul,
+.place-map__view > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The li is a point on the map: a red pin, with the sign to one side. */
+.pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.pin::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border: 4px solid var(--wood);
+  background: var(--ribbon);
+}
+
+.pin__sign {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  padding: 6px 10px;
+  border: var(--px) solid var(--wood);
+  background: var(--cream);
+  color: var(--sign-ink);
+  text-decoration: none;
+}
+
+.pin--left .pin__sign { right: 14px; top: 0; transform: translateY(-50%); }
+.pin--right .pin__sign { left: 14px; top: 0; transform: translateY(-50%); }
+.pin--top .pin__sign { left: 0; bottom: 14px; transform: translateX(-50%); }
+.pin--bottom .pin__sign { left: 0; top: 14px; transform: translateX(-50%); }
+
+.pin__sign:hover {
+  background: var(--sun);
+}
+
+.pin__sign:focus-visible {
+  outline: 4px solid var(--focus);
+}
+
+.pin__sign svg {
+  flex: none;
+  width: 48px;
+}
+
+.pin__sign b {
+  display: block;
+  font: 1.5rem/1 var(--sign);
+}
+
+.pin__at {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 1020px) {
+  .places {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .pin__sign {
+    padding: 4px 5px 5px;
+  }
+
+  .pin--left .pin__sign { right: 10px; }
+  .pin--right .pin__sign { left: 10px; }
+
+  .pin__sign svg,
+  .pin__at {
+    display: none;
+  }
+
+  .pin__sign b {
+    font-size: 1.25rem;
+  }
+
+  .place-map > .place-map__list {
+    display: grid;
+    gap: 10px;
+    padding: 14px 12px;
+    border-top: var(--px) solid var(--wood);
+    background: var(--cream);
+    color: var(--sign-ink);
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .place-map__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .place-map__list svg {
+    flex: none;
+    width: 36px;
+  }
+
+  .place-map__list b {
+    display: block;
+    font: 1.375rem/1 var(--sign);
   }
 }
