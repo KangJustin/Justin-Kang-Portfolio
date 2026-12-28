@@ -349,7 +349,7 @@ img {
   --shirt: #2b3138;
   --shirt-dark: #1c2127;
   flex: none;
-  width: 264px;
+  width: 234px;
 }
 
 .wave__out {
@@ -1938,7 +1938,7 @@ main.sb-wrap > .sb-h2,
   }
 
   .wave {
-    width: 220px;
+    width: 195px;
   }
 
   .hello p {
