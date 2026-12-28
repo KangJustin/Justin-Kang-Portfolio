@@ -101,6 +101,8 @@ const buttons = [
   { label: 'Experience', href: '/experience' },
   { label: 'Résumé', href: site.links.resume },
   { label: 'Email me', href: `mailto:${site.email}` },
+  { label: 'LinkedIn', href: site.links.linkedin },
+  { label: 'X', href: site.links.x },
 ]
 
 // The row of buttons that closes every page.
