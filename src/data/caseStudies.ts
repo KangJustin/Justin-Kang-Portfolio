@@ -105,7 +105,7 @@ export const oxford = {
   image: { src: '/projects/oxford-booking.jpg', alt: 'Two screens: open lesson times for each day, colored by instructor, and the registration form on a phone' },
   role: 'Designed and built it with AI coding tools, and maintain it for the family',
   specs: [
-    { label: 'Status', value: 'Live at gotoxford.com, taking real bookings' },
+    { label: 'Status', value: 'Live at https://www.gotoxford.com/ and taking real bookings' },
     { label: 'Site', value: 'Astro and TypeScript on Cloudflare Workers, plain CSS' },
     { label: 'Data', value: 'D1 (SQLite) for openings and bookings, private storage for uploads' },
     { label: 'Connected to', value: 'Google Calendar, Sheets, Drive and Gmail through Apps Script, and Quo for texting' },
