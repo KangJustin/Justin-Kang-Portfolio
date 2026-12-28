@@ -5,6 +5,8 @@ import { Award, Layout, Link, Section } from './Layout'
 import { BuildPhotos, FramesToCad, ScanRuns } from './ExcaScans'
 import { BuzzTests } from './BuzzTests'
 import { MoreProjects } from './Wall'
+import { PhotoStrip } from './PhotoStrip'
+import type { Photo } from './PhotoStrip'
 import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
 
@@ -31,10 +33,12 @@ interface CaseData {
   beside?: { src: string; alt: string }
   // Smaller 16:9 screenshots in a row under the main image.
   shots?: { src: string; alt: string; what: string }[]
+  // Same-size 16:10 pictures in a sideways-scrolling row.
+  strip?: Photo[]
   role?: string
   proof?: { role?: string; safetyNote?: string }
   quote?: string
-  specs?: { label: string; value: string }[]
+  specs?: { label: string; value: string; link?: { label: string; href: string } }[]
   contributions?: string[]
   stages?: Step[]
   breakdown?: Step[]
@@ -104,6 +108,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       {d.image && !d.beside && (
         <img className={`sb-figure${d.image.wide ? ' sb-figure--wide' : ''}${d.image.crop ? ' sb-figure--crop' : ''}`} src={d.image.src} alt={d.image.alt} loading="lazy" />
       )}
+      {d.strip && <PhotoStrip photos={d.strip} wide />}
       {d.shots && (
         <ul className="sm-wide ex-row ex-row--3">
           {d.shots.map((s) => (
@@ -138,6 +143,14 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
                   ) : (
                     part
                   ),
+                )}
+                {s.link && (
+                  <>
+                    {' '}
+                    <Link href={s.link.href} navigate={navigate} className="sb-link-u">
+                      {s.link.label}
+                    </Link>
+                  </>
                 )}
               </dd>
             </div>

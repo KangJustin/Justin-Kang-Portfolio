@@ -4,6 +4,7 @@
 export interface CsSpec {
   label: string
   value: string
+  link?: { label: string; href: string } // shown after the value
 }
 
 export interface CsStage {
@@ -100,7 +101,15 @@ export const oxford = {
   date: 'dec_2026',
   tags: ['Full-stack', 'Astro · TypeScript', 'Cloudflare Workers', 'SQLite (D1)'],
   desc: 'My family runs a driving school in Los Angeles. I replaced its Squarespace site with one that takes the bookings too: students pick an open lesson time, fill in one form and upload their permit, and the office handles the rest from a private admin on a phone or computer.',
-  image: { src: '/projects/oxford-booking.jpg', alt: 'Two screens: open lesson times for each day, colored by instructor, and the registration form on a phone' },
+  // Screenshots of the live site, taken Dec 28, 2026. All 1920 x 1200.
+  strip: [
+    { src: '/projects/oxford/home.jpg', alt: 'Home page: Driving School in Los Angeles, with the next three open lessons to tap and book', caption: 'Home, with the next open lessons' },
+    { src: '/projects/oxford/openings.jpg', alt: 'Open lesson times for each day, colored by instructor', caption: 'Every open time, by instructor' },
+    { src: '/projects/oxford/phone.jpg', alt: 'Three phones: the home page, the open lesson times, and the registration form', caption: 'On a phone: home, open times and the form' },
+    { src: '/projects/oxford/lessons.jpg', alt: 'Adult lessons page, with a box to check the lesson price by pickup zip code', caption: 'Lessons, with prices by pickup zip code' },
+    { src: '/projects/oxford/dmv.jpg', alt: 'DMV driving test service page, with prices for each DMV office', caption: 'DMV test service, priced by office' },
+    { src: '/projects/oxford/courses.jpg', alt: 'Online courses page: Teen Driver’s Ed and Mature Driver', caption: 'Online courses' },
+  ],
   role: 'Designed and built it with AI coding tools, and maintain it for the family',
   specs: [
     { label: 'Status', value: 'Live at https://www.gotoxford.com/ and taking real bookings' },
@@ -144,10 +153,6 @@ export const buzzbuddy = {
     'Built, then removed before submission: a Twilio SMS designated-driver alert and a secondary agent for read-only driver Q&A.',
     "Tuned the examiner's system prompt (tone, benefit-of-the-doubt calibration on ambiguous evidence).",
     'UI passes on the check-in and verdict screens.',
-  ],
-  evidence: [
-    'Verified in code: each verdict is grounded in a specific per-test percent-deviation from the stored baseline value, not a single opaque score.',
-    'Testing during the hackathon was manual: no automated tests, measured pass rates, or response-time benchmarks.',
   ],
   specs: [
     { label: 'Model', value: 'Claude 4.6 Sonnet · tool-calling loop' },
@@ -308,10 +313,15 @@ export const excascan = {
   date: 'sep_2026',
   tags: ['Hardware', 'ESP32', 'Imitation learning', 'Physical Intelligence'],
   desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon (Actor Labs × Physical Intelligence). The bucket comes off, a camera goes on, and a fine-tuned policy moves the arm around an object so it can be scanned into a to-scale CAD model.',
-  image: { src: '/projects/excascan/setup.jpg', alt: 'The RC excavator with a camera in place of its bucket, beside its breadboard controller, across from a white hard hat ringed by printed markers', wide: true },
   codeUrl: 'https://github.com/KangJustin/rc-excavator-scanner',
+  links: [{ label: 'Physical Intelligence on the hackathon', href: 'https://www.pi.website/blog/api-beta' }],
   role: 'Owned control and autonomy: driving the excavator from a computer through its own transmitter, collecting teleoperated demonstrations, and fine-tuning the policy. Teammates removed the bucket and mounted the camera, and built the reconstruction tool.',
   specs: [
+    {
+      label: 'Event',
+      value: 'A weekend hackathon hosted by Actor, where 45 developers tried Physical Intelligence’s beta API.',
+      link: { label: 'Their blog post', href: 'https://www.pi.website/blog/api-beta' },
+    },
     { label: 'Platform', value: 'RC excavator · stock 2.4 GHz TX' },
     { label: 'Control', value: 'ESP32 wired to the transmitter board' },
     { label: 'Policy', value: 'Physical Intelligence · teleop fine-tune' },
