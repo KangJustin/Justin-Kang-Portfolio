@@ -1,3 +1,5 @@
+import { Pixels } from './Pixels'
+
 // Justin waving hello, beside the intro on the home page.
 // Each letter is one pixel; the key is COLORS. '.' is empty.
 const COLORS: Record<string, string> = {
@@ -55,26 +57,17 @@ const BUBBLE = [
   '..FFFFFFFFFFFF.',
 ]
 
-// Neighbouring pixels of one color become a single rect.
-function Pixels({ map, x, y }: { map: string[]; x: number; y: number }) {
-  return map.flatMap((row, r) =>
-    [...row.matchAll(/([^.])\1*/g)].map((m) => (
-      <rect key={`${r}-${m.index}`} x={x + m.index} y={y + r} width={m[0].length} height={1} style={{ fill: COLORS[m[1]] }} />
-    )),
-  )
-}
-
 export function Wave() {
   return (
     <svg className="wave" viewBox="0 0 39 23" shapeRendering="crispEdges" role="img" aria-label="Pixel-art Justin waving and saying hi">
       <g className="wave__in">
-        <Pixels map={ARM_IN} x={0} y={3} />
+        <Pixels colors={COLORS} map={ARM_IN} x={0} y={3} />
       </g>
       <g className="wave__out">
-        <Pixels map={ARM_OUT} x={0} y={3} />
+        <Pixels colors={COLORS} map={ARM_OUT} x={0} y={3} />
       </g>
-      <Pixels map={JUSTIN} x={8} y={0} />
-      <Pixels map={BUBBLE} x={24} y={0} />
+      <Pixels colors={COLORS} map={JUSTIN} x={8} y={0} />
+      <Pixels colors={COLORS} map={BUBBLE} x={24} y={0} />
     </svg>
   )
 }

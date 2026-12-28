@@ -3,6 +3,7 @@ import { projects } from '../../data/projects'
 import { Buttons, Tile } from './Wall'
 import { TimeButton, Town } from './Town'
 import { Wave } from './Wave'
+import { Places } from './Places'
 import type { Navigate } from './Layout'
 
 // '/' — the pixel town, my intro and the buttons, then every project as a
@@ -30,6 +31,8 @@ export function Home({ navigate }: { navigate: Navigate }) {
             <Tile key={p.title} project={p} navigate={navigate} />
           ))}
         </div>
+        <h2 className="sb-h2 places-title">Where I built them</h2>
+        <Places navigate={navigate} />
       </main>
     </div>
   )
