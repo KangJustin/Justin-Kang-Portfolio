@@ -1,7 +1,7 @@
 import * as caseData from '../../data/caseStudies'
 import { projects } from '../../data/projects'
 import { fmtDate } from '../../data/nav'
-import { Layout, Link, Section } from './Layout'
+import { Award, Layout, Link, Section } from './Layout'
 import { BuildPhotos, FramesToCad, ScanRuns } from './ExcaScans'
 import { BuzzTests } from './BuzzTests'
 import { MoreProjects } from './Wall'
@@ -23,6 +23,7 @@ interface CaseData {
   date: string
   tags: string[]
   desc: string
+  award?: { place: string; track?: string; event: string }
   // wide = always fill the page, however short the screen is.
   // crop = trim a wide one to 16:10 so it isn't taller than the screen.
   image?: { src: string; alt: string; wide?: boolean; crop?: boolean }
@@ -92,6 +93,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       <p className="sb-meta">
         {fmtDate(d.date)} · {d.tags.join(', ')}
       </p>
+      {d.award && <Award {...d.award} />}
       <p className="sb-lede">{d.desc}</p>
       {d.image && d.beside && (
         <div className="case-pair">

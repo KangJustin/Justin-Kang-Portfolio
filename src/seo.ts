@@ -6,7 +6,7 @@ export const OG_IMAGE = `${SITE_URL}/og-image.png`
 
 export const DEFAULT_TITLE = 'Justin Kang — Robotics Test & AI Engineering'
 export const DEFAULT_DESCRIPTION =
-  'Justin Kang — UC Berkeley Data Science student testing and building real robots: robotics QA at Ambi Robotics, robot learning research at Berkeley AI Research, and an RC excavator under learned control.'
+  'Justin Kang: 1st place, Humanoids track, RoboHouse Hack, for a simulated humanoid that climbs a scan of real house stairs. UC Berkeley Data Science student and robotics QA intern at Ambi Robotics.'
 
 const CASE_STUDY_TITLES: Record<string, string> = {
   stairmaster: 'Stair Master Case Study — Humanoid Stair Climbing, 1st at RoboHouse Hack | Justin Kang',

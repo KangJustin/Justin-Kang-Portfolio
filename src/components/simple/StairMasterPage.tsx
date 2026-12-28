@@ -1,7 +1,7 @@
 import { stairmaster as d } from '../../data/caseStudies'
 import { fmtDate } from '../../data/nav'
 import { MoreProjects } from './Wall'
-import { Layout, Section } from './Layout'
+import { Award, Layout, Section } from './Layout'
 import type { Navigate } from './Layout'
 import { ClimbFigure, ClimbStrip, Crowd, RenderCompare, ResultGrids, Smoothness } from './StairMaster'
 
@@ -14,14 +14,7 @@ export function StairMasterPage({ navigate }: { navigate: Navigate }) {
       <p className="sb-meta">
         {fmtDate(d.date)} · {d.tags.join(', ')}
       </p>
-      <p className="sm-award">
-        <span className="sm-award__mark" aria-hidden="true">
-          1
-        </span>
-        <span>
-          1st place, Humanoids track · <span className="sb-muted">{d.event}</span>
-        </span>
-      </p>
+      <Award place="1st" track="Humanoids track" event={d.event} />
       <p className="sb-lede">{d.desc}</p>
 
       <figure className="sm-wide sm-lead">
