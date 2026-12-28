@@ -84,11 +84,29 @@ export function Layout({
           <h1 className="sb-title">{title}</h1>
           {children}
         </main>
-        <footer className="sb-foot">
-          <Buttons navigate={navigate} current={current} />
-        </footer>
+        {/* Contact is already a page of buttons. */}
+        {current !== '/contact' && (
+          <footer className="sb-foot">
+            <Buttons navigate={navigate} current={current} />
+          </footer>
+        )}
       </div>
     </div>
+  )
+}
+
+// Under a case study's title, if the project placed: a red square with the
+// number, then "1st place, <track> · <event>".
+export function Award({ place, track, event }: { place: string; track?: string; event: string }) {
+  return (
+    <p className="sm-award">
+      <span className="sm-award__mark" aria-hidden="true">
+        {parseInt(place)}
+      </span>
+      <span>
+        {place} place{track && `, ${track}`} · <span className="sb-muted">{event}</span>
+      </span>
+    </p>
   )
 }
 

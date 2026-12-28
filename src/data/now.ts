@@ -6,7 +6,7 @@ export interface NowBlock {
 export const now = {
   blocks: [
     {
-      label: "right now, I'm making",
+      label: 'right now',
       body: 'Testing AI pick-and-place robots at Ambi Robotics, and building Next Stop, a Mandarin education video game.',
     },
     {

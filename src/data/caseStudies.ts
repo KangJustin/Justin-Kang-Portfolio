@@ -58,10 +58,10 @@ export const stairmaster = {
 export const nextstop = {
   date: 'nov_2026',
   tags: ['iOS game', 'Mandarin (HSK)', 'SpriteKit + SwiftUI', 'Convex'],
+  award: { place: '3rd', event: 'YC Consumer Mobile Hackathon, San Francisco' },
   desc: 'A cozy iOS game for learning Mandarin by living it. A dragon picks you up outside your office and drops you in a small river town where nobody speaks English. A guide teaches you five words, then you use them on the townspeople: listen to Auntie Lin, read the sign on Old Chen’s door, order tea out loud. Every word comes from the HSK list, the official Mandarin proficiency exam, so you work through the curriculum while you play.',
   image: { src: '/projects/nextstop-level.jpg', alt: 'Four game screens: a guide teaching 你好, holding a button to speak to Teacher Wang, picking a reply to Auntie Lin, and a Level 1 clear screen with three stars and ¥35 earned' },
   specs: [
-    { label: 'Award', value: '3rd · YC Consumer Mobile Hackathon ’26' },
     { label: 'App Store', value: 'Next Stop: Learn Chinese' },
     { label: 'Prize', value: 'An Apple Watch for each of us' },
     { label: 'Game', value: 'SpriteKit for the world, SwiftUI for dialogue and task panels' },
@@ -128,6 +128,7 @@ export const buzzbuddy = {
   title: 'BuzzBuddy',
   tags: ['Agentic AI', 'iOS · SwiftUI', 'FastAPI', 'Personal baseline'],
   image: { src: '/projects/buzzbuddy-screens.jpg', alt: 'Four BuzzBuddy app screens: start test, reaction-time game, the examiner’s reasoning, and the impairment verdict', wide: true },
+  award: { place: '3rd', track: 'AI for Social Good', event: 'MLH × DigitalOcean AI Hackathon' },
   desc: 'iOS app that estimates impairment by measuring deviation from your own sober baseline — reaction time, balance, memory — using an agentic AI examiner, not a BAC guess.',
   codeUrl: 'https://github.com/julianshekhtmeyster/buzzbuddy',
   devpostUrl: 'https://devpost.com/software/buzzbuddy-ivr0ty',
@@ -149,7 +150,6 @@ export const buzzbuddy = {
     'Testing during the hackathon was manual: no automated tests, measured pass rates, or response-time benchmarks.',
   ],
   specs: [
-    { label: 'Award', value: '3rd · MLH × DigitalOcean AI Hackathon ’26' },
     { label: 'Model', value: 'Claude 4.6 Sonnet · tool-calling loop' },
   ] as CsSpec[],
   stages: [
@@ -266,12 +266,12 @@ export const flux = {
 export const skyline = {
   date: 'apr_2025',
   tags: ['CAD', 'Cleanroom Systems', 'Mechanical Design', 'Trade-off Analysis'],
+  award: { place: '2nd', event: 'ASME CADathon' },
   desc: 'Modular overhead gantry and motorized cart system for semiconductor cleanroom material handling, designed around ISO 14644 constraints, vibration control, and a $2,300 BOM.',
   writeupUrl: '/skyline-transport-writeup.pdf',
   image: { src: '/projects/skyline-system.jpg', alt: 'CAD render of the full system: the gantry carries a tray stack along an overhead rail above the cart, which lifts a second tray stack to the handoff height' },
   beside: { src: '/covers/skyline.jpg', alt: 'CAD render of the locking head on the rail, holding the tray unit' },
   specs: [
-    { label: 'Award', value: '2nd · ASME CADathon ’25' },
     { label: 'Standard', value: 'ISO 14644 cleanroom' },
     { label: 'BOM', value: '~$2,300 constraint' },
     { label: 'Load', value: '5–50 lbs · FoS ≈ 4' },
