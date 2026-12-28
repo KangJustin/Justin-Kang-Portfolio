@@ -1,0 +1,82 @@
+import { useEffect, useRef } from 'react'
+import type { CSSProperties } from 'react'
+import { site } from '../../data/site'
+import type { Project } from '../../data/projects'
+import { Link } from './Layout'
+import type { Navigate } from './Layout'
+
+// Silent looping cover. Plays only while on screen; people who ask for
+// reduced motion just see the picture.
+function CoverVideo({ src, poster, alt, style }: { src: string; poster: string; alt: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <video ref={ref} src={src} poster={poster} role="img" aria-label={alt} style={style} muted loop playsInline preload="none" />
+  )
+}
+
+// A project's picture: its video loop, its still, or a plain tile.
+export function Cover({ project: p, focus }: { project: Project; focus?: string }) {
+  if (!p.cover) return null
+  const pos = focus ?? p.cover.focus
+  const style = pos ? { objectPosition: pos } : undefined
+  return p.cover.video ? (
+    <CoverVideo src={p.cover.video} poster={p.cover.src} alt={p.cover.alt} style={style} />
+  ) : (
+    <img src={p.cover.src} alt={p.cover.alt} style={style} loading="lazy" />
+  )
+}
+
+const DEFAULT_WIDTH = 8
+
+// One project as a full-bleed picture with its name over a dark fade.
+// The row it sits in stretches to fill the wall, so a new project never
+// leaves a hole. `line` overrides the small line under the name.
+export function Tile({ project: p, navigate, line }: { project: Project; navigate: Navigate; line?: string }) {
+  const w = p.tile?.width ?? DEFAULT_WIDTH
+  return (
+    <Link
+      href={p.caseStudy ?? '/projects'}
+      navigate={navigate}
+      className={`tile${p.tile?.wide ? ' tile--wide' : ''}${p.tile?.tall ? ' tile--tall' : ''}`}
+      style={{ '--w': w } as CSSProperties}
+    >
+      <Cover project={p} focus={p.tile?.focus} />
+      <span className="tile__label">
+        <b>{p.title}</b>
+        <span>{line ?? p.tile?.line ?? p.tags[0]}</span>
+      </span>
+    </Link>
+  )
+}
+
+const buttons = [
+  { label: 'About', href: '/about' },
+  { label: 'Experience', href: '/experience' },
+  { label: 'Résumé', href: site.links.resume },
+  { label: 'Email me', href: `mailto:${site.email}` },
+]
+
+// The row of buttons that closes every page.
+export function Buttons({ navigate, current }: { navigate: Navigate; current?: string }) {
+  return (
+    <nav className="buttons" aria-label="More">
+      {buttons
+        .map((b) => (b.href === current ? { label: 'Projects', href: '/projects' } : b))
+        .map((b, i) => (
+          <Link key={b.label} href={b.href} navigate={navigate} className={`button${i === 0 ? ' button--primary' : ''}`}>
+            {b.label}
+          </Link>
+        ))}
+    </nav>
+  )
+}

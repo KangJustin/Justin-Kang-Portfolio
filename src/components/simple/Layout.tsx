@@ -1,5 +1,7 @@
-import type { MouseEvent, ReactNode } from 'react'
+import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { navItems } from '../../data/nav'
+import { site } from '../../data/site'
+import { Buttons } from './Wall'
 
 export type Navigate = (to: string) => void
 
@@ -9,18 +11,22 @@ export function Link({
   navigate,
   external,
   className,
+  style,
+  current,
   children,
 }: {
   href: string
   navigate: Navigate
   external?: boolean
   className?: string
+  style?: CSSProperties
+  current?: boolean
   children: ReactNode
 }) {
   if (external || /^(https?:|mailto:)/.test(href) || href.endsWith('.pdf')) {
     const newTab = !href.startsWith('mailto:')
     return (
-      <a href={href} className={className} {...(newTab ? { target: '_blank', rel: 'noreferrer' } : {})}>
+      <a href={href} className={className} style={style} {...(newTab ? { target: '_blank', rel: 'noreferrer' } : {})}>
         {children}
       </a>
     )
@@ -31,58 +37,50 @@ export function Link({
     navigate(href)
   }
   return (
-    <a href={href} className={className} onClick={onClick}>
+    <a href={href} className={className} style={style} aria-current={current ? 'page' : undefined} onClick={onClick}>
       {children}
     </a>
   )
 }
 
-// Every page except home: a back link at the top, a big title,
-// one text column, and the section links again at the bottom.
+// Every page except home: the name tile and section links on top, a big
+// title, the page, and the same buttons as the home page at the bottom.
 export function Layout({
   title,
   current,
   navigate,
-  back,
   children,
 }: {
   title: string
   current?: string
   navigate: Navigate
-  back?: { label: string; href: string }
   children: ReactNode
 }) {
   return (
     <div className="sb-page">
       <div className="sb-wrap">
         <header className="sb-top">
-          {/* Back link: home from a section page, the project list from a case study. */}
-          <Link href={back?.href ?? '/'} navigate={navigate} className="sb-back">
-            <span aria-hidden="true">← </span>
-            {back?.label ?? 'Home'}
+          <Link href="/" navigate={navigate} className="sb-home">
+            {site.name}
           </Link>
-        </header>
-        <main id="main-content">
-          <h1 className="sb-title">{title}</h1>
-          {children}
-        </main>
-        <footer className="sb-foot">
           <nav aria-label="Sections">
             <ul>
               {navItems.map((it) => (
                 <li key={it.label}>
-                  <Link
-                    href={it.href}
-                    navigate={navigate}
-                    external={it.external}
-                    className={it.href === current ? 'is-current' : undefined}
-                  >
+                  <Link href={it.href} navigate={navigate} external={it.external} current={it.href === current}>
                     {it.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
+        </header>
+        <main id="main-content">
+          <h1 className="sb-title">{title}</h1>
+          {children}
+        </main>
+        <footer className="sb-foot">
+          <Buttons navigate={navigate} current={current} />
         </footer>
       </div>
     </div>

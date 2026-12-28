@@ -3,6 +3,7 @@ import { projects } from '../../data/projects'
 import { caseSlugs, fmtDate } from '../../data/nav'
 import { Layout, Link, Section } from './Layout'
 import { BuildPhotos, FramesToCad, ScanRuns } from './ExcaScans'
+import { Tile } from './Wall'
 import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
 
@@ -74,9 +75,9 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
   const project = projects.find((p) => p.caseStudy === `/projects/${slug}`)
   if (!d || !project) return null
   const next = caseSlugs[(i + 1) % caseSlugs.length]
-  const nextTitle = projects.find((p) => p.caseStudy === `/projects/${next}`)?.title
+  const nextProject = projects.find((p) => p.caseStudy === `/projects/${next}`)
   if (slug === 'stairmaster')
-    return <StairMasterPage navigate={navigate} next={nextTitle ? { href: `/projects/${next}`, title: nextTitle } : undefined} />
+    return <StairMasterPage navigate={navigate} next={nextProject} />
   const role = d.proof?.role ?? d.role
   const links = [
     d.codeUrl && { label: 'Code', href: d.codeUrl },
@@ -86,7 +87,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
   ].filter(Boolean) as { label: string; href: string }[]
 
   return (
-    <Layout title={project.title} navigate={navigate} back={{ label: 'Projects', href: '/projects' }}>
+    <Layout title={project.title} current="/projects" navigate={navigate}>
       <p className="sb-meta">
         {fmtDate(d.date)} · {d.tags.join(', ')}
       </p>
@@ -191,13 +192,10 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         </Section>
       )}
 
-      {nextTitle && (
-        <p className="sb-next">
-          <span className="sb-muted">Next project</span>
-          <Link href={`/projects/${next}`} navigate={navigate} className="sb-link-u">
-            {nextTitle}
-          </Link>
-        </p>
+      {nextProject && (
+        <div className="sb-next">
+          <Tile project={nextProject} navigate={navigate} line="Next project" />
+        </div>
       )}
     </Layout>
   )

@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import { site } from '../../data/site'
 import { now } from '../../data/now'
 import { experience } from '../../data/experience'
@@ -8,6 +7,7 @@ import { education, photos } from '../../data/about'
 import { PhotoStrip } from './PhotoStrip'
 import { writingItems, writingPage } from '../../data/writing'
 import { fmtDate } from '../../data/nav'
+import { Cover } from './Wall'
 import { Layout, Link, Section } from './Layout'
 import type { Navigate } from './Layout'
 
@@ -58,44 +58,29 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
 export function ExperiencePage({ navigate }: { navigate: Navigate }) {
   return (
     <Layout title="Experience" current="/experience" navigate={navigate}>
-      <ol className="sb-entries">
+      <ol className="sb-entries sb-entries--split">
         {experience.map((e) => (
           <li key={e.org} className="sb-entry">
-            <p className="sb-meta">
-              {fmtDate(e.dates)} · {e.loc.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/, Ca$/, ', CA')}
-            </p>
-            <h2 className="sb-entry__head">{e.org}</h2>
-            <p className="sb-entry__role">{e.role}</p>
-            <ul className="sb-list-dash sb-entry__points">
-              {e.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-            {e.image && (
-              <img className="sb-figure" src={e.image.src} alt={e.image.alt} loading="lazy" />
-            )}
+            <div>
+              <h2 className="sb-entry__head">{e.org}</h2>
+              <p className="sb-entry__role">{e.role}</p>
+              <p className="sb-meta">
+                {fmtDate(e.dates)} · {e.loc.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/, Ca$/, ', CA')}
+              </p>
+            </div>
+            <div>
+              <ul className="sb-list-dash sb-entry__points">
+                {e.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              {e.image && <img className="sb-figure" src={e.image.src} alt={e.image.alt} loading="lazy" />}
+            </div>
           </li>
         ))}
       </ol>
     </Layout>
   )
-}
-
-// Silent looping cover. Plays only while on screen; people who ask for
-// reduced motion just see the picture.
-function CoverVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const v = ref.current
-    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {})
-      else v.pause()
-    })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-  return <video ref={ref} src={src} poster={poster} role="img" aria-label={alt} muted loop playsInline preload="none" />
 }
 
 export function ProjectsPage({ navigate }: { navigate: Navigate }) {
@@ -106,15 +91,8 @@ export function ProjectsPage({ navigate }: { navigate: Navigate }) {
           const card = (
             <>
               <div className="sb-card__img">
-                {p.cover?.video ? (
-                  <CoverVideo src={p.cover.video} poster={p.cover.src} alt={p.cover.alt} />
-                ) : p.cover ? (
-                  <img
-                    src={p.cover.src}
-                    alt={p.cover.alt}
-                    loading="lazy"
-                    style={p.cover.focus ? { objectPosition: p.cover.focus } : undefined}
-                  />
+                {p.cover ? (
+                  <Cover project={p} />
                 ) : (
                   <span className="sb-card__ph" aria-hidden="true">
                     {p.title}
@@ -123,7 +101,7 @@ export function ProjectsPage({ navigate }: { navigate: Navigate }) {
               </div>
               <h2 className="sb-card__title">{p.title}</h2>
               <p className="sb-card__meta">
-                {projectDate(p.index)} · {p.tags.slice(0, 2).join(', ')}
+                {projectDate(p.index)} · {p.tile?.line ?? p.tags.slice(0, 2).join(', ')}
               </p>
             </>
           )

@@ -1,43 +1,26 @@
 import { site } from '../../data/site'
-import { fmtDate, navItems } from '../../data/nav'
-import { featured } from '../../data/projects'
-import { Link } from './Layout'
+import { projects } from '../../data/projects'
+import { Buttons, Tile } from './Wall'
 import type { Navigate } from './Layout'
 
-// '/' — black page, name in small italics, one line on who I am, and a
-// big serif list of sections. Layout follows "G — Simple black.pdf", plus
-// one featured project beside the list (below it on small screens).
+// '/' — the tile wall: a yellow name tile, then every project as a
+// picture, then the buttons. Sizes and crops live in data/projects.ts.
 export function Home({ navigate }: { navigate: Navigate }) {
   return (
     <div className="sb-page">
-      <main id="main-content" className="sb-wrap sb-home">
-        <header className="sb-head">
-          <h1 className="sb-name">{site.name}</h1>
-          <p className="sb-line">{site.intro}</p>
+      <main id="main-content" className="sb-wrap wall">
+        <header className="name-tile">
+          <h1>
+            {site.name.split(' ').map((n) => (
+              <span key={n}>{n} </span>
+            ))}
+          </h1>
+          <p>{site.intro}</p>
         </header>
-        <div className="sb-home__body">
-          <nav aria-label="Sections">
-            <ul className="sb-menu">
-              {navItems.map((it) => (
-                <li key={it.label}>
-                  <Link href={it.href} navigate={navigate} external={it.external} className="sb-menu__link">
-                    {it.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <Link href={featured.href} navigate={navigate} className="sb-card sb-feature">
-            <div className="sb-card__img">
-              <img src={featured.image.src} alt={featured.image.alt} width={1200} height={900} />
-            </div>
-            <h2 className="sb-card__title">{featured.title}</h2>
-            <p className="sb-feature__line">{featured.line}</p>
-            <p className="sb-card__meta">
-              {featured.award} · {fmtDate(featured.date)}
-            </p>
-          </Link>
-        </div>
+        {projects.map((p) => (
+          <Tile key={p.title} project={p} navigate={navigate} />
+        ))}
+        <Buttons navigate={navigate} />
       </main>
     </div>
   )

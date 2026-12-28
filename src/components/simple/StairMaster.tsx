@@ -7,9 +7,6 @@ import type { CSSProperties } from 'react'
 // and the dot grids are the 100-try test results. Nothing runs during the
 // build-time prerender: canvases only draw once the page is in a browser.
 
-const INK = '#f5f3ee'
-const MUTE = '#8f8c85'
-const SIG = '#ff5a1f'
 
 interface Climb {
   fps: number
@@ -131,6 +128,11 @@ export function ClimbFigure() {
     if (!c || !data) return
     const draw = () => {
       const { g, w, h } = fit(c)
+      if (w < 48 || h < 48) return // not laid out yet
+      const css = getComputedStyle(c)
+      const INK = css.getPropertyValue('--ink')
+      const MUTE = css.getPropertyValue('--muted')
+      const SIG = css.getPropertyValue('--signal')
       const n = data.f.length
       const fr = Math.min(frame, n - 1)
       const s = Math.min((w - 24) / (X1 - X0), (h - 24) / (Z1 - Z0))
@@ -194,7 +196,7 @@ export function ClimbFigure() {
       g.setLineDash([])
 
       const small = Math.max(10, Math.min(13, s * 0.075))
-      g.font = `italic ${small}px Newsreader, Georgia, serif`
+      g.font = `${small}px ${css.fontFamily}`
       g.textAlign = 'right'
       g.textBaseline = 'middle'
       fronts.forEach((x, i) => {
@@ -384,7 +386,7 @@ export function ClimbFigure() {
       </dl>
       <figcaption className="sm-cap">
         Every frame of the same run, redrawn from the MuJoCo joint positions as a side view. Numbers on the risers
-        are the step heights measured from the phone scan, in cm. The orange line is the robot’s hips.
+        are the step heights measured from the phone scan, in cm. The colored line is the robot’s hips.
       </figcaption>
     </figure>
   )
