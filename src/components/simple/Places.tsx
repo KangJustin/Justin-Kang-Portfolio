@@ -50,7 +50,6 @@ function Locator({ map }: { map: TownMap }) {
         <div dangerouslySetInnerHTML={{ __html: california }} />
         <i style={spot(CALIFORNIA, { lat: (map.north + map.south) / 2, lon: (map.west + map.east) / 2 })} />
       </div>
-      California
     </div>
   )
 }
@@ -63,58 +62,53 @@ function Icon({ project }: { project: string }) {
   )
 }
 
-function Pin({ map, place, navigate }: { map: TownMap; place: Place; navigate: Navigate }) {
-  const href = projects.find((p) => p.title === place.project)?.caseStudy ?? '/projects'
-  return (
-    <li className={`pin pin--${place.side}`} style={spot(map, place)}>
-      <Link href={href} navigate={navigate} className="pin__sign">
-        <Icon project={place.project} />
-        <span>
-          <b>{place.label ?? place.project}</b>
-          <span className="pin__at">
-            {place.at}
-            <br />
-            {place.city}
-          </span>
-        </span>
-      </Link>
-    </li>
-  )
-}
+const pageOf = (place: Place) => projects.find((p) => p.title === place.project)?.caseStudy ?? '/projects'
 
 export function Places({ navigate }: { navigate: Navigate }) {
   return (
-    <div className="places">
-      {maps.map((m) => (
-        <section key={m.id} className="place-map">
-          <h3 className="place-map__title">{m.title}</h3>
-          <div className="place-map__view">
-            <div dangerouslySetInnerHTML={{ __html: DRAWINGS[m.id] }} />
-            {m.labels.map((l) => (
-              <span key={l.text} className={`map-label map-label--${l.kind}`} style={spot(m, l)} aria-hidden="true">
-                {l.text}
-              </span>
-            ))}
-            <Locator map={m} />
-            <ul>
-              {m.places.map((p) => (
-                <Pin key={p.project} map={m} place={p} navigate={navigate} />
-              ))}
-            </ul>
-          </div>
-          {/* Phones only: the signs there have room for the name and nothing else. */}
-          <ul className="place-map__list">
-            {m.places.map((p) => (
-              <li key={p.project}>
-                <Icon project={p.project} />
-                <span>
-                  <b>{p.label ?? p.project}</b> {p.at}, {p.city}
+    <section className="built">
+      <h2 className="sb-h2">Where I built them</h2>
+      <div className="places">
+        {maps.map((m) => (
+          <div key={m.id} className="place-map">
+            <h3 className="place-map__title">{m.title}</h3>
+            <div className="place-map__view">
+              <div dangerouslySetInnerHTML={{ __html: DRAWINGS[m.id] }} />
+              {m.labels.map((l) => (
+                <span key={l.text} className={`map-label map-label--${l.kind}`} style={spot(m, l)} aria-hidden="true">
+                  {l.text}
                 </span>
+              ))}
+              <Locator map={m} />
+              <ul>
+                {m.places.map((p) => (
+                  <li key={p.project} className={`pin pin--${p.side}`} style={spot(m, p)}>
+                    <Link href={pageOf(p)} navigate={navigate} className="pin__sign">
+                      {p.label ?? p.project}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+        {/* The signs only have room for a name, so the places are listed here. */}
+        <ul className="place-list">
+          {maps
+            .flatMap((m) => m.places)
+            .map((p) => (
+              <li key={p.project}>
+                <Link href={pageOf(p)} navigate={navigate}>
+                  <Icon project={p.project} />
+                  <span>
+                    <b>{p.label ?? p.project}</b>
+                    {p.at}, {p.city}
+                  </span>
+                </Link>
               </li>
             ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+        </ul>
+      </div>
+    </section>
   )
 }

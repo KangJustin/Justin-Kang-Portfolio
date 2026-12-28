@@ -8,6 +8,7 @@ import { PhotoStrip } from './PhotoStrip'
 import { writingItems, writingPage } from '../../data/writing'
 import { fmtDate } from '../../data/nav'
 import { Tile } from './Wall'
+import { Places } from './Places'
 import { Layout, Link, Section } from './Layout'
 import type { Navigate } from './Layout'
 
@@ -86,6 +87,7 @@ export function ExperiencePage({ navigate }: { navigate: Navigate }) {
 export function ProjectsPage({ navigate }: { navigate: Navigate }) {
   return (
     <Layout title="Projects" current="/projects" navigate={navigate}>
+      <Places navigate={navigate} />
       <div className="wall wall--even">
         {projects.map((p) => (
           <Tile key={p.title} project={p} navigate={navigate} date={projectDate(p.index)} />
