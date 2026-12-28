@@ -1,15 +1,16 @@
 import { stairmaster as d } from '../../data/caseStudies'
 import { fmtDate } from '../../data/nav'
-import { Layout, Link, Section } from './Layout'
+import { MoreProjects } from './Wall'
+import { Layout, Section } from './Layout'
 import type { Navigate } from './Layout'
 import { ClimbFigure, ClimbStrip, Crowd, RenderCompare, ResultGrids, Smoothness } from './StairMaster'
 
 // Stair Master gets its own page instead of the shared case-study
 // template: real Unity and MuJoCo renders of a recorded run, a drawing of
 // every frame of it, and the test results carry the story.
-export function StairMasterPage({ navigate, next }: { navigate: Navigate; next?: { href: string; title: string } }) {
+export function StairMasterPage({ navigate }: { navigate: Navigate }) {
   return (
-    <Layout title="Stair Master" navigate={navigate} back={{ label: 'Projects', href: '/projects' }}>
+    <Layout title="Stair Master" current="/projects" navigate={navigate}>
       <p className="sb-meta">
         {fmtDate(d.date)} · {d.tags.join(', ')}
       </p>
@@ -81,7 +82,6 @@ export function StairMasterPage({ navigate, next }: { navigate: Navigate; next?:
           <span className="sm-inline-dot" aria-hidden="true" /> made it, <span className="sm-inline-ring" aria-hidden="true" /> didn’t.
         </p>
         <ResultGrids results={d.results} />
-        <p className="sm-intro sm-intro--gap">Smoother, too. Lower is better.</p>
         <Smoothness rows={d.smoothness} />
       </Section>
 
@@ -93,14 +93,7 @@ export function StairMasterPage({ navigate, next }: { navigate: Navigate; next?:
         </ul>
       </Section>
 
-      {next && (
-        <p className="sb-next">
-          <span className="sb-muted">Next project</span>
-          <Link href={next.href} navigate={navigate} className="sb-link-u">
-            {next.title}
-          </Link>
-        </p>
-      )}
+      <MoreProjects after="stairmaster" navigate={navigate} />
     </Layout>
   )
 }

@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { Router } from '../src/components/simple/Router'
+import { projects } from '../src/data/projects'
 import { ALL_ROUTES, metaForPath, SITE_URL } from '../src/seo'
 
 const noopNavigate = () => {}
@@ -60,6 +61,15 @@ function injectHead(template: string, meta: ReturnType<typeof metaForPath>): str
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const distDir = join(__dirname, '..', 'dist')
 const template = readFileSync(join(distDir, 'index.html'), 'utf-8')
+
+// Every building in the town must lead to a real case study, and the other way round.
+for (const time of ['day', 'night']) {
+  const svg = readFileSync(join(__dirname, '..', 'src', 'assets', `town-${time}.svg`), 'utf-8')
+  const buildings = [...svg.matchAll(/href="(\/projects\/[^"]+)"/g)].map((m) => m[1]).sort()
+  const studies = projects.flatMap((p) => p.caseStudy ?? []).sort()
+  if (buildings.join() !== studies.join())
+    throw new Error(`town-${time}.svg and projects.ts don't match.\n  town: ${buildings}\n  projects: ${studies}`)
+}
 
 for (const route of ALL_ROUTES) {
   const meta = metaForPath(route)

@@ -1,64 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import { Clip, Clips } from './Clips'
 
 // Camera footage from the EXCA-Scan recording runs (public/projects/excascan).
 // All of it was recorded while a person drove the excavator.
 
 const DIR = '/projects/excascan'
-
-// Muted looping clips that play only while on screen, with one pause button
-// for the group. Visitors who ask for reduced motion start paused.
-function Clips({ children }: { children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null)
-  const [playing, setPlaying] = useState(true)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false)
-  }, [])
-
-  useEffect(() => {
-    const videos = [...(box.current?.querySelectorAll('video') ?? [])]
-    if (!playing) {
-      videos.forEach((v) => v.pause())
-      return
-    }
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const v = e.target as HTMLVideoElement
-        if (e.isIntersecting) v.play().catch(() => {})
-        else v.pause()
-      }
-    })
-    videos.forEach((v) => io.observe(v))
-    return () => io.disconnect()
-  }, [playing])
-
-  return (
-    <div ref={box}>
-      {children}
-      <button type="button" className="sm-btn" onClick={() => setPlaying(!playing)}>
-        {playing ? 'Pause' : 'Play'}
-      </button>
-    </div>
-  )
-}
-
-function Clip({ name, label, width, height }: { name: string; label: string; width: number; height: number }) {
-  return (
-    <video
-      className="ex-media"
-      src={`${DIR}/${name}.mp4`}
-      poster={`${DIR}/${name}.jpg`}
-      width={width}
-      height={height}
-      aria-label={label}
-      muted
-      loop
-      playsInline
-      preload="none"
-    />
-  )
-}
 
 const OBJECTS = [
   { name: 'controller', what: 'An RC controller' },
@@ -70,11 +15,11 @@ export function ScanRuns() {
   return (
     <figure className="sm-wide">
       <Clips>
-        <Clip name="wall" width={1440} height={840} label="Grid of 63 camera recordings, each circling an object on the floor surrounded by printed markers" />
+        <Clip dir={DIR} name="wall" width={1440} height={840} label="Grid of 63 camera recordings, each circling an object on the floor surrounded by printed markers" />
         <ul className="ex-row ex-row--3">
           {OBJECTS.map((o) => (
             <li key={o.name}>
-              <Clip name={o.name} width={480} height={360} label={`${o.what}, seen from the excavator as it drives around`} />
+              <Clip dir={DIR} name={o.name} width={480} height={360} label={`${o.what}, seen from the excavator as it drives around`} />
               <p>{o.what}</p>
             </li>
           ))}
@@ -131,7 +76,7 @@ const SCANS = [
 ]
 
 const PARTS = [
-  { src: 'excavator-cad', what: 'The RC excavator' },
+  { src: 'excavator-cad', what: 'Another excavator' },
   { src: 'drill-cad', what: 'Power drill' },
   { src: 'pliers-cad', what: 'Pliers' },
   { src: 'bottle-cad', what: 'Navy bottle' },
@@ -151,7 +96,7 @@ export function FramesToCad() {
                 </li>
               ))}
               <li>
-                <Clip name={s.cad.src} width={480} height={360} label={s.cad.alt} />
+                <Clip dir={DIR} name={s.cad.src} width={480} height={360} label={s.cad.alt} />
               </li>
             </ul>
             <figcaption>
@@ -164,13 +109,13 @@ export function FramesToCad() {
           <ul className="ex-row ex-row--3 ex-row--parts">
             {PARTS.map((p) => (
               <li key={p.src}>
-                <Clip name={p.src} width={480} height={360} label={`CAD model: ${p.what}, turning`} />
+                <Clip dir={DIR} name={p.src} width={480} height={360} label={`CAD model: ${p.what}, turning`} />
                 <p>{p.what}</p>
               </li>
             ))}
           </ul>
           <figcaption className="sm-cap">
-            Five more models my teammate made with the same tool. Some, including the excavator itself, were photographed by hand.
+            Five more models my teammate made with the same tool. Some were photographed by hand.
           </figcaption>
         </figure>
       </Clips>

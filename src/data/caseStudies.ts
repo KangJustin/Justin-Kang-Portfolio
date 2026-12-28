@@ -24,7 +24,6 @@ export const stairmaster = {
   role: 'The scanned-stair simulation, training the climbing policy, and the controller for the testing lab',
   specs: [
     { label: 'Prize', value: '10 hours on the real humanoid' },
-    { label: 'Team', value: 'Two, with Romano Almazan' },
     { label: 'Robot', value: 'Unitree G1 in simulation: one network moves all 29 joints, 50 times a second' },
     { label: 'Stairs', value: '11 steps, 14.7 to 24.9 cm tall, 1.09 m wall to wall, a landing after step 3' },
     { label: 'Stack', value: 'Python, PyTorch, PPO, MuJoCo Warp, Kinema (Unity), ONNX' },
@@ -41,7 +40,6 @@ export const stairmaster = {
     { test: 'The 3 wooden steps, then stop on the landing', before: 90, after: 100 },
     { test: 'Same, with shoves, sensor errors and different robots', before: 3, after: 85 },
     { test: 'All 11 steps', before: 77, after: 100 },
-    { test: 'Lab controller, house stairs', note: '(blind, GEAR-SONIC format)', after: 98 },
   ],
   smoothness: [
     { label: 'Typical body acceleration', unit: 'm/s²', before: 3.9, after: 1.9 },
@@ -64,8 +62,8 @@ export const nextstop = {
   image: { src: '/projects/nextstop-level.jpg', alt: 'Four game screens: a guide teaching 你好, holding a button to speak to Teacher Wang, picking a reply to Auntie Lin, and a Level 1 clear screen with three stars and ¥35 earned' },
   specs: [
     { label: 'Award', value: '3rd · YC Consumer Mobile Hackathon ’26' },
+    { label: 'App Store', value: 'Next Stop: Learn Chinese' },
     { label: 'Prize', value: 'An Apple Watch for each of us' },
-    { label: 'Team', value: 'Three' },
     { label: 'Game', value: 'SpriteKit for the world, SwiftUI for dialogue and task panels' },
     { label: 'Speech', value: 'Apple Speech framework, scored on device' },
     { label: 'Backend', value: 'Convex: progress, word mastery, quest state' },
@@ -109,6 +107,7 @@ export const oxford = {
     { label: 'Site', value: 'Astro and TypeScript on Cloudflare Workers, plain CSS' },
     { label: 'Data', value: 'D1 (SQLite) for openings and bookings, private storage for uploads' },
     { label: 'Connected to', value: 'Google Calendar, Sheets, Drive and Gmail through Apps Script, and Quo for texting' },
+    { label: 'Instagram', value: 'Photos of students who passed their driving test: https://www.instagram.com/oxfordriving_la/' },
   ] as CsSpec[],
   breakdown: [
     { num: '01', title: 'Pick a time', body: 'Open times come from the database. Booking one takes it off the site right away, and if two people try for the same time, only the first gets it.' },
@@ -116,7 +115,10 @@ export const oxford = {
     { num: '03', title: 'Confirm', body: 'A straightforward lesson is confirmed by text, email and a calendar event on its own. Anything uncertain waits for a person, with a note saying why.' },
     { num: '04', title: 'Remind', body: 'The day before, students get a text based on a fresh read of the instructors’ calendars, so a lesson that was moved or canceled isn’t announced by mistake.' },
   ],
-  links: [{ label: 'Live site', href: 'https://www.gotoxford.com' }],
+  links: [
+    { label: 'Live site', href: 'https://www.gotoxford.com' },
+    { label: 'Instagram', href: 'https://www.instagram.com/oxfordriving_la/' },
+  ],
 }
 
 // ---------- BuzzBuddy ----------
@@ -125,6 +127,7 @@ export const buzzbuddy = {
   date: 'jul_2026',
   title: 'BuzzBuddy',
   tags: ['Agentic AI', 'iOS · SwiftUI', 'FastAPI', 'Personal baseline'],
+  image: { src: '/projects/buzzbuddy-screens.jpg', alt: 'Four BuzzBuddy app screens: start test, reaction-time game, the examiner’s reasoning, and the impairment verdict', wide: true },
   desc: 'iOS app that estimates impairment by measuring deviation from your own sober baseline — reaction time, balance, memory — using an agentic AI examiner, not a BAC guess.',
   codeUrl: 'https://github.com/julianshekhtmeyster/buzzbuddy',
   devpostUrl: 'https://devpost.com/software/buzzbuddy-ivr0ty',
@@ -229,6 +232,7 @@ export const flux = {
   date: 'apr_2026',
   title: 'Flux',
   tags: ['Voice AI', 'Gemini', 'Workflow JSON', '12+ integrations'],
+  image: { src: '/photos/flux-glasses.jpg', alt: 'Justin wearing Meta Ray-Ban glasses, tapping the frame to give a voice command', wide: true, crop: true },
   desc: 'Voice-first automation platform on Meta Ray-Ban glasses — one spoken command triggers multi-step workflows across 12+ services, including Gmail, Slack, Notion, and Fetch.ai Agentverse. Built as BarelyAtWork at LA Hacks 2026, in a team of four over 36 hours.',
   codeUrl: 'https://github.com/trigtbh/lahacks-26',
   devpostUrl: 'https://devpost.com/software/idlemaxing',
@@ -265,6 +269,7 @@ export const skyline = {
   desc: 'Modular overhead gantry and motorized cart system for semiconductor cleanroom material handling, designed around ISO 14644 constraints, vibration control, and a $2,300 BOM.',
   writeupUrl: '/skyline-transport-writeup.pdf',
   image: { src: '/projects/skyline-system.jpg', alt: 'CAD render of the full system: the gantry carries a tray stack along an overhead rail above the cart, which lifts a second tray stack to the handoff height' },
+  beside: { src: '/covers/skyline.jpg', alt: 'CAD render of the locking head on the rail, holding the tray unit' },
   specs: [
     { label: 'Award', value: '2nd · ASME CADathon ’25' },
     { label: 'Standard', value: 'ISO 14644 cleanroom' },
@@ -303,7 +308,7 @@ export const excascan = {
   date: 'sep_2026',
   tags: ['Hardware', 'ESP32', 'Imitation learning', 'Physical Intelligence'],
   desc: 'An RC excavator put under learned control at the act-athon physical AI hackathon (Actor Labs × Physical Intelligence). The bucket comes off, a camera goes on, and a fine-tuned policy moves the arm around an object so it can be scanned into a to-scale CAD model.',
-  image: { src: '/projects/excascan/setup.jpg', alt: 'The RC excavator with a camera in place of its bucket, beside its breadboard controller, facing a white hard hat ringed by printed markers' },
+  image: { src: '/projects/excascan/setup.jpg', alt: 'The RC excavator with a camera in place of its bucket, beside its breadboard controller, across from a white hard hat ringed by printed markers', wide: true },
   codeUrl: 'https://github.com/KangJustin/rc-excavator-scanner',
   role: 'Owned control and autonomy: driving the excavator from a computer through its own transmitter, collecting teleoperated demonstrations, and fine-tuning the policy. Teammates removed the bucket and mounted the camera, and built the reconstruction tool.',
   specs: [

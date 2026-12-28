@@ -1,8 +1,10 @@
 import * as caseData from '../../data/caseStudies'
 import { projects } from '../../data/projects'
-import { caseSlugs, fmtDate } from '../../data/nav'
+import { fmtDate } from '../../data/nav'
 import { Layout, Link, Section } from './Layout'
 import { BuildPhotos, FramesToCad, ScanRuns } from './ExcaScans'
+import { BuzzTests } from './BuzzTests'
+import { MoreProjects } from './Wall'
 import { StairMasterPage } from './StairMasterPage'
 import type { Navigate } from './Layout'
 
@@ -21,7 +23,11 @@ interface CaseData {
   date: string
   tags: string[]
   desc: string
-  image?: { src: string; alt: string }
+  // wide = always fill the page, however short the screen is.
+  // crop = trim a wide one to 16:10 so it isn't taller than the screen.
+  image?: { src: string; alt: string; wide?: boolean; crop?: boolean }
+  // A 4:3 picture next to a tall main image, at the same height.
+  beside?: { src: string; alt: string }
   // Smaller 16:9 screenshots in a row under the main image.
   shots?: { src: string; alt: string; what: string }[]
   role?: string
@@ -70,13 +76,9 @@ function List({ items }: { items: string[] }) {
 
 export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate }) {
   const d = cases[slug]
-  const i = caseSlugs.indexOf(slug)
   const project = projects.find((p) => p.caseStudy === `/projects/${slug}`)
   if (!d || !project) return null
-  const next = caseSlugs[(i + 1) % caseSlugs.length]
-  const nextTitle = projects.find((p) => p.caseStudy === `/projects/${next}`)?.title
-  if (slug === 'stairmaster')
-    return <StairMasterPage navigate={navigate} next={nextTitle ? { href: `/projects/${next}`, title: nextTitle } : undefined} />
+  if (slug === 'stairmaster') return <StairMasterPage navigate={navigate} />
   const role = d.proof?.role ?? d.role
   const links = [
     d.codeUrl && { label: 'Code', href: d.codeUrl },
@@ -86,13 +88,19 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
   ].filter(Boolean) as { label: string; href: string }[]
 
   return (
-    <Layout title={project.title} navigate={navigate} back={{ label: 'Projects', href: '/projects' }}>
+    <Layout title={project.title} current="/projects" navigate={navigate}>
       <p className="sb-meta">
         {fmtDate(d.date)} · {d.tags.join(', ')}
       </p>
       <p className="sb-lede">{d.desc}</p>
-      {d.image && (
-        <img className="sb-figure" src={d.image.src} alt={d.image.alt} loading="lazy" />
+      {d.image && d.beside && (
+        <div className="case-pair">
+          <img src={d.image.src} alt={d.image.alt} />
+          <img src={d.beside.src} alt={d.beside.alt} />
+        </div>
+      )}
+      {d.image && !d.beside && (
+        <img className={`sb-figure${d.image.wide ? ' sb-figure--wide' : ''}${d.image.crop ? ' sb-figure--crop' : ''}`} src={d.image.src} alt={d.image.alt} loading="lazy" />
       )}
       {d.shots && (
         <ul className="sm-wide ex-row ex-row--3">
@@ -105,6 +113,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         </ul>
       )}
       {slug === 'excascan' && <ScanRuns />}
+      {slug === 'buzzbuddy' && <BuzzTests />}
       {d.quote && <blockquote className="sb-quote">{d.quote}</blockquote>}
 
       {(role || d.specs?.length) && (
@@ -191,14 +200,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         </Section>
       )}
 
-      {nextTitle && (
-        <p className="sb-next">
-          <span className="sb-muted">Next project</span>
-          <Link href={`/projects/${next}`} navigate={navigate} className="sb-link-u">
-            {nextTitle}
-          </Link>
-        </p>
-      )}
+      <MoreProjects after={slug} navigate={navigate} />
     </Layout>
   )
 }
