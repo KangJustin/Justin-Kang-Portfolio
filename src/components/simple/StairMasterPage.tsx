@@ -1,7 +1,6 @@
 import { stairmaster as d } from '../../data/caseStudies'
 import { fmtDate } from '../../data/nav'
-import type { Project } from '../../data/projects'
-import { Tile } from './Wall'
+import { MoreProjects } from './Wall'
 import { Layout, Section } from './Layout'
 import type { Navigate } from './Layout'
 import { ClimbFigure, ClimbStrip, Crowd, RenderCompare, ResultGrids, Smoothness } from './StairMaster'
@@ -9,7 +8,7 @@ import { ClimbFigure, ClimbStrip, Crowd, RenderCompare, ResultGrids, Smoothness 
 // Stair Master gets its own page instead of the shared case-study
 // template: real Unity and MuJoCo renders of a recorded run, a drawing of
 // every frame of it, and the test results carry the story.
-export function StairMasterPage({ navigate, next }: { navigate: Navigate; next?: Project }) {
+export function StairMasterPage({ navigate }: { navigate: Navigate }) {
   return (
     <Layout title="Stair Master" current="/projects" navigate={navigate}>
       <p className="sb-meta">
@@ -95,11 +94,7 @@ export function StairMasterPage({ navigate, next }: { navigate: Navigate; next?:
         </ul>
       </Section>
 
-      {next && (
-        <div className="sb-next">
-          <Tile project={next} navigate={navigate} line="Next project" />
-        </div>
-      )}
+      <MoreProjects after="stairmaster" navigate={navigate} />
     </Layout>
   )
 }

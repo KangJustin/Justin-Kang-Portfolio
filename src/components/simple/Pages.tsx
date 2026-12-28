@@ -134,20 +134,16 @@ export function ContactPage({ navigate }: { navigate: Navigate }) {
         Hiring for robotics test, validation, or AI roles, or building something at the edge of software and hardware? I'd like to hear
         about it.
       </p>
-      <p className="sb-big">
-        <a href={`mailto:${site.email}`} className="sb-link-u">
+      <div className="contact">
+        <Link href={`mailto:${site.email}`} navigate={navigate} className="contact__email">
           {site.email}
-        </a>
-      </p>
-      <ul className="sb-plain">
+        </Link>
         {links.map((l) => (
-          <li key={l.label}>
-            <Link href={l.href} navigate={navigate} className="sb-link-u">
-              {l.label}
-            </Link>
-          </li>
+          <Link key={l.label} href={l.href} navigate={navigate} className="button">
+            {l.label}
+          </Link>
         ))}
-      </ul>
+      </div>
     </Layout>
   )
 }

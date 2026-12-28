@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { site } from '../../data/site'
+import { projects } from '../../data/projects'
 import type { Project } from '../../data/projects'
 import { Link } from './Layout'
 import type { Navigate } from './Layout'
@@ -40,8 +41,8 @@ const DEFAULT_WIDTH = 8
 
 // One project as a full-bleed picture with its name over a dark fade.
 // The row it sits in stretches to fill the wall, so a new project never
-// leaves a hole. `line` overrides the small line under the name.
-export function Tile({ project: p, navigate, line }: { project: Project; navigate: Navigate; line?: string }) {
+// leaves a hole.
+export function Tile({ project: p, navigate }: { project: Project; navigate: Navigate }) {
   const w = p.tile?.width ?? DEFAULT_WIDTH
   return (
     <Link
@@ -53,9 +54,25 @@ export function Tile({ project: p, navigate, line }: { project: Project; navigat
       <Cover project={p} focus={p.tile?.focus} />
       <span className="tile__label">
         <b>{p.title}</b>
-        <span>{line ?? p.tile?.line ?? p.tags[0]}</span>
+        <span>{p.tile?.line ?? p.tags[0]}</span>
       </span>
     </Link>
+  )
+}
+
+// The three projects after this one, at the end of a case study.
+export function MoreProjects({ after, navigate }: { after: string; navigate: Navigate }) {
+  const i = projects.findIndex((p) => p.caseStudy === `/projects/${after}`)
+  const next = [1, 2, 3].map((n) => projects[(i + n) % projects.length])
+  return (
+    <section className="sb-more">
+      <h2 className="sb-h2">More projects</h2>
+      <div className="wall">
+        {next.map((p) => (
+          <Tile key={p.title} project={p} navigate={navigate} />
+        ))}
+      </div>
+    </section>
   )
 }
 

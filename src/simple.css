@@ -21,19 +21,6 @@
   color-scheme: dark;
 }
 
-/* Comparison look: black and serif. */
-:root[data-look='serif'] {
-  --bg: #000;
-  --panel: #121211;
-  --button: #23221f;
-  --ink: #f5f3ee;
-  --muted: #98958d;
-  --rule: #2a2927;
-  --font: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --bold: 500;
-  --tight: -0.02em;
-}
-
 *,
 *::before,
 *::after {
@@ -146,14 +133,13 @@ img {
   margin-top: var(--gap);
 }
 
-main:not(:has(.sb-next:last-child)) + .sb-foot {
+main:not(:has(.sb-more)) + .sb-foot {
   margin-top: 72px;
 }
 
 /* ---------- tile wall ---------- */
 
-.wall,
-.sb-next {
+.wall {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap);
@@ -279,8 +265,7 @@ main:not(:has(.sb-next:last-child)) + .sb-foot {
   }
 
   .name-tile,
-  .tile--wide,
-  .sb-next .tile {
+  .tile--wide {
     --basis: 100%;
   }
 
@@ -1448,6 +1433,15 @@ a.sb-card:hover .sb-card__title {
   display: block;
 }
 
+.sb-entries:not(.sb-entries--split) .sb-entry__head {
+  margin: 0.15em 0 0.4em;
+}
+
+.sb-entries:not(.sb-entries--split) .sb-entry > p:last-child {
+  max-width: 60rem;
+  margin: 0;
+}
+
 .sb-entry + .sb-entry {
   margin-top: var(--gap);
 }
@@ -1483,13 +1477,39 @@ a.sb-card:hover .sb-card__title {
   gap: 28px var(--gap);
 }
 
-.sb-next {
-  margin: 88px 0 0;
-  font-size: inherit;
+.sb-more {
+  margin-top: 88px;
 }
 
-.sb-next .tile {
-  height: clamp(230px, 30vw, 340px);
+.sb-more .sb-h2 {
+  margin-bottom: 20px;
+}
+
+/* Three across whatever size they are on the home page. */
+.sb-more .tile {
+  --w: 8 !important;
+  height: clamp(200px, 23vw, 270px);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: 40px;
+}
+
+.contact__email {
+  grid-column: 1 / -1;
+  padding: clamp(28px, 6vw, 72px) clamp(20px, 2.4vw, 30px);
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-size: clamp(1.5rem, 5.4vw, 4rem);
+  font-weight: var(--bold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 760px) {
@@ -1518,6 +1538,19 @@ a.sb-card:hover .sb-card__title {
 
   .sb-dl--specs {
     padding: 8px 16px;
+  }
+
+  .sb-more .tile {
+    height: 210px;
+  }
+
+  .sb-more .tile:first-child {
+    --basis: 100%;
+    height: 250px;
+  }
+
+  .sb-more .tile:not(:first-child) {
+    --basis: initial;
   }
 }
 
