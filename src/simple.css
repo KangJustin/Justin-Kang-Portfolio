@@ -1456,6 +1456,23 @@ main.sb-wrap > .sb-h2,
   object-fit: cover;
 }
 
+/* Screenshots two by two, big enough to read; one per row on a phone. */
+.case-shots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.case-shots a {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .case-shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .sb-steps + .ex-row {
   margin-top: 2rem;
 }
