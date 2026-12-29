@@ -89,7 +89,7 @@ export const projects: Project[] = [
     caseStudy: '/projects/oxford',
     tile: {
       width: 9,
-      text: 'The website and booking system for my family’s driving school, live with real students.',
+      text: 'The website, booking system and private office admin for my family’s driving school, live with real students.',
       link: { label: 'Live site', href: 'https://www.gotoxford.com' },
       line: 'Live booking site', focus: '94% 0%',
     },

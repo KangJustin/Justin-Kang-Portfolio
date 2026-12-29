@@ -42,6 +42,8 @@ interface CaseData {
   contributions?: string[]
   stages?: Step[]
   breakdown?: Step[]
+  // A private side of the project, shown with sample data only.
+  office?: { intro: string; points: string[]; note: string; strip: Photo[] }
   phases?: Step[]
   decisions?: Step[]
   whyPull?: string
@@ -173,6 +175,14 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         <Section title="How it works">
           <Steps steps={d.breakdown} />
           {slug === 'excascan' && <BuildPhotos />}
+        </Section>
+      )}
+      {d.office && (
+        <Section title="The office admin">
+          <p>{d.office.intro}</p>
+          <List items={d.office.points} />
+          <PhotoStrip photos={d.office.strip} wide />
+          <p className="sb-note">{d.office.note}</p>
         </Section>
       )}
       {slug === 'excascan' && (

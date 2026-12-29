@@ -124,6 +124,25 @@ export const oxford = {
     { num: '03', title: 'Confirm', body: 'A straightforward lesson is confirmed by text, email and a calendar event on its own. Anything uncertain waits for a person, with a note saying why.' },
     { num: '04', title: 'Remind', body: 'The day before, students get a text based on a fresh read of the instructors’ calendars, so a lesson that was moved or canceled isn’t announced by mistake.' },
   ],
+  // The private side. These screenshots are from a copy running on my computer
+  // with made-up students, never the real admin. Keep it that way.
+  office: {
+    intro: 'The other half of the project is a private admin where my family runs the school. It works on a computer or as an app on a phone, and only the family can sign in.',
+    points: [
+      'A to-do list of what needs a person: bookings to confirm, students who still need a lesson time, and reminders to send.',
+      'Confirmation and reminder messages come already written, so the office only checks them and presses send.',
+      'When a booking isn’t confirmed automatically, it says why and what to do next.',
+      'One schedule for website bookings and the lessons instructors add to their own calendars.',
+      'An activity log of who changed what, with undo for many of the changes.',
+    ],
+    note: 'The screenshots use made-up students. The code and the real records are private.',
+    strip: [
+      { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin to-do list with made-up students: three bookings to confirm, each with the reason it was not confirmed automatically, and one student who needs a lesson time', caption: 'To do, with the reason each one is waiting (sample data)' },
+      { src: '/projects/oxford/admin-schedule.jpg', alt: 'Upcoming lessons by day with made-up students, colored by instructor', caption: 'Upcoming lessons in one list (sample data)' },
+      { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a column per day, with open and booked times', caption: 'Open and booked times for the week (sample data)' },
+      { src: '/projects/oxford/admin-phone.jpg', alt: 'Three phones showing the admin with made-up students: the to-do list, upcoming lessons and one booking', caption: 'The same admin on a phone (sample data)' },
+    ],
+  },
   links: [
     { label: 'Live site', href: 'https://www.gotoxford.com' },
     { label: 'Instagram', href: 'https://www.instagram.com/oxfordriving_la/' },
