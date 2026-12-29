@@ -97,6 +97,7 @@ export function MoreProjects({ after, navigate }: { after: string; navigate: Nav
 }
 
 const buttons = [
+  { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
   { label: 'Experience', href: '/experience' },
   { label: 'Résumé', href: site.links.resume },
@@ -105,12 +106,13 @@ const buttons = [
   { label: 'X', href: site.links.x },
 ]
 
-// The row of buttons that closes every page.
+// The row of buttons on home and at the end of every page, minus the page
+// you're on.
 export function Buttons({ navigate, current }: { navigate: Navigate; current?: string }) {
   return (
     <nav className="buttons" aria-label="More">
       {buttons
-        .map((b) => (b.href === current ? { label: 'Projects', href: '/projects' } : b))
+        .filter((b) => b.href !== current)
         .map((b, i) => (
           <Link key={b.label} href={b.href} navigate={navigate} className={`button${i === 0 ? ' button--primary' : ''}`}>
             {b.label}

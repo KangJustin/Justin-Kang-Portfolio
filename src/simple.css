@@ -407,6 +407,11 @@ img {
   gap: 10px;
 }
 
+/* Slightly narrower, so all seven fit on one line beside the wave. */
+.hello .button {
+  padding-inline: 15px;
+}
+
 .sb-title,
 .sb-h2,
 .home-name {
