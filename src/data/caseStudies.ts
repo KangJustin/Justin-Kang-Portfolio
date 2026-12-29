@@ -127,7 +127,7 @@ export const oxford = {
   // The private side. These screenshots are from a copy running on my computer
   // with made-up students, never the real admin. Keep it that way.
   office: {
-    intro: 'The other half of the project is a private admin where my family runs the school. It works on a computer or as an app on a phone, and only the family can sign in.',
+    intro: 'The private side of the site, where my family runs the school. It works on a computer or as an app on a phone, and only the family can sign in.',
     points: [
       'The first page says how many bookings need a person and shows today’s lessons on a timeline, a row per instructor.',
       'A to-do list of what needs a person: bookings to confirm, students who still need a lesson time, and reminders to send.',

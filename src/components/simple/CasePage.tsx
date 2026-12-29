@@ -110,7 +110,27 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       {d.image && !d.beside && (
         <img className={`sb-figure${d.image.wide ? ' sb-figure--wide' : ''}${d.image.crop ? ' sb-figure--crop' : ''}`} src={d.image.src} alt={d.image.alt} loading="lazy" />
       )}
-      {d.strip && <PhotoStrip photos={d.strip} wide />}
+      {d.office && (
+        <Section title="The office admin">
+          <p>{d.office.intro}</p>
+          <ul className="ex-row case-shots">
+            {d.office.shots.map((s) => (
+              <li key={s.src}>
+                <a href={s.src} target="_blank" rel="noreferrer">
+                  <img className="ex-media" src={s.src} width={1920} height={1200} alt={s.alt} loading="lazy" />
+                </a>
+                <p>{s.caption}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="sb-note">{d.office.note}</p>
+        </Section>
+      )}
+      {d.strip && (
+        <Section title="The website">
+          <PhotoStrip photos={d.strip} wide />
+        </Section>
+      )}
       {d.shots && (
         <ul className="sm-wide ex-row ex-row--3">
           {d.shots.map((s) => (
@@ -178,19 +198,7 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
         </Section>
       )}
       {d.office && (
-        <Section title="The office admin">
-          <p>{d.office.intro}</p>
-          <ul className="ex-row case-shots">
-            {d.office.shots.map((s) => (
-              <li key={s.src}>
-                <a href={s.src} target="_blank" rel="noreferrer">
-                  <img className="ex-media" src={s.src} width={1920} height={1200} alt={s.alt} loading="lazy" />
-                </a>
-                <p>{s.caption}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="sb-note">{d.office.note}</p>
+        <Section title="What the admin does">
           <List items={d.office.points} />
         </Section>
       )}
