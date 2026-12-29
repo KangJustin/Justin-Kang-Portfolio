@@ -135,12 +135,12 @@ export const oxford = {
       'One schedule for website bookings and the lessons instructors add to their own calendars.',
       'An activity log of who changed what, with undo for many of the changes.',
     ],
-    note: 'The screenshots use made-up students. The code and the real records are private.',
-    strip: [
-      { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin to-do list with made-up students: three bookings to confirm, each with the reason it was not confirmed automatically, and one student who needs a lesson time', caption: 'To do, with the reason each one is waiting (sample data)' },
-      { src: '/projects/oxford/admin-schedule.jpg', alt: 'Upcoming lessons by day with made-up students, colored by instructor', caption: 'Upcoming lessons in one list (sample data)' },
-      { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a column per day, with open and booked times', caption: 'Open and booked times for the week (sample data)' },
-      { src: '/projects/oxford/admin-phone.jpg', alt: 'Three phones showing the admin with made-up students: the to-do list, upcoming lessons and one booking', caption: 'The same admin on a phone (sample data)' },
+    note: 'Sample data: these students are made up. The code and the real records are private. Click a picture to see it full size.',
+    shots: [
+      { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin to-do list with made-up students: three bookings to confirm, each with the reason it was not confirmed automatically, and one student who needs a lesson time', caption: 'To do, with the reason each one is waiting' },
+      { src: '/projects/oxford/admin-schedule.jpg', alt: 'Upcoming lessons by day with made-up students, colored by instructor', caption: 'Upcoming lessons in one list' },
+      { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a column per day, with open and booked times', caption: 'Open and booked times for the week' },
+      { src: '/projects/oxford/admin-booking.jpg', alt: 'One booking with a made-up student: why it was not confirmed automatically, what to do, and the message ready to send', caption: 'One booking, with what to do next' },
     ],
   },
   links: [

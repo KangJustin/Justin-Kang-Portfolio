@@ -43,7 +43,7 @@ interface CaseData {
   stages?: Step[]
   breakdown?: Step[]
   // A private side of the project, shown with sample data only.
-  office?: { intro: string; points: string[]; note: string; strip: Photo[] }
+  office?: { intro: string; points: string[]; note: string; shots: { src: string; alt: string; caption: string }[] }
   phases?: Step[]
   decisions?: Step[]
   whyPull?: string
@@ -180,9 +180,18 @@ export function CasePage({ slug, navigate }: { slug: string; navigate: Navigate 
       {d.office && (
         <Section title="The office admin">
           <p>{d.office.intro}</p>
-          <List items={d.office.points} />
-          <PhotoStrip photos={d.office.strip} wide />
+          <ul className="ex-row case-shots">
+            {d.office.shots.map((s) => (
+              <li key={s.src}>
+                <a href={s.src} target="_blank" rel="noreferrer">
+                  <img className="ex-media" src={s.src} width={1920} height={1200} alt={s.alt} loading="lazy" />
+                </a>
+                <p>{s.caption}</p>
+              </li>
+            ))}
+          </ul>
           <p className="sb-note">{d.office.note}</p>
+          <List items={d.office.points} />
         </Section>
       )}
       {slug === 'excascan' && (
