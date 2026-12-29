@@ -129,6 +129,7 @@ export const oxford = {
   office: {
     intro: 'The other half of the project is a private admin where my family runs the school. It works on a computer or as an app on a phone, and only the family can sign in.',
     points: [
+      'The first page says how many bookings need a person and shows today’s lessons on a timeline, a row per instructor.',
       'A to-do list of what needs a person: bookings to confirm, students who still need a lesson time, and reminders to send.',
       'Confirmation and reminder messages come already written, so the office only checks them and presses send.',
       'When a booking isn’t confirmed automatically, it says why and what to do next.',
@@ -137,9 +138,9 @@ export const oxford = {
     ],
     note: 'Sample data: these students are made up. The code and the real records are private. Click a picture to see it full size.',
     shots: [
-      { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin to-do list with made-up students: three bookings to confirm, each with the reason it was not confirmed automatically, and one student who needs a lesson time', caption: 'To do, with the reason each one is waiting' },
+      { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin first page with made-up students: “Four bookings need you. Five lessons today.”, today’s lessons on a timeline by instructor, and three bookings to confirm, each with the reason it was not confirmed automatically', caption: 'Today on a timeline, then what needs a person and why' },
       { src: '/projects/oxford/admin-schedule.jpg', alt: 'Upcoming lessons by day with made-up students, colored by instructor', caption: 'Upcoming lessons in one list' },
-      { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a column per day, with open and booked times', caption: 'Open and booked times for the week' },
+      { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a card per day, with open and booked times colored by instructor', caption: 'Open and booked times for the week' },
       { src: '/projects/oxford/admin-booking.jpg', alt: 'One booking with a made-up student: why it was not confirmed automatically, what to do, and the message ready to send', caption: 'One booking, with what to do next' },
     ],
   },
