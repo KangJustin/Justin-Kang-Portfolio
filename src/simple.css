@@ -1576,7 +1576,8 @@ main.sb-wrap > .sb-h2,
 .sb-section > .sm-pipe,
 .sb-section > .sm-results,
 .sb-section > .sm-bars,
-.sb-section > .ex-row {
+.sb-section > .ex-row,
+.sb-section > .sb-strip-wrap {
   grid-column: 1 / -1;
 }
 
