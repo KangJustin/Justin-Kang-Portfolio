@@ -19,7 +19,7 @@ export interface Photo {
 // A sideways-scrolling row of photos. Swipe or trackpad-scroll it; the
 // arrow buttons are for mouse users, and the row itself takes keyboard
 // focus so arrow keys scroll it too.
-// wide = big 16:10 cards, for screenshots.
+// wide = 16:10 cards for screenshots, two to a view on a computer.
 export function PhotoStrip({ photos, wide }: { photos: Photo[]; wide?: boolean }) {
   const strip = useRef<HTMLUListElement>(null)
 
@@ -27,7 +27,10 @@ export function PhotoStrip({ photos, wide }: { photos: Photo[]; wide?: boolean }
     const el = strip.current
     const card = el?.querySelector('li')
     if (!el || !card) return
-    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + 16), behavior: 'smooth' })
+    const width = card.getBoundingClientRect().width + 16
+    // Wide cards move a whole view at a time, so pairs stay together.
+    const cards = wide ? Math.max(1, Math.round(el.clientWidth / width)) : 1
+    el.scrollBy({ left: dir * width * cards, behavior: 'smooth' })
   }
 
   return (
