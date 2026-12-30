@@ -101,15 +101,23 @@ export const oxford = {
   date: 'dec_2026',
   tags: ['Full-stack', 'Astro · TypeScript', 'Cloudflare Workers', 'SQLite (D1)'],
   desc: 'My family runs a driving school in Los Angeles. I replaced its Squarespace site with one that takes the bookings too: students pick an open lesson time, fill in one form and upload their permit, and the office handles the rest from a private admin on a phone or computer.',
-  // Screenshots of the live site, taken Dec 28, 2026. All 1920 x 1200.
+  // In pairs, two to a view on a computer: an admin picture, then the website.
+  // All 1920 x 1200. The admin ones are from a copy running on my computer with
+  // made-up students, never the real admin. Keep it that way. The rest are the
+  // live site, taken Dec 28, 2026.
   strip: [
-    { src: '/projects/oxford/home.jpg', alt: 'Home page: Driving School in Los Angeles, with the next three open lessons to tap and book', caption: 'Home, with the next open lessons' },
-    { src: '/projects/oxford/openings.jpg', alt: 'Open lesson times for each day, colored by instructor', caption: 'Every open time, by instructor' },
-    { src: '/projects/oxford/phone.jpg', alt: 'Three phones: the home page, the open lesson times, and the registration form', caption: 'On a phone: home, open times and the form' },
-    { src: '/projects/oxford/lessons.jpg', alt: 'Adult lessons page, with a box to check the lesson price by pickup zip code', caption: 'Lessons, with prices by pickup zip code' },
-    { src: '/projects/oxford/dmv.jpg', alt: 'DMV driving test service page, with prices for each DMV office', caption: 'DMV test service, priced by office' },
-    { src: '/projects/oxford/courses.jpg', alt: 'Online courses page: Teen Driver’s Ed and Mature Driver', caption: 'Online courses' },
+    { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin first page with made-up students: “Four bookings need you. Five lessons today.”, today’s lessons on a timeline by instructor, and three bookings to confirm, each with the reason it was not confirmed automatically', caption: 'Admin: today on a timeline, then what needs a person' },
+    { src: '/projects/oxford/home.jpg', alt: 'Home page: Driving School in Los Angeles, with the next three open lessons to tap and book', caption: 'Website: home, with the next open lessons' },
+    { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a card per day, with open and booked times colored by instructor', caption: 'Admin: open and booked times for the week' },
+    { src: '/projects/oxford/openings.jpg', alt: 'Open lesson times for each day, colored by instructor', caption: 'Website: every open time, by instructor' },
+    { src: '/projects/oxford/admin-booking.jpg', alt: 'One booking with a made-up student: why it was not confirmed automatically, what to do, and the message ready to send', caption: 'Admin: one booking, with what to do next' },
+    { src: '/projects/oxford/phone.jpg', alt: 'Three phones: the home page, the open lesson times, and the registration form', caption: 'Website on a phone: home, open times and the form' },
+    { src: '/projects/oxford/admin-schedule.jpg', alt: 'Upcoming lessons by day with made-up students, colored by instructor', caption: 'Admin: upcoming lessons in one list' },
+    { src: '/projects/oxford/lessons.jpg', alt: 'Adult lessons page, with a box to check the lesson price by pickup zip code', caption: 'Website: lessons, with prices by pickup zip code' },
+    { src: '/projects/oxford/dmv.jpg', alt: 'DMV driving test service page, with prices for each DMV office', caption: 'Website: DMV test service, priced by office' },
+    { src: '/projects/oxford/courses.jpg', alt: 'Online courses page: Teen Driver’s Ed and Mature Driver', caption: 'Website: online courses' },
   ],
+  stripNote: 'The students in the admin pictures are made up. The code and the real records are private.',
   role: 'Designed and built it with AI coding tools, and maintain it for the family',
   specs: [
     { label: 'Status', value: 'Live at https://www.gotoxford.com/ and taking real bookings' },
@@ -124,8 +132,7 @@ export const oxford = {
     { num: '03', title: 'Confirm', body: 'A straightforward lesson is confirmed by text, email and a calendar event on its own. Anything uncertain waits for a person, with a note saying why.' },
     { num: '04', title: 'Remind', body: 'The day before, students get a text based on a fresh read of the instructors’ calendars, so a lesson that was moved or canceled isn’t announced by mistake.' },
   ],
-  // The private side. These screenshots are from a copy running on my computer
-  // with made-up students, never the real admin. Keep it that way.
+  // The private side.
   office: {
     intro: 'The private side of the site, where my family runs the school. It works on a computer or as an app on a phone, and only the family can sign in.',
     points: [
@@ -135,13 +142,6 @@ export const oxford = {
       'When a booking isn’t confirmed automatically, it says why and what to do next.',
       'One schedule for website bookings and the lessons instructors add to their own calendars.',
       'An activity log of who changed what, with undo for many of the changes.',
-    ],
-    note: 'Sample data: these students are made up. The code and the real records are private. Click a picture to see it full size.',
-    shots: [
-      { src: '/projects/oxford/admin-todo.jpg', alt: 'Admin first page with made-up students: “Four bookings need you. Five lessons today.”, today’s lessons on a timeline by instructor, and three bookings to confirm, each with the reason it was not confirmed automatically', caption: 'Today on a timeline, then what needs a person and why' },
-      { src: '/projects/oxford/admin-schedule.jpg', alt: 'Upcoming lessons by day with made-up students, colored by instructor', caption: 'Upcoming lessons in one list' },
-      { src: '/projects/oxford/admin-openings.jpg', alt: 'Openings for the week, a card per day, with open and booked times colored by instructor', caption: 'Open and booked times for the week' },
-      { src: '/projects/oxford/admin-booking.jpg', alt: 'One booking with a made-up student: why it was not confirmed automatically, what to do, and the message ready to send', caption: 'One booking, with what to do next' },
     ],
   },
   links: [

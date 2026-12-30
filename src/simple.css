@@ -676,6 +676,17 @@ main.sb-wrap > .sb-h2,
   --base: min(21rem, 43vw); /* a card and the edge of the next one */
 }
 
+/* On a computer they come in pairs, two filling the row. */
+@media (min-width: 701px) {
+  .sb-strip-wrap--wide li {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+
+  .sb-strip-wrap--wide li:nth-child(even) {
+    scroll-snap-align: none;
+  }
+}
+
 .sb-strip img {
   display: block;
   width: 100%;
@@ -1461,23 +1472,6 @@ main.sb-wrap > .sb-h2,
   object-fit: cover;
 }
 
-/* Screenshots two by two, big enough to read; one per row on a phone. */
-.case-shots {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 1.25rem;
-  margin: 1.25rem 0 1.5rem;
-}
-
-.case-shots a {
-  display: block;
-}
-
-@media (max-width: 700px) {
-  .case-shots {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .sb-steps + .ex-row {
   margin-top: 2rem;
 }
@@ -1576,8 +1570,7 @@ main.sb-wrap > .sb-h2,
 .sb-section > .sm-pipe,
 .sb-section > .sm-results,
 .sb-section > .sm-bars,
-.sb-section > .ex-row,
-.sb-section > .sb-strip-wrap {
+.sb-section > .ex-row {
   grid-column: 1 / -1;
 }
 
